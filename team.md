@@ -11,6 +11,7 @@
 |---------------|-----------|
 | Vivi Vo       | 302112643 |
 | Jasper Harvey | 30206228  |
+| Rio He | 30240814 |
 
 ## Multiplayer Team
 | Name | UCID |
