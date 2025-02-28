@@ -9,6 +9,7 @@
 | Jham Alyia Manalaysay | 30170662 |
 | Gavin Walters | 30142712 |
 | Katrina Chu | 30137415 |
+| Yen Nguyen | 30203422 |
 
 ## GUI Team
 | Name          | UCID      |
@@ -49,6 +50,7 @@
 | Vivi Vo       | 302112643 |
 | Gavin Walters | 30142712  |
 | Yutong Wang   | 30205763  |
+| Yen Nguyen    | 30203422  |
 
 
 ---
