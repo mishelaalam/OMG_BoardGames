@@ -19,6 +19,7 @@
 | Rio He        | 30240814  |
 | Ipshita Das   | 30177082  |
 | Jham Alyia Manalaysay | 30170662 |
+| Yutong Wang   | 30205763  |
 
 ## Multiplayer Team
 | Name | UCID |
@@ -34,6 +35,7 @@
 | Vivi Vo         | 302112643 |
 | Katrina Chu     | 30137415  |
 | Othoye Promete  | 30194659  |
+| Yutong Wang     | 30205763  |
 
 ## Matchmaking Team
 | Name       | UCID     |
@@ -41,11 +43,13 @@
 | Rio He     | 30240814 |
 | Ethan Tino | 30204400 |
 
-## Iteration Team
-| Name | UCID |
-| --- |----------|
+## Integration Team
+| Name          | UCID      |
+|---------------|-----------|
 | Vivi Vo       | 302112643 |
-| Gavin Walters | 30142712 |
+| Gavin Walters | 30142712  |
+| Yutong Wang   | 30205763  |
+
 
 ---
 
