@@ -6,6 +6,7 @@
 | Riyan Rehmat Ullah Momin | 30235411 | 
 | Jasper Harvey | 30206228 |
 | Ipshita Das | 30177082 |
+| Jham Alyia Manalaysay | 30170662 |
 
 ## GUI Team
 | Name          | UCID      |
@@ -15,6 +16,7 @@
 | Jasper Harvey | 30206228  |
 | Rio He        | 30240814  |
 | Ipshita Das   | 30177082  |
+| Jham Alyia Manalaysay | 30170662 |
 
 ## Multiplayer Team
 | Name | UCID |
