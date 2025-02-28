@@ -8,6 +8,7 @@
 | Ipshita Das | 30177082 |
 | Jham Alyia Manalaysay | 30170662 |
 | Gavin Walters | 30142712 |
+| Katrina Chu | 30137415 |
 
 ## GUI Team
 | Name          | UCID      |
@@ -30,6 +31,7 @@
 | --- |----------|
 | Anna Khoriakova | 30207435 |
 | Vivi Vo       | 302112643 |
+| Katrina Chu | 30137415 |
 
 ## Matchmaking Team
 | Name       | UCID     |
