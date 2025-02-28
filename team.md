@@ -24,6 +24,7 @@
 | Name | UCID |
 | --- |----------|
 | Gavin Walters | 30142712 |
+| jeremiah pratanata | 30203920 |
 
 
 ## Authentication Team
