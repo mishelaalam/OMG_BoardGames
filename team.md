@@ -28,11 +28,12 @@
 
 
 ## Authentication Team
-| Name | UCID |
-| --- |----------|
-| Anna Khoriakova | 30207435 |
-| Vivi Vo       | 302112643 |
-| Katrina Chu | 30137415 |
+| Name            | UCID      |
+|-----------------|-----------|
+| Anna Khoriakova | 30207435  |
+| Vivi Vo         | 302112643 |
+| Katrina Chu     | 30137415  |
+| Othoye Promete  | 30194659  |
 
 ## Matchmaking Team
 | Name       | UCID     |
