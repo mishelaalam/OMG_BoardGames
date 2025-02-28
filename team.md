@@ -7,6 +7,7 @@
 | Jasper Harvey | 30206228 |
 | Ipshita Das | 30177082 |
 | Jham Alyia Manalaysay | 30170662 |
+| Gavin Walters | 30142712 |
 
 ## GUI Team
 | Name          | UCID      |
@@ -21,6 +22,7 @@
 ## Multiplayer Team
 | Name | UCID |
 | --- |----------|
+| Gavin Walters | 30142712 |
 
 
 ## Authentication Team
@@ -39,6 +41,7 @@
 | Name | UCID |
 | --- |----------|
 | Vivi Vo       | 302112643 |
+| Gavin Walters | 30142712 |
 
 ---
 
