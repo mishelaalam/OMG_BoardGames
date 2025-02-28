@@ -1,8 +1,38 @@
-| Name                     | UCID     |
-|--------------------------|----------|
-| Vivi Vo                  | 30212643 | 
-| Riyan Rehmat Ullah Momin | 30235411 |
-| Jasper Harvey            | 30206228 |
-| Jeremiah Pratanata       | 30203920 |
-| Ipshita Das              | 30177082 |
-| Anna Khoriakova          | 30207435 |
+# Team Members
+
+## Game Logic Team
+| Name | UCID |
+| --- |----------|
+| Riyan Rehmat Ullah Momin | 30235411 | 
+| Jasper Harvey | 30206228 |
+
+## GUI Team
+| Name          | UCID      |
+|---------------|-----------|
+| Vivi Vo       | 302112643 |
+| Jasper Harvey | 30206228  |
+
+## Multiplayer Team
+| Name | UCID |
+| --- |----------|
+
+
+## Authentication Team
+| Name | UCID |
+| --- |----------|
+| Anna Khoriakova | 30207435 |
+| Vivi Vo       | 302112643 |
+
+## Matchmaking Team
+| Name   | UCID     |
+|--------|----------|
+| Rio He | 30240814 |
+
+## Iteration Team
+| Name | UCID |
+| --- |----------|
+| Vivi Vo       | 302112643 |
+
+---
+
+Each team is responsible for their respective parts of the project. Feel free to update roles as needed.
