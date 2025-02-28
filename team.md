@@ -26,9 +26,10 @@
 | Vivi Vo       | 302112643 |
 
 ## Matchmaking Team
-| Name   | UCID     |
-|--------|----------|
-| Rio He | 30240814 |
+| Name       | UCID     |
+|------------|----------|
+| Rio He     | 30240814 |
+| Ethan Tino | 30204400 |
 
 ## Iteration Team
 | Name | UCID |
