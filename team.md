@@ -42,7 +42,7 @@
 | Othoye Promete  | 30194659  |
 | Yutong Wang     | 30205763  |
 
-## Matchmaking Team
+## Leaderboard & Matchmaking Team
 | Name         | UCID     |
 |--------------|----------|
 | Rio He       | 30240814 |
