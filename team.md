@@ -1,16 +1,17 @@
 # Team Members
 
 ## Game Logic Team
-| Name                     | UCID     |
-|--------------------------|----------|
-| Riyan Rehmat Ullah Momin | 30235411 | 
-| Jasper Harvey            | 30206228 |
-| Ipshita Das              | 30177082 |
-| Jham Alyia Manalaysay    | 30170662 |
-| Gavin Walters            | 30142712 |
-| Katrina Chu              | 30137415 |
-| Yen Nguyen               | 30203422 |
-| Ayaan Shamim             | 30212131 |
+| Name                      | UCID     |
+|---------------------------|----------|
+| Riyan Rehmat Ullah Momin  | 30235411 | 
+| Jasper Harvey             | 30206228 |
+| Ipshita Das               | 30177082 |
+| Jham Alyia Manalaysay     | 30170662 |
+| Gavin Walters             | 30142712 |
+| Katrina Chu               | 30137415 |
+| Yen Nguyen                | 30203422 |
+| Ayaan Shamim              | 30212131 |
+| Zhuojun Dong              | 30206591 |
 
 
 ## GUI Team
