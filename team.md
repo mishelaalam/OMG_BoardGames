@@ -1,15 +1,16 @@
 # Team Members
 
 ## Game Logic Team
-| Name | UCID |
-| --- |----------|
-| Riyan Rehmat Ullah Momin | 30235411 | 
-| Jasper Harvey | 30206228 |
-| Ipshita Das | 30177082 |
-| Jham Alyia Manalaysay | 30170662 |
-| Gavin Walters | 30142712 |
-| Katrina Chu | 30137415 |
-| Yen Nguyen | 30203422 |
+| Name | UCID      |
+| --- |-----------|
+| Riyan Rehmat Ullah Momin | 30235411  | 
+| Jasper Harvey | 30206228  |
+| Ipshita Das | 30177082  |
+| Jham Alyia Manalaysay | 30170662  |
+| Gavin Walters | 30142712  |
+| Katrina Chu | 30137415  |
+| Yen Nguyen | 30203422  |
+
 
 ## GUI Team
 | Name          | UCID      |
@@ -21,12 +22,14 @@
 | Ipshita Das   | 30177082  |
 | Jham Alyia Manalaysay | 30170662 |
 | Yutong Wang   | 30205763  |
+| Mishela Alam | 30009432  |
 
 ## Multiplayer Team
 | Name | UCID |
 | --- |----------|
 | Gavin Walters | 30142712 |
 | jeremiah pratanata | 30203920 |
+
 
 
 ## Authentication Team
@@ -39,10 +42,11 @@
 | Yutong Wang     | 30205763  |
 
 ## Matchmaking Team
-| Name       | UCID     |
-|------------|----------|
-| Rio He     | 30240814 |
-| Ethan Tino | 30204400 |
+| Name         | UCID     |
+|--------------|----------|
+| Rio He       | 30240814 |
+| Ethan Tino   | 30204400 |
+
 
 ## Integration Team
 | Name          | UCID      |
@@ -51,6 +55,7 @@
 | Gavin Walters | 30142712  |
 | Yutong Wang   | 30205763  |
 | Yen Nguyen    | 30203422  |
+| Mishela Alam | 30009432   |
 
 
 ---
