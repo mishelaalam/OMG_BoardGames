@@ -25,6 +25,7 @@
 | Mishela Alam             | 30009432  |
 | Carlos Bernal            | 30137776  |
 | Badhan Saha              | 30225819  |
+| Nancy (Phuong Ngan) Tran | 30210600  |
 
 ## Multiplayer Team
 | Name | UCID |
@@ -53,15 +54,16 @@
 
 
 ## Integration Team
-| Name          | UCID      |
-|---------------|-----------|
-| Vivi Vo       | 302112643 |
-| Gavin Walters | 30142712  |
-| Yutong Wang   | 30205763  |
-| Yen Nguyen    | 30203422  |
-| Mishela Alam  | 30009432  |
-| Carlos Bernal | 30137776  |
-| Badhan Saha   | 30225819  | 
+| Name                     | UCID      |
+|--------------------------|-----------|
+| Vivi Vo                  | 302112643 |
+| Gavin Walters            | 30142712  |
+| Yutong Wang              | 30205763  |
+| Yen Nguyen               | 30203422  |
+| Mishela Alam             | 30009432  |
+| Carlos Bernal            | 30137776  |
+| Badhan Saha              | 30225819  | 
+| Nancy (Phuong Ngan) Tran | 30210600  |
 
 ---
 
