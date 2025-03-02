@@ -13,5 +13,5 @@ Add your name to the use case description(s) you'll complete.
 ## Inside Games
 - Finding a match page: **Carlos Bernal**
 - Search and join ongoing games / queue up for new matches: **Carlos Bernal**
-- In-game chat : communicate during gameplay
+- In-game chat : communicate during gameplay **Milad**
 - Game board / move pieces
