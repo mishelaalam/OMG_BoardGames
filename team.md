@@ -20,7 +20,6 @@
 | Vivi Vo       | 302112643 |
 | Milad Rahmani | 30173120  |
 | Jasper Harvey | 30206228  |
-| Rio He        | 30240814  |
 | Ipshita Das   | 30177082  |
 | Jham Alyia Manalaysay | 30170662 |
 | Yutong Wang   | 30205763  |
