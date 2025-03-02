@@ -15,7 +15,7 @@ Add your name to the use case description(s) you'll complete.
   - recently played games **Ipshita**
   - etc.
 - Home page - search for games from library - **Ben**
-- Leaderboard page [ top rank global players] (friends tab/ add a friend/ see users you recently played with/see top users [see their ranks, current status and recent matches], view and challenge other players by searching their profile)
+- Leaderboard page [ top rank global players] (friends tab/ add a friend/ see users you recently played with/see top users [see their ranks, current status and recent matches], view and challenge other players by searching their profile) **Jham**
 
 ## Inside Games
 - Finding a match page: **Carlos Bernal**
