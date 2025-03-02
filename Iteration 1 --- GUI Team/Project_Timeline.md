@@ -4,7 +4,7 @@ Add your name to the use case description(s) you'll complete.
 
 ## Outside Games
 - Login page **Milad**
-- Create profile
+- Create profile: **Nancy**
 - Edit Profile **Ipshita**
 - Player profile page 
   - stats **Mishela**
