@@ -11,7 +11,7 @@ Add your name to the use case description(s) you'll complete.
 - Leaderboard page [ top rank global players] (friends tab/ add a friend/ see users you recently played with/see top users [see their ranks, current status and recent matches], view and challenge other players by searching their profile)
 
 ## Inside Games
-- finding a match page
-- search and join ongoing games / queue up for new matches
-- in-game chat : communicate during gameplay
-- game board / move pieces
+- Finding a match page
+- Search and join ongoing games / queue up for new matches
+- In-game chat : communicate during gameplay
+- Game board / move pieces
