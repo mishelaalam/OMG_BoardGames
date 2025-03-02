@@ -15,15 +15,16 @@
 
 
 ## GUI Team
-| Name          | UCID      |
-|---------------|-----------|
-| Vivi Vo       | 302112643 |
-| Milad Rahmani | 30173120  |
-| Jasper Harvey | 30206228  |
-| Ipshita Das   | 30177082  |
-| Jham Alyia Manalaysay | 30170662 |
-| Mishela Alam | 30009432  |
-| Carlos Bernal | 30137776 |
+| Name                     | UCID      |
+|--------------------------|-----------|
+| Vivi Vo                  | 302112643 |
+| Milad Rahmani            | 30173120  |
+| Jasper Harvey            | 30206228  |
+| Ipshita Das              | 30177082  |
+| Jham Alyia Manalaysay    | 30170662  |
+| Mishela Alam             | 30009432  |
+| Carlos Bernal            | 30137776  |
+| Badhan Saha              | 30225819  |
 
 ## Multiplayer Team
 | Name | UCID |
@@ -33,9 +34,6 @@
 | Noah Hong Anh Khoa | 30205245 |
 | Dannielle Gatchalian | 30206686|
 | Ethan Ostapiuk | 30205216 |
-
-
-
 
 
 ## Authentication Team
@@ -63,7 +61,7 @@
 | Yen Nguyen    | 30203422  |
 | Mishela Alam  | 30009432  |
 | Carlos Bernal | 30137776  |
-
+| Badhan Saha   | 30225819  | 
 
 ---
 
