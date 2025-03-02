@@ -3,7 +3,7 @@
 Add your name to the use case description(s) you'll complete.
 
 ## Outside Games
-- Login page
+- Login page **Milad**
 - Create profile
 - Edit Profile
 - Player profile page (stats/username/win-loss/friends/achievements, recently played games, etc)
