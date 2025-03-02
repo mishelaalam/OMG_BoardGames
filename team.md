@@ -28,14 +28,14 @@
 | Nancy (Phuong Ngan) Tran | 30210600  |
 
 ## Multiplayer Team
-| Name | UCID |
-| --- |----------|
-| Gavin Walters | 30142712 |
-| jeremiah pratanata | 30203920 |
-| Noah Hong Anh Khoa | 30205245 |
-| Dannielle Gatchalian | 30206686|
-| Ethan Ostapiuk | 30205216 |
-
+| Name                 | UCID      |
+|----------------------|-----------|
+| Gavin Walters        | 30142712  |
+| jeremiah pratanata   | 30203920  |
+| Noah Hong Anh Khoa   | 30205245  |
+| Dannielle Gatchalian | 30206686  |
+| Ethan Ostapiuk       | 30205216  |
+| Adhira John          | 10193007  |
 
 ## Authentication Team
 | Name            | UCID      |
