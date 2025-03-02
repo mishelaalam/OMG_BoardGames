@@ -22,7 +22,6 @@
 | Jasper Harvey | 30206228  |
 | Ipshita Das   | 30177082  |
 | Jham Alyia Manalaysay | 30170662 |
-| Yutong Wang   | 30205763  |
 | Mishela Alam | 30009432  |
 
 ## Multiplayer Team
@@ -45,6 +44,7 @@
 | Vivi Vo         | 302112643 |
 | Katrina Chu     | 30137415  |
 | Othoye Promete  | 30194659  |
+| Yutong Wang     | 30205763  |
 
 ## Leaderboard & Matchmaking Team
 | Name         | UCID     |
