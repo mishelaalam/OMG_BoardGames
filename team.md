@@ -23,6 +23,7 @@
 | Ipshita Das   | 30177082  |
 | Jham Alyia Manalaysay | 30170662 |
 | Mishela Alam | 30009432  |
+| Carlos Bernal | 30137776 |
 
 ## Multiplayer Team
 | Name | UCID |
@@ -60,7 +61,8 @@
 | Gavin Walters | 30142712  |
 | Yutong Wang   | 30205763  |
 | Yen Nguyen    | 30203422  |
-| Mishela Alam | 30009432   |
+| Mishela Alam  | 30009432  |
+| Carlos Bernal | 30137776  |
 
 
 ---
