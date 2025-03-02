@@ -45,7 +45,6 @@
 | Vivi Vo         | 302112643 |
 | Katrina Chu     | 30137415  |
 | Othoye Promete  | 30194659  |
-| Yutong Wang     | 30205763  |
 
 ## Leaderboard & Matchmaking Team
 | Name         | UCID     |
