@@ -2,6 +2,7 @@
 1.[View Own Player Stats](#use-case-view-own-player-stats)
 2.[View Another Player's Stats](#use-case-view-another-players-stats)
 3.[View Own Win-Loss Record and Achievements](#use-case-view-own-win-loss-record-and-achievements)
+4.[View Another Player's Win-Loss Record and Achievements](#use-case-view-another-players-win-loss-record-and-achievements)
 
 <div style="page-break-after: always;"></div>
 
@@ -121,6 +122,53 @@
 **When available**: First iteration.
 
 **Frequency of use**: Occasionally.
+
+**Channel to actor**: GUI.
+
+**Secondary actors**: None.
+
+**Channels to secondary actors**: None.
+
+**Open issues:** None.
+
+<div style="page-break-after: always;"></div>
+
+### Use Case: View Another Player's Win-Loss Record and Achievements
+
+**Iteration**: 1, last modification: March 02, 2025 by Mishela A
+
+**Primary actor:** Player
+
+**Goal in context:** The player wants to view another player’s win-loss record and achievements.
+
+**Preconditions:** The player they are trying to view has a public profile or has allowed their stats to be visible.
+
+**Trigger:** The player attempts to access another player’s profile through one of the following methods:
+1. Searching for a username on a search bar located either on the home page or from their profile.
+2. Clicking on a friend’s profile from the 'Friends List' located on their profile.
+3. Selecting a player from the 'Recently Played With' list located on their profile.
+4. Clicking on an opponent’s name in 'Match History' section located on their profile.
+5. Selecting a player from the 'Leaderboard' from the chosen game.
+
+**Scenario:**
+1. The player navigates to another user’s profile using one of the available methods.
+2. The profile will show:
+   - The player’s win-loss record across different games. 
+   - A list of their achievements (e.g., badges, trophies, milestones). 
+3. If the profile is private, it restricts access and displays a message.
+
+**Post Conditions:** The player successfully views another user’s win-loss record and achievements.
+
+**Exceptions:** 
+1. If the searched player does not exist, an error message is shown.
+2. If the profile is private, the system restricts access.
+3. If the player has hidden achievements, they will not be displayed.
+
+**Priority:** Medium.
+
+**When available**: First iteration.
+
+**Frequency of use**: Occasionally. 
 
 **Channel to actor**: GUI.
 
