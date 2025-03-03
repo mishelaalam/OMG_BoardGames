@@ -47,10 +47,11 @@
 | Yutong Wang     | 30205763  |
 
 ## Leaderboard & Matchmaking Team
-| Name         | UCID     |
-|--------------|----------|
-| Rio He       | 30240814 |
-| Ethan Tino   | 30204400 |
+| Name           | UCID     |
+|----------------|----------|
+| Rio He         | 30240814 |
+| Ethan Tino     | 30204400 |
+| Othoye Promete | 30194659 |
 
 
 ## Integration Team
