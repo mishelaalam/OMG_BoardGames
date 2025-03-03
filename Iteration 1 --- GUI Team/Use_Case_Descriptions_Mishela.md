@@ -1,6 +1,7 @@
 # Use Case Descriptions
 1.[View Own Player Stats](#use-case-view-own-player-stats)
 2.[View Another Player's Stats](#use-case-view-another-players-stats)
+3.[View Own Win-Loss Record and Achievements](#use-case-view-own-win-loss-record-and-achievements)
 
 <div style="page-break-after: always;"></div>
 
@@ -89,5 +90,44 @@
 2. What stats should be hidden with players with privacy settings?
 3. What will happen to those private profiles who end up on the leaderboard?
 
+<div style="page-break-after: always;"></div>
+
+### Use Case: View Own Win-Loss Record and Achievements
+
+**Iteration**: 1, last modification: March 02, 2025 by Mishela A
+
+**Primary actor:** Player
+
+**Goal in context:** The player wants to view their own win-loss record and achievements.
+
+**Preconditions:** The player is logged in and has played at least one game. 
+
+**Trigger:** The player navigates to their profile page.
+
+**Scenario:**
+1. The player logs in and is on the home page.
+2. Player then clicks on their profile icon or name.
+3. The player's profile page is loaded.
+4. The profile page displays the win-loss record for different games. 
+5. Achievements (badges, trophies, milestones) are listed with descriptions. 
+6. The player can click on an achievement to see details.
+
+**Post Conditions:** The player successfully views their win-loss record and achievements.
+
+**Exceptions:** If the player has no achievements, a placeholder message will be shown.
+
+**Priority:** Medium.
+
+**When available**: First iteration.
+
+**Frequency of use**: Occasionally.
+
+**Channel to actor**: GUI.
+
+**Secondary actors**: None.
+
+**Channels to secondary actors**: None.
+
+**Open issues:** None.
 
 <div style="page-break-after: always;"></div>
