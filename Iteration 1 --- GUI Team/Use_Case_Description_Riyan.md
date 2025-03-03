@@ -1,7 +1,11 @@
-# Use Case: In-game Chat
-### Iteration: Initial 
-### Primary Actor: Players
-### Goal in Context: Enable the player to communicate with other players during gameplay through in-game chat.
+# Use Case: 
+In-game Chat
+### Iteration: 
+Initial 
+### Primary Actor: 
+Players
+### Goal in Context: 
+Enable the player to communicate with other players during gameplay through in-game chat.
 
 ### Preconditions:
 * The system is online and accessible.
