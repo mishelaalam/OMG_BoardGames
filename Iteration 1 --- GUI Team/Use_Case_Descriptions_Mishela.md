@@ -1,8 +1,158 @@
-# Use Case Descriptions
-1.[View Own Player Stats](#use-case-view-own-player-stats)
-2.[View Another Player's Stats](#use-case-view-another-players-stats)
-3.[View Own Win-Loss Record and Achievements](#use-case-view-own-win-loss-record-and-achievements)
-4.[View Another Player's Win-Loss Record and Achievements](#use-case-view-another-players-win-loss-record-and-achievements)
+# Use Case Descriptions - GUI Team
+
+## Outside Games
+1.[Login Page](#use-case-login-page)
+2.[Create New Profile](#use-case-create-new-profile)
+3.[Edit Profile](#use-case-edit-profile)
+4.[View Own Player Stats](#use-case-view-own-player-stats)
+5.[View Another Player's Stats](#use-case-view-another-players-stats)
+6.[View Own Win-Loss Record and Achievements](#use-case-view-own-win-loss-record-and-achievements)
+7.[View Another Player's Win-Loss Record and Achievements](#use-case-view-another-players-win-loss-record-and-achievements)
+8.[Friends Management](#use-case-friends-management)
+9.[Recently Played Games](#use-case-recently-played-games)
+
+## Inside Games
+
+<div style="page-break-after: always;"></div>
+
+### Use Case: Login Page
+
+**Iteration:** 1 modification done by Milad
+
+**Primary Actor:** Player
+
+**Goal in Context:** Allow a registered player to access their account.
+
+**Preconditions:**
+1. The system is online and accessible.
+2. The user has a registered account.
+
+**Trigger:** The player navigates to the login screen and enters their credentials.
+
+**Scenario:**
+1. The player enters their username and password.
+2. The system verifies the credentials with the authentication database.
+3. If valid, the system grants access and loads the player's profile.
+4. The system redirects the player to the main dashboard.
+
+**Exceptions:**
+1. If the credentials are incorrect, the system displays an error message and allows retrying.
+2. If the authentication server is down, an error message is shown, and the user is prompted to try again later.
+
+**Priority:** High, as logging in is required to access the game platform.
+
+**When Available:** First increment.
+
+**Frequency of Use:** Frequent.
+
+**Channel to Actor:** application interface.
+
+**Secondary Actors:** Authentication database.
+
+**Channels to Secondary Actors:** Secure API request to verify credentials.
+
+**Open Issues:**
+1. Should the system prompt users with a "Forgot Username or Password?" option after multiple failed login attempts?
+2. How should the system handle failed login attempts? (Should there be a limit before temporary lockout?)
+
+<div style="page-break-after: always;"></div>
+
+### Use Case: Create New Profile
+
+**Iteration:** 1, modification by Nancy
+
+**Primary Actor:** User (Player)
+
+**Goal in Context:** User successfully creates a new profile to access the Online Multiplayer Board Game (OMG) platform.
+
+**Preconditions:**
+1. The user has launched the OMG platform.
+2. The user is on the login/signup screen. 
+3. The system is connected to the backend services.
+
+**Trigger:** The user selects the "Create New Profile" option.
+
+**Scenario:**
+1. The system displays a profile creation form with fields for username, password, email (optional), and avatar selection.
+2. The user enters the required information and submits the form.
+3. The system validates the input:
+   - Ensures the username is unique.
+   - Ensures the password meets security requirements.
+   - Checks for any invalid input.
+4. If validation passes, the system creates a new user profile.
+5. The system confirms successful profile creation and redirects the user to the dashboard.
+
+**Post conditions:**
+1. A new user profile is created and stored in the system.
+2. The user is redirected to the main dashboard.
+
+**Exceptions:**
+1. Username is already taken:
+   - The system prompts the user to choose a different username.
+2. Weak password entered:
+   - The system prompts the user to enter a stronger password.
+3. Network or server issue occurs:
+   - The system displays an error message and prompts the user to try again later.
+
+**Priority:** High, because profile creation is essential for accessing the platform and engaging with its core features.
+
+**When Available:** During user registration.
+
+**Frequency of Use:** Every new user registration.
+
+**Channel to Actor:** GUI, Application interface.
+
+**Secondary Actors:** Authentication system.
+
+**Channel to Secondary Actors:** Secure API requests for email verification
+
+**Open Issues:** None.
+
+<div style="page-break-after: always;"></div>
+
+### Use Case: Edit Profile
+
+**Iteration:** 1 modification by Ipshita
+
+**Primary Actor:** Player
+
+**Goal in Context:** Allow a player to update their profile details, such as username, avatar, and bio.
+
+**Preconditions:**
+1. The player must be logged into their account.
+2. The profile editing feature must be functional.
+
+**Trigger:** The player selects the "Edit Profile" option from their profile page.
+
+**Scenario:**
+1. The player navigates to their profile page.
+2. The system displays their current profile details.
+3. The player selects "Edit Profile."
+4. The system allows the player to modify fields such as username, avatar, and bio.
+5. The player saves the changes.
+6. The system validates and updates the profile.
+7. The system displays a confirmation message.
+
+**Exceptions:**
+1. If the username is already taken, an error message is displayed.
+2. If an invalid input is entered (e.g., special characters in username), the system prompts for corrections.
+3. If the update fails due to a server issue, the system displays an error and asks the player to try again later.
+
+**Priority:** High—important for user personalization.
+
+**When Available:** First increment.
+
+**Frequency of Use:** Occasional.
+
+**Channel to Actor:** Application interface.
+
+**Secondary Actors:** Authentication system.
+
+**Channels to Secondary Actors:** Secure API request to update player information.
+
+**Open Issues:**
+1. Should there be a limit on username changes?
+2. Should profile updates require email verification?
 
 <div style="page-break-after: always;"></div>
 
@@ -177,5 +327,97 @@
 **Channels to secondary actors**: None.
 
 **Open issues:** None.
+
+<div style="page-break-after: always;"></div>
+
+### Use Case: Friends Management
+
+**Iteration:** 1,  by Ipshita
+
+**Primary Actor:** Player
+
+**Goal in Context:** Allow a player to manage their friend list by adding, removing, and accepting friend requests.
+
+**Preconditions:**
+1. The player must be logged in.
+2. The friend system must be functional.
+
+**Trigger:** The player navigates to the "Friends" tab from their profile.
+
+**Scenario:**
+1. The player selects the "Friends" tab.
+2. The system displays the player’s current friend list and pending requests.
+3. The player performs one of the following actions:
+   - Sends a friend request by searching for a player.
+   - Accepts or declines a pending request.
+   - Removes an existing friend.
+4. The system processes the request and updates the friend list accordingly.
+5. A confirmation message is displayed.
+
+**Exceptions:**
+1. If the player has reached the friend limit, a notification is shown.
+2. If the player tries to add an invalid username, an error message is displayed.
+3. If the friend system is down, an error message is shown.
+
+**Priority:** Medium—important for social interaction.
+
+**When Available:** First increment.
+
+**Frequency of Use:** Frequent.
+
+**Channel to Actor:** Application interface.
+
+**Secondary Actors:** Friend system, matchmaking system.
+
+**Channels to Secondary Actors:** Friend request database, matchmaking server.
+
+**Open Issues:**
+1. Should there be a cooldown for sending friend requests?
+2. Should blocking a player also remove them from the friend list?
+
+<div style="page-break-after: always;"></div>
+
+### Use Case: Recently Played Games
+
+**Iteration:** 1 , by Ipshita
+
+**Primary Actor:** Player
+
+**Goal in Context:** Allow a player to view a list of their recently played games, including match details.
+
+**Preconditions:**
+1. The player must have participated in at least one game session.
+2. The match history system must be functional.
+
+**Trigger:** The player navigates to their profile page and selects "Recently Played Games."
+
+**Scenario:**
+1. The player selects the "Recently Played Games" tab.
+2. The system retrieves and displays a list of recent matches.
+3. The player can click on a game to view details such as:
+   - Opponent’s username.
+   - Date and time of the match.
+   - Final result (win/loss/draw).
+4. If the player selects a match, the system loads and displays relevant statistics.
+
+**Exceptions:**
+1. If no matches have been played, a message is displayed indicating no recent games.
+2. If the match history data is unavailable, an error message is shown.
+
+**Priority:** Medium—useful for tracking progress.
+
+**When Available:** First increment.
+
+**Frequency of Use:** Occasional.
+
+**Channel to Actor:** Application interface.
+
+**Secondary Actors:** Match history system.
+
+**Channels to Secondary Actors:** Game database, player profile system.
+
+**Open Issues:**
+1. Should match history include replay functionality?
+2. How many recent matches should be stored?  
 
 <div style="page-break-after: always;"></div>
