@@ -1,5 +1,4 @@
-# Use Case: 
-In-game Chat
+# Use Case: In-game Chat
 ### Iteration: 
 Initial 
 ### Primary Actor: 
