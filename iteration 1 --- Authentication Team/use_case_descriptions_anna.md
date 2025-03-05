@@ -429,3 +429,62 @@ it to the generated OTP.
 - Application interfaces and GUI in the 0mG platform.
 
 **Open Issues:** N/A
+
+---
+
+## Use Case: Send Email Notification After 3 Failed Login Attempts
+**Use Case:** Send Email Notification After 3 Failed Login Attempts
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** After a user has incorrectly inputted a password during login
+three times, the system will send an email notification to the email linked to the account.
+
+**Preconditions:**
+- The system is online.
+- The user has launched the 0mG platform.
+- The user is on the login page.
+- The user has inputted a valid username in the username field.
+- The user has inputted a password in the password field incorrectly three times.
+- A request to authenticate an account has been received.
+
+**Trigger:**
+- The user has inputted three incorrect password entries.
+
+**Scenario:**
+1. The system tracks the number of incorrect password entries the user has inputted.
+2. If the number of incorrect password entries exceeds three, access the corresponding
+email to the account in the user authentication database.
+3. Email the account holder through an email service provider that an attempted login has taken place.
+
+**Post Conditions:** N/A
+
+**Exceptions:**
+1. Network or server issue:
+   - The system is unable to access the user authentication database.
+   - Secure API requests fail.
+2. The email service provider is unable to email the account holder.
+
+**Priority:** High
+- Emailing account holders when an attempted login has taken place is essential to
+securing accounts and preventing theft. 
+  - This is a key security measure that validates if an attempted login was made by the
+account holder, allowing for enhanced monitoring of user accounts and protecting account data.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** Medium
+- Will be used whenever an attempted login resulted in three incorrect password entries.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** Email Service
+
+**Channel to Secondary Actors:**
+- System connects to an email service provider using a server-side script to
+  send an email warning the account holder of three failed login attempts.
+
+**Open Issues:** N/A
