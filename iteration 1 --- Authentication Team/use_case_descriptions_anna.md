@@ -263,32 +263,28 @@ uniqueness between accounts, and acts as a fundamental step in account creation.
 
 ---
 
-## Use Case: Validate Username
-**Use Case:** Validate Username
+## Use Case: Check Username Exists
+**Use Case:** Check Username Exists
 
 **Iteration:** 1
 
 **Primary Actor:** System
 
 **Goal in Context:** The system will use an inputted username during account 
-creation, validating the username in the user authentication database.
+creation, checking if the username already exists in the user authentication database.
 
 **Preconditions:**
 - The user has launched the 0mG platform.
-- The user has inputted a username for account creation.
 - The system is online.
 
 **Trigger:**
-- The user has inputted a username for their account in the username field.
+- The user has inputted a username for account creation in the username field.
 
 **Scenario:**
-1. The system checks if the inputted username is an empty field.
-    - If it is, flag the entry as invalid and notify the user through the interface.
-    - If it isn't, proceed to step 2.
-2. The system checks if the username already exists in the user authentication database.
+1. The system checks if the username already exists in the user authentication database.
     - If the username is not unique, flags the entry as invalid and notifies the user through the interface.
-    - If it is, proceed to step 3.
-3. If the username is unique and non-empty, flag the entry as valid.
+    - If it is, proceed to step 2.
+2. If the username is unique and non-empty, flag the entry as valid.
 
 **Post Conditions:**
 1. The system validates the user's email and password.
@@ -298,13 +294,13 @@ creation, validating the username in the user authentication database.
 **Exceptions:**
 1. Username is invalid.
     - Username is an empty field.
-    - Username already exists.
+    - Username already exists in the user authentication database.
 2. Network or server issue:
     - The system is unable to access the user authentication database.
     - Secure API requests fail.
 
 **Priority:** High
-- Ensuring the system is able to validate the inputted username is a fundamental
+- Ensuring the system is able to verify that the inputted username is unique is a fundamental
 step in account creation, and allows users to access core platform features.
 
 **When Available:** 1st Iteration.
