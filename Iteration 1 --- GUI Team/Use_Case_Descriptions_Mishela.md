@@ -25,7 +25,7 @@
 
 **Preconditions:**
 1. The system is online and accessible.
-2. The user has a registered account.
+2. The user has a registered account or an option to create one.
 
 **Trigger:** The player navigates to the login screen and enters their credentials.
 
@@ -34,10 +34,12 @@
 2. The system verifies the credentials with the authentication database.
 3. If valid, the system grants access and loads the player's profile.
 4. The system redirects the player to the main dashboard.
+5. If the player does not have an account, they can select "Register" to create a new account.
 
 **Exceptions:**
 1. If the credentials are incorrect, the system displays an error message and allows retrying.
 2. If the authentication server is down, an error message is shown, and the user is prompted to try again later.
+3. If the player does not have an account, the system redirects them to the Registration Page to create an account.
 
 **Priority:** High, as logging in is required to access the game platform.
 
