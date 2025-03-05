@@ -53,10 +53,13 @@ and accessing the 0mG platform.
 **Channel to Actor:** 
 - Secure API requests for authentication.
 
-**Secondary Actors:** User
+**Secondary Actors:**
+1. User
+2. User Authentication Database
 
 **Channel to Secondary Actors:**
-- Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the 0mG platform.
+2. Secure API requests.
 
 **Open Issues:** N/A
 
@@ -114,10 +117,13 @@ step in account creation, and allows users to access core platform features.
 **Channel to Actor:**
 - Secure API requests for authentication.
 
-**Secondary Actors:** User
+**Secondary Actors:**
+1. User
+2. User Authentication Database
 
 **Channel to Secondary Actors:**
-- Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the 0mG platform.
+2. Secure API requests.
 
 **Open Issues:** N/A
 
@@ -179,10 +185,13 @@ creation, validating the email in the user authentication database.
 **Channel to Actor:**
 - Secure API requests for authentication.
 
-**Secondary Actors:** User
+**Secondary Actors:**
+1. User
+2. User Authentication Database
 
 **Channel to Secondary Actors:**
-- Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the 0mG platform.
+2. Secure API requests.
 
 **Open Issues:** N/A
 
@@ -243,5 +252,59 @@ creation, validating the password in the user authentication database.
 
 **Channel to Secondary Actors:**
 - Application interfaces and GUI in the 0mG platform.
+
+**Open Issues:** N/A
+
+
+
+## Use Case: Authenticate User
+**Use Case:** Authenticate User
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will use inputted user data (username, email, password)
+to authenticate an account.
+
+**Preconditions:**
+- The system is online.
+- A request to authenticate an account has been received.
+
+**Trigger:**
+- The system is requested to authenticate an account.
+  - Example: From incorrectly inputting a password three times.
+
+**Scenario:**
+1. The system retrieves user account data from the user authentication database.
+    - Includes username, password, and email.
+
+**Post Conditions:**
+1. The system proceeds with an authentication method:
+    - Send a one-time password for two-factor authentication.
+    - Verify one-time password.
+    - Email notification.
+
+**Exceptions:**
+1. Network or server issue:
+    - The system is unable to access the user authentication database.
+    - Secure API requests fail.
+
+**Priority:** High
+- Ensuring the system is able to authenticate an account and validate account information
+  through the user authentication database is essential in securing account data.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will frequently be used to authenticate user account data.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** User Authentication Database
+
+**Channel to Secondary Actors:**
+- Secure API requests.
 
 **Open Issues:** N/A
