@@ -185,3 +185,63 @@ creation, validating the email in the user authentication database.
 - Application interfaces and GUI in the 0mG platform.
 
 **Open Issues:** N/A
+
+
+
+## Use Case: Validate Password
+**Use Case:** Validate Password
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will use an inputted password during account
+creation, validating the password in the user authentication database.
+
+**Preconditions:**
+- The user has launched the 0mG platform.
+- The user has inputted a password for account creation.
+- The system is online.
+
+**Trigger:**
+- The user has inputted a password for their account in the password field.
+
+**Scenario:**
+1. The system checks if the inputted password is an empty field.
+    - If it is, flag the entry as invalid and notify the user through the interface.
+    - If it isn't, proceed to step 2.
+2. The system checks if the password is at least 6 characters long.
+    - If it isn't, flag the entry as invalid and notify the user through the interface.
+    - If it is, proceed to step 3.
+3. If the password is non-empty and at least 6 characters long, flag the entry as valid.
+
+**Post Conditions:**
+1. The system proceeds to authenticate the user.
+2. The user's account information (username, email, and password) are stored in the user authentication database.
+
+**Exceptions:**
+1. Password is invalid.
+    - Password is an empty field.
+    - Password is not at least 6 characters long.
+2. Network or server issue:
+    - The system is unable to access the user authentication database.
+    - Secure API requests fail.
+
+**Priority:** High
+- Ensuring the system is able to validate the inputted password is a fundamental
+  step in account creation, and allows users to access core platform features.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will always be used by new users.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** User
+
+**Channel to Secondary Actors:**
+- Application interfaces and GUI in the 0mG platform.
+
+**Open Issues:** N/A
