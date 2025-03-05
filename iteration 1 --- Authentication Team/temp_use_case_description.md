@@ -103,3 +103,57 @@ Only users that request to change their username will use this feature.
 
 **Open Issues:** N/A
 
+-----
+
+**Use Case:** View Profile
+
+**Iteration:** 1
+
+**Primary Actor:** User
+
+**Goal in Context:** The user would like to view their account profile, including their game statistics (win/loss, # of games played).
+
+**Preconditions:**
+- The user has launched the OmG platform.
+- The system is online.
+
+**Trigger:**
+The user has logged into the OmG system and clicked the button indicating that they want to view their profile.
+
+**Scenario:**
+1. The user logs in to the OmG system.
+    - If the username or password does not match the information stored in the user authentication database, they are not allowed to log in
+    - If the username and password match, continue
+2. The system displays options for the user to view certain information
+    - The user can view Game Statistics which includes win/loss, # of games played and what type of game, ranking and leaderboard information
+    - The user can view their account information including username and email
+    - The user will not be able to view their password
+    - The user will have the option to change their username or password
+3. The user can log out or continue to the games page to play.
+
+**Post conditions:**
+N/A
+
+**Exceptions:**
+1. The user does not enter the correct username or password stored in the user authentication database.
+    - Username does not match
+    - Password does not match
+    - Username does not exist
+
+**Priority:** High
+This allows the user to view all information associated with their account and gives them access to features such as changing their username or password and game statistics.
+
+**When Available:** 1st iteration
+
+**Frequency of Use:** High
+Users will be checking their game statistics and leaderboard rankings as well as account information frequently.
+
+**Channel to Actor:**
+- User to GUI/server
+
+**Secondary Actors:** Database
+
+**Channel to Secondary Actors:**
+- User interface to database
+
+**Open Issues:** N/A
