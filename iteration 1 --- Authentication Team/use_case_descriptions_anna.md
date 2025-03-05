@@ -370,3 +370,62 @@ their identity.
 send an email with the OTP password.
 
 **Open Issues:** N/A
+
+---
+
+## Use Case: Verify OTP
+**Use Case:** Verify OTP
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will verify the OTP inputted by the user.
+
+**Preconditions:**
+- The system is online.
+- A request to authenticate an account has been received.
+- The user has received their OTP and inputted it into the appropriate field in the interface.
+
+**Trigger:**
+- The user has inputted their OTP into the appropriate field in the interface.
+
+**Scenario:**
+1. The system compares the inputted one-time password to the unique, generated one-time
+password.
+   - If the codes match, the entry is valid; notify the user that authentication is successful.
+   - If the codes do not match, the entry is invalid; notify the user that the inputted code is incorrect.
+
+**Post Conditions:**
+1. Notify the user if authentication was successful or not.
+
+**Exceptions:**
+1. Network or server issue:
+   - The system is unable to access the user authentication database.
+   - Secure API requests fail.
+2. The cryptographic algorithm for generating an OTP does not function correctly.
+3. A user email has not been received, so the OTP cannot be sent to the user through a
+   verified email service.
+4. The email service provider is unable to send the email with the OTP to the user.
+5. The user inputs the OTP incorrectly.
+
+**Priority:** High
+- Verifying the one-time password inputted by the user is a fundamental step in 
+authentication and verifying user identity.
+   - The system must be able to verify that the user has received the OTP and compare
+it to the generated OTP.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will frequently be used to authenticate user account data.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** User
+
+**Channel to Secondary Actors:**
+- Application interfaces and GUI in the 0mG platform.
+
+**Open Issues:** N/A
