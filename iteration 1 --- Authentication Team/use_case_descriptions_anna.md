@@ -104,7 +104,72 @@ creation, validating the username in the user authentication database.
 
 **Priority:** High
 - Ensuring the system is able to validate the inputted username is a fundamental
-step in account creation, which allows users to access core platform features.
+step in account creation, and allows users to access core platform features.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will always be used by new users.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** User
+
+**Channel to Secondary Actors:**
+- Application interfaces and GUI in the 0mG platform.
+
+**Open Issues:** N/A
+
+
+
+## Use Case: Validate Email
+**Use Case:** Validate Email
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will use an inputted email during account
+creation, validating the email in the user authentication database.
+
+**Preconditions:**
+- The user has launched the 0mG platform.
+- The user has inputted an email for account creation.
+- The system is online.
+
+**Trigger:**
+- The user has inputted an email for their account in the email field.
+
+**Scenario:**
+1. The system checks if the inputted email is an empty field.
+    - If it is, flag the entry as invalid and notify the user through the interface.
+    - If it isn't, proceed to step 2.
+2. The system checks if the email is from a valid email provider.
+    - If it isn't, flag the entry as invalid and notify the user through the interface.
+    - If it is, proceed to step 3.
+3. The system checks if the email already exists in the user authentication database.
+    - If the email is not unique, flags the entry as invalid and notifies the user through the interface.
+    - If it is, proceed to step 3.
+4. If the email is unique, from an authorized email provider, and non-empty, flag the entry as valid.
+
+**Post Conditions:**
+1. The system validates the user's password.
+2. The system proceeds to authenticate the user.
+3. The user's account information (username, email, and password) are stored in the user authentication database.
+
+**Exceptions:**
+1. Email is invalid.
+    - Email is an empty field.
+    - Email already exists.
+    - Email is not from a verified email provider.
+2. Network or server issue:
+    - The system is unable to access the user authentication database.
+    - Secure API requests fail.
+
+**Priority:** High
+- Ensuring the system is able to validate the inputted email is a fundamental
+  step in account creation, and allows users to access core platform features.
 
 **When Available:** 1st Iteration.
 
