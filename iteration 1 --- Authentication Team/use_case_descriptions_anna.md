@@ -65,6 +65,130 @@ and accessing the 0mG platform.
 
 ---
 
+## Use Case: Validate Password
+**Use Case:** Validate Password
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will use an inputted password during account
+creation, validating the password in the user authentication database.
+
+**Preconditions:**
+- The user has launched the 0mG platform.
+- The user has inputted a password for account creation.
+- The system is online.
+
+**Trigger:**
+- The user has inputted a password for their account in the password field.
+
+**Scenario:**
+1. The system checks if the password is at least 6 characters long.
+   - If it isn't, flag the entry as invalid and notify the user through the interface.
+   - If it is, proceed to step 2.
+2. If the password is at least 6 characters long, flag the entry as valid.
+
+**Post Conditions:**
+1. The system proceeds to authenticate the user.
+2. The user's account information (username, email, and password) are stored in the user authentication database.
+
+**Exceptions:**
+1. Password is invalid.
+   - Password is an empty field.
+   - Password is not at least 6 characters long.
+2. Network or server issue:
+   - The system is unable to access the user authentication database.
+   - Secure API requests fail.
+
+**Priority:** High
+- Ensuring the system is able to validate the inputted password is a fundamental
+  step in account creation, and allows users to access core platform features.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will always be used by new users.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** User
+
+**Channel to Secondary Actors:**
+- Application interfaces and GUI in the 0mG platform.
+
+**Open Issues:** N/A
+
+---
+
+## Use Case: Empty Entry Warning
+**Use Case:** Empty Entry Warning
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will give a warning that either the inputted username,
+email, or password field is empty.
+
+**Preconditions:**
+- The user has launched the 0mG platform.
+- The system is online.
+
+**Trigger:**
+- The user has attempted to create an account with empty entries for username, email, or password.
+
+**Scenario:**
+1. The system checks if the inputted username is an empty field.
+   - If it is, flag the entry as invalid and notify the user through the interface.
+   - If it isn't, proceed to step 2.
+2. The system checks if the inputted email is an empty field.
+   - If it is, flag the entry as invalid and notify the user through the interface.
+   - If it isn't, proceed to step 3.
+3. The system checks if the inputted password is an empty field.
+   - If it is, flag the entry as invalid and notify the user through the interface.
+   - If it isn't, proceed to step 4.
+4. User has inputted data for each field, proceed to checking if user information already
+exists in the user authentication database.
+
+**Post Conditions:**
+1. The system checks if the username and email already exist in the user authentication database.
+2. The system proceeds to authenticate the user.
+3. The user's account information (username, email, and password) are stored in the user authentication database.
+
+**Exceptions:**
+1. Username is invalid.
+   - Username is an empty field.
+2. Email is invalid.
+   - Email is an empty field.
+3. Password is invalid.
+   - Password is an empty field.
+4. Network or server issue:
+   - Inputted user data is not passed to the system from the interface.
+   - Secure API requests fail.
+
+**Priority:** High
+- Checking for empty entries in the username, email, and password field is necessary for
+error prevention in the account creation system.
+- Prevents the system from attempting to find empty entries in the user authentication database.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Checking for empty entries will always be used during account creation.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** N/A
+
+**Channel to Secondary Actors:** N/A
+
+**Open Issues:** N/A
+
+---
+
 ## Use Case: Validate Username
 **Use Case:** Validate Username
 
@@ -192,66 +316,6 @@ creation, validating the email in the user authentication database.
 **Channel to Secondary Actors:**
 1. Application interfaces and GUI in the 0mG platform.
 2. Secure API requests.
-
-**Open Issues:** N/A
-
----
-
-## Use Case: Validate Password
-**Use Case:** Validate Password
-
-**Iteration:** 1
-
-**Primary Actor:** System
-
-**Goal in Context:** The system will use an inputted password during account
-creation, validating the password in the user authentication database.
-
-**Preconditions:**
-- The user has launched the 0mG platform.
-- The user has inputted a password for account creation.
-- The system is online.
-
-**Trigger:**
-- The user has inputted a password for their account in the password field.
-
-**Scenario:**
-1. The system checks if the inputted password is an empty field.
-    - If it is, flag the entry as invalid and notify the user through the interface.
-    - If it isn't, proceed to step 2.
-2. The system checks if the password is at least 6 characters long.
-    - If it isn't, flag the entry as invalid and notify the user through the interface.
-    - If it is, proceed to step 3.
-3. If the password is non-empty and at least 6 characters long, flag the entry as valid.
-
-**Post Conditions:**
-1. The system proceeds to authenticate the user.
-2. The user's account information (username, email, and password) are stored in the user authentication database.
-
-**Exceptions:**
-1. Password is invalid.
-    - Password is an empty field.
-    - Password is not at least 6 characters long.
-2. Network or server issue:
-    - The system is unable to access the user authentication database.
-    - Secure API requests fail.
-
-**Priority:** High
-- Ensuring the system is able to validate the inputted password is a fundamental
-  step in account creation, and allows users to access core platform features.
-
-**When Available:** 1st Iteration.
-
-**Frequency of Use:** High
-- Will always be used by new users.
-
-**Channel to Actor:**
-- Secure API requests for authentication.
-
-**Secondary Actors:** User
-
-**Channel to Secondary Actors:**
-- Application interfaces and GUI in the 0mG platform.
 
 **Open Issues:** N/A
 
