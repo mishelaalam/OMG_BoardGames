@@ -63,7 +63,7 @@ and accessing the 0mG platform.
 
 **Open Issues:** N/A
 
-
+---
 
 ## Use Case: Validate Username
 **Use Case:** Validate Username
@@ -127,7 +127,7 @@ step in account creation, and allows users to access core platform features.
 
 **Open Issues:** N/A
 
-
+---
 
 ## Use Case: Validate Email
 **Use Case:** Validate Email
@@ -195,7 +195,7 @@ creation, validating the email in the user authentication database.
 
 **Open Issues:** N/A
 
-
+---
 
 ## Use Case: Validate Password
 **Use Case:** Validate Password
@@ -255,7 +255,7 @@ creation, validating the password in the user authentication database.
 
 **Open Issues:** N/A
 
-
+---
 
 ## Use Case: Authenticate User
 **Use Case:** Authenticate User
@@ -306,5 +306,67 @@ to authenticate an account.
 
 **Channel to Secondary Actors:**
 - Secure API requests.
+
+**Open Issues:** N/A
+
+---
+
+## Use Case: Send OTP for 2FA
+**Use Case:** Send OTP for 2FA
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will send a one-time password to the user for two-factor 
+authentication.
+
+**Preconditions:**
+- The system is online.
+- A request to authenticate an account has been received.
+  - Account email has been given.
+
+**Trigger:**
+- The system is requested to authenticate an account.
+   - Example: From incorrectly inputting a password three times.
+
+**Scenario:**
+1. The system generates a one-time password using cryptographic algorithms involving 
+a secret seed and time-sensitive variable.
+   - This is combined and hashed to generate a unique password, which cannot be easily
+predicted.
+2. The system uses the given account email to send the user the OTP through a verified email service.
+
+**Post Conditions:**
+1. The system verifies the OTP inputted by the user into the system.
+
+**Exceptions:**
+1. Network or server issue:
+   - The system is unable to access the user authentication database.
+   - Secure API requests fail.
+2. The cryptographic algorithm for generating an OTP does not function correctly.
+3. A user email has not been received, so the OTP cannot be sent to the user through a
+verified email service.
+4. The email service provider is unable to send the email with the OTP to the user.
+
+**Priority:** High
+- Ensuring the system is able to generate a one-time password and email this password
+to a user is fundamental in the two-factor authentication process of the system.
+  - Without it, there are no alternatives to accurately authenticate a user and verify
+their identity.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will frequently be used to authenticate user account data.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** Email Service.
+
+**Channel to Secondary Actors:**
+- System connects to an email service provider using a server-side script to 
+send an email with the OTP password.
 
 **Open Issues:** N/A
