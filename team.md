@@ -19,7 +19,6 @@
 |--------------------------|-----------|
 | Vivi Vo                  | 302112643 |
 | Milad Rahmani            | 30173120  |
-| Jasper Harvey            | 30206228  |
 | Ipshita Das              | 30177082  |
 | Jham Alyia Manalaysay    | 30170662  |
 | Mishela Alam             | 30009432  |
