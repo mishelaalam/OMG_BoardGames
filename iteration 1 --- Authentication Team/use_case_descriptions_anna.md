@@ -189,6 +189,80 @@ error prevention in the account creation system.
 
 ---
 
+## Use Case: Check User Information Exists
+**Use Case:** Check User Information Exists
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** The system will use an inputted username and email during account
+creation, checking if they already exist in the user authentication database.
+
+**Preconditions:**
+- The user has launched the 0mG platform.
+- The system is online.
+
+**Trigger:**
+- The user has inputted a valid username, email, and password for account creation.
+
+**Scenario:**
+1. The system checks if the inputted username already exists in the user authentication database.
+   - If the username is not unique, flags the entry as invalid and notifies the user through the interface.
+   - If it is, proceed to step 2.
+2. The system checks if the inputted email is from a valid email provider.
+   - If it isn't, flag the entry as invalid and notify the user through the interface.
+   - If it is, proceed to step 3.
+3. The system checks if the inputted email already exists in the user authentication database.
+   - If the email is not unique, flags the entry as invalid and notifies the user through the interface.
+   - If it is, proceed to step 4.
+4. If the username and email are unique (and the email is from a verified email provider), 
+flag the entry as valid.
+
+**Post Conditions:**
+1. The system proceeds to authenticate the user.
+2. The user's account information (username, email, and password) are stored in the user authentication database.
+
+**Exceptions:**
+1. Username is invalid.
+   - Username is an empty field.
+   - Username already exists.
+2. Email is invalid.
+   - Email is an empty field.
+   - Email already exists.
+   - Email is not from a verified email provider.
+3. Network or server issue:
+   - The system is unable to access the user authentication database.
+   - Secure API requests fail.
+
+**Priority:** High
+- Ensuring the system is able to validate the inputted username and email by verifying they
+have not been used in an existing account is necessary for error prevention, preserving
+uniqueness between accounts, and acts as a fundamental step in account creation. 
+  - Allows users to access core platform features.
+  - Allows each account to have a single identity related to their username and email.
+
+**When Available:** 1st Iteration.
+
+**Frequency of Use:** High
+- Will always be used by new users.
+- Will be used when changing usernames or emails.
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:**
+1. User
+2. User Authentication Database
+
+**Channel to Secondary Actors:**
+1. Application interfaces and GUI in the 0mG platform.
+2. Secure API requests.
+
+**Open Issues:** N/A
+
+---
+
 ## Use Case: Validate Username
 **Use Case:** Validate Username
 
