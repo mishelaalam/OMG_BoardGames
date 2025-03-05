@@ -62,8 +62,8 @@ and accessing the 0mG platform.
 
 
 
-## Use Case: Check Username Exists
-**Use Case:** Check Username Exists
+## Use Case: Validate Username
+**Use Case:** Validate Username
 
 **Iteration:** 1
 
