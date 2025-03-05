@@ -323,35 +323,31 @@ step in account creation, and allows users to access core platform features.
 
 ---
 
-## Use Case: Validate Email
-**Use Case:** Validate Email
+## Use Case: Check Email Exists
+**Use Case:** Check Email Exists
 
 **Iteration:** 1
 
 **Primary Actor:** System
 
 **Goal in Context:** The system will use an inputted email during account
-creation, validating the email in the user authentication database.
+creation, checking if the email already exists in the user authentication database.
 
 **Preconditions:**
 - The user has launched the 0mG platform.
-- The user has inputted an email for account creation.
 - The system is online.
 
 **Trigger:**
-- The user has inputted an email for their account in the email field.
+- The user has inputted an email for account creation in the email field.
 
 **Scenario:**
-1. The system checks if the inputted email is an empty field.
-    - If it is, flag the entry as invalid and notify the user through the interface.
-    - If it isn't, proceed to step 2.
-2. The system checks if the email is from a valid email provider.
+1. The system checks if the email is from a valid email provider.
     - If it isn't, flag the entry as invalid and notify the user through the interface.
-    - If it is, proceed to step 3.
-3. The system checks if the email already exists in the user authentication database.
+    - If it is, proceed to step 2.
+2. The system checks if the email already exists in the user authentication database.
     - If the email is not unique, flags the entry as invalid and notifies the user through the interface.
     - If it is, proceed to step 3.
-4. If the email is unique, from an authorized email provider, and non-empty, flag the entry as valid.
+3. If the email is unique, from an authorized email provider, and non-empty, flag the entry as valid.
 
 **Post Conditions:**
 1. The system validates the user's password.
@@ -361,14 +357,14 @@ creation, validating the email in the user authentication database.
 **Exceptions:**
 1. Email is invalid.
     - Email is an empty field.
-    - Email already exists.
+    - Email already exists in the user authentication database.
     - Email is not from a verified email provider.
 2. Network or server issue:
     - The system is unable to access the user authentication database.
     - Secure API requests fail.
 
 **Priority:** High
-- Ensuring the system is able to validate the inputted email is a fundamental
+- Ensuring the system is able to verify that the inputted email is unique is a fundamental
   step in account creation, and allows users to access core platform features.
 
 **When Available:** 1st Iteration.
@@ -403,11 +399,11 @@ to authenticate an account.
 
 **Preconditions:**
 - The system is online.
-- A request to authenticate an account has been received.
 
 **Trigger:**
-- The system is requested to authenticate an account.
-  - Example: From incorrectly inputting a password three times.
+- A request to authenticate an account has been received.
+  - From incorrectly inputting a password three times.
+  - After account creation.
 
 **Scenario:**
 1. The system retrieves user account data from the user authentication database.
@@ -457,12 +453,12 @@ authentication.
 
 **Preconditions:**
 - The system is online.
-- A request to authenticate an account has been received.
-  - Account email has been given.
+- The account email to authenticate has been given.
 
 **Trigger:**
 - The system is requested to authenticate an account.
-   - Example: From incorrectly inputting a password three times.
+   - From incorrectly inputting a password three times.
+   - After account creation.
 
 **Scenario:**
 1. The system generates a one-time password using cryptographic algorithms involving 
@@ -519,7 +515,7 @@ send an email with the OTP password.
 **Preconditions:**
 - The system is online.
 - A request to authenticate an account has been received.
-- The user has received their OTP and inputted it into the appropriate field in the interface.
+- The user has received their OTP via email.
 
 **Trigger:**
 - The user has inputted their OTP into the appropriate field in the interface.
@@ -581,16 +577,15 @@ three times, the system will send an email notification to the email linked to t
 - The user has launched the 0mG platform.
 - The user is on the login page.
 - The user has inputted a valid username in the username field.
-- The user has inputted a password in the password field incorrectly three times.
-- A request to authenticate an account has been received.
 
 **Trigger:**
-- The user has inputted three incorrect password entries.
+- The user has inputted three incorrect password entries, and a request to 
+authenticate an account has been received.
 
 **Scenario:**
 1. The system tracks the number of incorrect password entries the user has inputted.
 2. If the number of incorrect password entries exceeds three, access the corresponding
-email to the account in the user authentication database.
+email for the account in the user authentication database.
 3. Email the account holder through an email service provider that an attempted login has taken place.
 
 **Post Conditions:** N/A
