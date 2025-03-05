@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" version="26.0.16">
+  <diagram name="Page-1" id="GaPz340HIvB3tNHWjJDx">
+    <mxGraphModel dx="595" dy="831" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7L-VsXHsq1Jihuha8406-1" value="Server" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="345" y="470" width="190" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-2" value="+ ip: String&amp;nbsp;&lt;div&gt;+ port: int&lt;/div&gt;&lt;div&gt;+ clients: List&amp;lt;clients&amp;gt;&lt;/div&gt;&lt;div&gt;+ gameState: GameState&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="7L-VsXHsq1Jihuha8406-1" vertex="1">
+          <mxGeometry y="26" width="190" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="7L-VsXHsq1Jihuha8406-1" vertex="1">
+          <mxGeometry y="90" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-4" value="+ initServer(int port): void&lt;div&gt;+ sendClient(packet: Data): void&lt;/div&gt;&lt;div&gt;+ receiveClient(): Data&lt;/div&gt;&lt;div&gt;+ clientConnection(): boolean&lt;/div&gt;&lt;div&gt;+ disconnect(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="7L-VsXHsq1Jihuha8406-1" vertex="1">
+          <mxGeometry y="98" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-6" value="Client" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="770" width="230" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-7" value="+ serverIP: String&amp;nbsp;&lt;div&gt;+ port: int&lt;/div&gt;&lt;div&gt;+ playerID: int&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ input: Input&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ output: Output&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+&amp;nbsp;&lt;/span&gt;gameState: GameState&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="7L-VsXHsq1Jihuha8406-6" vertex="1">
+          <mxGeometry y="26" width="230" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-8" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="7L-VsXHsq1Jihuha8406-6" vertex="1">
+          <mxGeometry y="120" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-9" value="+ connectServerRequest(port: int): void&lt;div&gt;+ sendServer(move: Data): void&lt;/div&gt;&lt;div&gt;+ receiveServer(): GameState&lt;/div&gt;&lt;div&gt;+ disconnect(): void&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="7L-VsXHsq1Jihuha8406-6" vertex="1">
+          <mxGeometry y="128" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="7L-VsXHsq1Jihuha8406-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1.012;entryY=0.02;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=classic;startFill=0;endFill=1;dashed=1;" parent="1" source="7L-VsXHsq1Jihuha8406-6" target="7L-VsXHsq1Jihuha8406-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
