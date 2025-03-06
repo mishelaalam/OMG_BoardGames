@@ -574,7 +574,7 @@
 
 <div style="page-break-after: always;"></div>
 
-## Use Case: Finding a New Match
+# Use Case: Finding a New Match
 
 **Iteration**: 2
 
