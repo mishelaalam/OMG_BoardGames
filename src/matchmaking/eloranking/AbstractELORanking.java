@@ -15,16 +15,27 @@ public abstract class AbstractELORanking {
 
     }
 
+
     public void newRanking(AbstractELORanking opponent, double result) {
         // elo system
         double expectedScore = 1/(1 + Math.pow(10, (opponent.getRank() - getRank())/400.0)); // Expected Score
         long changedRank = Math.round(getRank() + this.kValue * (result - expectedScore)); // Calculate new rank using Expected Score
-        if (changedRank < 0) { // Prevent elo ranking to go below 0
+
+        double opponentResult = 1 - result;
+
+        double opponentES = 1/(1 + Math.pow(10, (getRank() - opponent.getRank())/400.0)); // Opponent Expected Score
+        long opponentCR = Math.round(getRank() + this.kValue * (opponentResult - opponentES));
+
+        setChangedRanking(changedRank);
+        opponent.setChangedRanking(opponentCR);
+    }
+
+    public void setChangedRanking(long newRank) {
+        if (newRank < 0) {
             setRank(0);
         } else {
-            setRank(changedRank);  // Set rank to new score
+            setRank(newRank);
         }
-
     }
 
     public long getRank() {
@@ -41,6 +52,7 @@ public abstract class AbstractELORanking {
         newRanking(opponent, WIN);
     }
 
+    // TODO: May not need when updating both players' ranks.
     public void playerLose(AbstractELORanking opponent) {
         newRanking(opponent, LOSS);
     }
