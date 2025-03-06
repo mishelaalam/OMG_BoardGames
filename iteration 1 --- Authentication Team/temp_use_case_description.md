@@ -11,6 +11,7 @@
 **Preconditions:**
 - The user has launched the OmG platform.
 - The system is online.
+- The user is logged in.
 
 **Trigger:**
 The user has requested to change their password.
@@ -65,6 +66,7 @@ Only users that request to change their password will use this feature.
 **Preconditions:**
 - The user has launched the OmG platform.
 - The system is online.
+- The user is logged in.
 
 **Trigger:**
 The user has requested to change their username.
@@ -131,7 +133,10 @@ The user has logged into the OmG system and clicked the button indicating that t
 4. The user is prompted to enter a new password.
     - If the password entered is blank, the system returns an invalid input error
     - If the password entered is less than 6 characters, the system returns an invalid input error
-5. The password entered by the user is updated to the user's profile in the user authentication database and the user is prompted to log in with the new credentials.
+5. The system checks if the new passwords match when entered twice.
+    - If passwords do not match, the system returns an invalid input error
+    - If passwords match, continue
+6. The password entered by the user is updated to the user's profile in the user authentication database and the user is prompted to log in with the new credentials.
 
 **Post conditions:**
 N/A
