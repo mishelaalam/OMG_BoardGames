@@ -19,7 +19,6 @@
 |--------------------------|-----------|
 | Vivi Vo                  | 302112643 |
 | Milad Rahmani            | 30173120  |
-| Jasper Harvey            | 30206228  |
 | Ipshita Das              | 30177082  |
 | Jham Alyia Manalaysay    | 30170662  |
 | Mishela Alam             | 30009432  |
@@ -45,13 +44,15 @@
 | Katrina Chu     | 30137415  |
 | Othoye Promete  | 30194659  |
 | Yutong Wang     | 30205763  |
+| Rio He          | 30240814 |
 
 ## Leaderboard & Matchmaking Team
-| Name           | UCID     |
-|----------------|----------|
-| Rio He         | 30240814 |
-| Ethan Tino     | 30204400 |
-| Othoye Promete | 30194659 |
+| Name            | UCID     |
+|-----------------|----------|
+| Rio He          | 30240814 |
+| Ethan Tino      | 30204400 |
+| Othoye Promete  | 30194659 |
+| Anna Khoriakova | 30207435 |
 
 
 ## Integration Team
