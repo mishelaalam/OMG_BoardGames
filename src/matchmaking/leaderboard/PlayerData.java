@@ -28,6 +28,8 @@ public class PlayerData {
             case "tictactoe":
                 newPlayer = new TicTacToeELORanking();
                 break;
+            default:
+                throw new IllegalStateException("Unexpected value: " + gamename.toLowerCase());
         }
         int playerID = addplayerID++;
         players.put(playerID, newPlayer);
