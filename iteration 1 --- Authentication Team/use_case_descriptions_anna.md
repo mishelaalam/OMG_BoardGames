@@ -9,7 +9,7 @@
 to validate and create a new account, storing it in the user authentication database.
 
 **Preconditions:**
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The system is online.
 
 **Trigger:** 
@@ -42,10 +42,10 @@ to validate and create a new account, storing it in the user authentication data
 **Priority:** High
 - Ensuring the system is able to create an account and validate account information
 through the user authentication database is essential in creating a new profile 
-and accessing the 0mG platform.
+and accessing the OMG platform.
   - Allows users to interact and engage with fundamental program features.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will always be used by new users.
@@ -58,7 +58,7 @@ and accessing the 0mG platform.
 2. User Authentication Database
 
 **Channel to Secondary Actors:**
-1. Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the OMG platform.
 2. Secure API requests.
 
 **Open Issues:** N/A
@@ -76,7 +76,7 @@ and accessing the 0mG platform.
 creation, validating the password in the user authentication database.
 
 **Preconditions:**
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The user has inputted a password for account creation.
 - The system is online.
 
@@ -105,7 +105,7 @@ creation, validating the password in the user authentication database.
 - Ensuring the system is able to validate the inputted password is a fundamental
   step in account creation, and allows users to access core platform features.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will always be used by new users.
@@ -116,7 +116,7 @@ creation, validating the password in the user authentication database.
 **Secondary Actors:** User
 
 **Channel to Secondary Actors:**
-- Application interfaces and GUI in the 0mG platform.
+- Application interfaces and GUI in the OMG platform.
 
 **Open Issues:** N/A
 
@@ -133,7 +133,7 @@ creation, validating the password in the user authentication database.
 email, or password field is empty.
 
 **Preconditions:**
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The system is online.
 
 **Trigger:**
@@ -173,7 +173,7 @@ exists in the user authentication database.
 error prevention in the account creation system.
 - Prevents the system from attempting to find empty entries in the user authentication database.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Checking for empty entries will always be used during account creation.
@@ -200,7 +200,7 @@ error prevention in the account creation system.
 creation, checking if they already exist in the user authentication database.
 
 **Preconditions:**
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The system is online.
 
 **Trigger:**
@@ -242,7 +242,7 @@ uniqueness between accounts, and acts as a fundamental step in account creation.
   - Allows users to access core platform features.
   - Allows each account to have a single identity related to their username and email.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will always be used by new users.
@@ -256,7 +256,7 @@ uniqueness between accounts, and acts as a fundamental step in account creation.
 2. User Authentication Database
 
 **Channel to Secondary Actors:**
-1. Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the OMG platform.
 2. Secure API requests.
 
 **Open Issues:** N/A
@@ -274,7 +274,7 @@ uniqueness between accounts, and acts as a fundamental step in account creation.
 creation, checking if the username already exists in the user authentication database.
 
 **Preconditions:**
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The system is online.
 
 **Trigger:**
@@ -303,7 +303,7 @@ creation, checking if the username already exists in the user authentication dat
 - Ensuring the system is able to verify that the inputted username is unique is a fundamental
 step in account creation, and allows users to access core platform features.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will always be used by new users.
@@ -316,7 +316,7 @@ step in account creation, and allows users to access core platform features.
 2. User Authentication Database
 
 **Channel to Secondary Actors:**
-1. Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the OMG platform.
 2. Secure API requests.
 
 **Open Issues:** N/A
@@ -334,7 +334,7 @@ step in account creation, and allows users to access core platform features.
 creation, checking if the email already exists in the user authentication database.
 
 **Preconditions:**
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The system is online.
 
 **Trigger:**
@@ -367,7 +367,7 @@ creation, checking if the email already exists in the user authentication databa
 - Ensuring the system is able to verify that the inputted email is unique is a fundamental
   step in account creation, and allows users to access core platform features.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will always be used by new users.
@@ -380,7 +380,7 @@ creation, checking if the email already exists in the user authentication databa
 2. User Authentication Database
 
 **Channel to Secondary Actors:**
-1. Application interfaces and GUI in the 0mG platform.
+1. Application interfaces and GUI in the OMG platform.
 2. Secure API requests.
 
 **Open Issues:** N/A
@@ -424,7 +424,7 @@ to authenticate an account.
 - Ensuring the system is able to authenticate an account and validate account information
   through the user authentication database is essential in securing account data.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will frequently be used to authenticate user account data.
@@ -485,7 +485,7 @@ to a user is fundamental in the two-factor authentication process of the system.
   - Without it, there are no alternatives to accurately authenticate a user and verify
 their identity.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will frequently be used to authenticate user account data.
@@ -545,7 +545,7 @@ authentication and verifying user identity.
    - The system must be able to verify that the user has received the OTP and compare
 it to the generated OTP.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** High
 - Will frequently be used to authenticate user account data.
@@ -556,7 +556,7 @@ it to the generated OTP.
 **Secondary Actors:** User
 
 **Channel to Secondary Actors:**
-- Application interfaces and GUI in the 0mG platform.
+- Application interfaces and GUI in the OMG platform.
 
 **Open Issues:** N/A
 
@@ -574,7 +574,7 @@ three times, the system will send an email notification to the email linked to t
 
 **Preconditions:**
 - The system is online.
-- The user has launched the 0mG platform.
+- The user has launched the OMG platform.
 - The user is on the login page.
 - The user has inputted a valid username in the username field.
 
@@ -602,7 +602,7 @@ securing accounts and preventing theft.
   - This is a key security measure that validates if an attempted login was made by the
 account holder, allowing for enhanced monitoring of user accounts and protecting account data.
 
-**When Available:** 1st Iteration.
+**When Available:** 1st Increment.
 
 **Frequency of Use:** Medium
 - Will be used whenever an attempted login resulted in three incorrect password entries.
@@ -615,5 +615,66 @@ account holder, allowing for enhanced monitoring of user accounts and protecting
 **Channel to Secondary Actors:**
 - System connects to an email service provider using a server-side script to
   send an email warning the account holder of three failed login attempts.
+
+**Open Issues:** N/A
+
+---
+
+## Use Case: Handle Forgotten Password
+**Use Case:** Handle Forgotten Password
+
+**Iteration:** 1
+
+**Primary Actor:** System
+
+**Goal in Context:** If a user has dictated that they've forgotten their password,
+the system will use their username and corresponding email address to send 
+a password reset email.
+
+**Preconditions:**
+- The system is online.
+- The user has launched the OMG platform.
+- The user is on the login page.
+- The user has inputted a valid username in the username field.
+- The user has pressed the "Forgot Password" Button.
+
+**Trigger:**
+- The user has pressed the "Forgot Password" Button.
+
+**Scenario:**
+1. The system retrieves the corresponding user email using the inputted username through the user authentication database.
+2. Email the account holder through an email service provider, redirecting the recipient to an additional page
+specifically for resetting passwords.
+
+**Post Conditions:**
+1. The user enters a new password to link to their account.
+2. The system overwrites the previously stored password associated with the user's account in the 
+user authentication database with the newly inputted password.
+
+**Exceptions:**
+1. Network or server issue:
+   - The system is unable to access the user authentication database.
+   - Secure API requests fail.
+2. The email service provider is unable to email the account holder.
+
+**Priority:** Moderate
+- Handling forgotten passwords is a specific scenario that won't be used by users very often.
+
+**When Available:** 1st Increment.
+
+**Frequency of Use:** Medium
+- Will be used whenever a user specifies that they've forgotten their password
+
+**Channel to Actor:**
+- Secure API requests for authentication.
+
+**Secondary Actors:** 
+1. Email Service
+2. User
+
+**Channel to Secondary Actors:**
+1. System connects to an email service provider using a server-side script to
+send an email warning the account holder of three failed login attempts.
+2. Application interfaces and GUI in the OMG platform.
 
 **Open Issues:** N/A
