@@ -105,51 +105,57 @@ Only users that request to change their username will use this feature.
 
 -----
 
-**Use Case:** View Profile
+**Use Case:** Send Password Reset Email
 
 **Iteration:** 1
 
-**Primary Actor:** User
+**Primary Actor:** System
 
-**Goal in Context:** The user would like to view their account profile, including their game statistics (win/loss, # of games played).
+**Goal in Context:** The user would like a password reset email sent to the email associated with their account 
 
 **Preconditions:**
 - The user has launched the OmG platform.
 - The system is online.
 
 **Trigger:**
-The user has logged into the OmG system and clicked the button indicating that they want to view their profile.
+The user has logged into the OmG system and clicked the button indicating that they have forgotten their password.
 
 **Scenario:**
-1. The user logs in to the OmG system.
-    - If the username or password does not match the information stored in the user authentication database, they are not allowed to log in
-    - If the username and password match, continue
-2. The system displays options for the user to view certain information
-    - The user can view Game Statistics which includes win/loss, # of games played and what type of game, ranking and leaderboard information
-    - The user can view their account information including username and email
-    - The user will not be able to view their password
-    - The user will have the option to change their username or password
-3. The user can log out or continue to the games page to play.
+1. The user fails to log into their account on the OmG platform
+    - An option for 'forgot password' will be available for the user to click after a failed attempt
+2. The system prompts the user to enter the email associated with their account username
+    - If the username does not exist in the database, the system will return an error for invalid input
+    - If the email does not match the one stored in the user profile, the system will return an error for invalid input
+    - If the username and email entered match, continue
+3. The system prompts an external email database to send a standard email message with a one time link for the user to reset their password.
+4. The user is prompted to enter a new password.
+    - If the password entered is blank, the system returns an invalid input error
+    - If the password entered is less than 6 characters, the system returns an invalid input error
+5. The password entered by the user is updated to the user's profile in the user authentication database and the user is prompted to log in with the new credentials.
 
 **Post conditions:**
 N/A
 
 **Exceptions:**
-1. The user does not enter the correct username or password stored in the user authentication database.
+1. The user does not enter the correct username or email stored in the user authentication database.
     - Username does not match
-    - Password does not match
     - Username does not exist
+    - Email does not match
+    - Email does not exist
+2. The new password is not valid.
+    - New password is blank
+    - New password does not meet the required character minimum.
 
 **Priority:** High
-This allows the user to view all information associated with their account and gives them access to features such as changing their username or password and game statistics.
+This allows the user to reset their password if they have forgotten it. This is necessary to allow the user to log in and have game data stored to the correct user profile.
 
 **When Available:** 1st iteration
 
-**Frequency of Use:** High
-Users will be checking their game statistics and leaderboard rankings as well as account information frequently.
+**Frequency of Use:** Low
+Users who prompt the system for this feature when they have forgotten their password will use it.
 
 **Channel to Actor:**
-- User to GUI/server
+- Email database to system
 
 **Secondary Actors:** Database
 
