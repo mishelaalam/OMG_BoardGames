@@ -43,7 +43,7 @@ leaderboards, and a rich graphical user interface (GUI) for a seamless gaming ex
 │   │   ├── /checkers
 │   │   │   ├── CheckersBoard.java
 │   │   │   ├── CheckersGame.java
-│   ├── /leaderboard
+│   ├── /matchmaking.leaderboard
 │   │   ├── Leaderboard.java
 │   │   ├── LeaderboardDatabaseStub.java
 │   ├── /matchmaking
