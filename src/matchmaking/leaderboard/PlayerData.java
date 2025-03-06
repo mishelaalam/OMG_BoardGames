@@ -8,17 +8,16 @@ import matchmaking.eloranking.TicTacToeELORanking;
 import java.util.*;
 public class PlayerData {
     private final Map<Integer, AbstractELORanking> players;
-    private int addplayerID;
-
+    private int addPlayerID;
 
     public PlayerData() {
         this.players = new HashMap<>();
-        this.addplayerID = 1;
+        this.addPlayerID = 1;
     }
 
-    public int addPlayer(String gamename) {
+    public int addPlayer(String gameName) {
         AbstractELORanking newPlayer;
-        switch (gamename.toLowerCase()) {
+        switch (gameName.toLowerCase()) {
             case "checkers":
                 newPlayer = new CheckersELORanking();
                 break;
@@ -28,8 +27,11 @@ public class PlayerData {
             case "tictactoe":
                 newPlayer = new TicTacToeELORanking();
                 break;
+            default:
+                throw new IllegalArgumentException("Invalid game name");
         }
-        int playerID = addplayerID++;
+
+        int playerID = addPlayerID++;
         players.put(playerID, newPlayer);
         return playerID;
     }

@@ -1,7 +1,6 @@
 package matchmaking.leaderboard;
 
 import matchmaking.eloranking.AbstractELORanking;
-import java.util.*;
 
 public abstract class AbstractLeaderboard {
     protected PlayerData playerData;
@@ -11,8 +10,8 @@ public abstract class AbstractLeaderboard {
     }
     public abstract AbstractELORanking getPlayer(int playerID);
 
-    public abstract int addPlayer(String gamename);
+    public abstract int addPlayer(String gameName);
 
-    public abstract void updateRanking(int winnerID, int loserID);
+    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie);
 
 }
