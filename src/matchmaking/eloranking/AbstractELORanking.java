@@ -15,7 +15,6 @@ public abstract class AbstractELORanking {
 
     }
 
-
     public void newRanking(AbstractELORanking opponent, double result) {
         // elo system
         double expectedScore = 1/(1 + Math.pow(10, (opponent.getRank() - getRank())/400.0)); // Expected Score
