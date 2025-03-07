@@ -17,7 +17,6 @@
 ## GUI Team
 | Name                     | UCID      |
 |--------------------------|-----------|
-| Vivi Vo                  | 302112643 |
 | Milad Rahmani            | 30173120  |
 | Ipshita Das              | 30177082  |
 | Jham Alyia Manalaysay    | 30170662  |
@@ -67,6 +66,7 @@
 | Carlos Bernal            | 30137776  |
 | Badhan Saha              | 30225819  | 
 | Nancy (Phuong Ngan) Tran | 30210600  |
+
 
 ---
 
