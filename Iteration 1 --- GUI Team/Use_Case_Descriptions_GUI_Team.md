@@ -1,4 +1,4 @@
-# Use Case Descriptions - GUI Team
+# Use Case Descriptions
 
 ## Outside Games
 
@@ -26,7 +26,7 @@
 
 # Use Case: Login Page
 
-**Iteration:** 1 modification done by Milad
+**Iteration:** 1 
 
 **Primary Actor:** Player
 
@@ -74,7 +74,7 @@
 
 # Use Case: Create New Profile
 
-**Iteration:** 1, modification by Nancy
+**Iteration:** 1
 
 **Primary Actor:** User (Player)
 
@@ -131,7 +131,7 @@
 
 # Use Case: Edit Profile
 
-**Iteration:** 1 modification by Ipshita
+**Iteration:** 1 
 
 **Primary Actor:** Player
 
@@ -181,7 +181,7 @@
 
 # Use Case: View Own Player Stats
 
-**Iteration**: 1, last modification: March 02, 2025 by Mishela A
+**Iteration**: 1
 
 **Primary actor:** Player
 
@@ -221,7 +221,7 @@
 
 # Use Case: View Another Player's Stats
 
-**Iteration**: 1, last modification: March 02, 2025 by Mishela A
+**Iteration**: 1
 
 **Primary actor:** Player
 
@@ -273,7 +273,7 @@
 
 # Use Case: View Own Win-Loss Record and Achievements
 
-**Iteration**: 1, last modification: March 02, 2025 by Mishela A
+**Iteration**: 1
 
 **Primary actor:** Player
 
@@ -314,7 +314,7 @@
 
 # Use Case: View Another Player's Win-Loss Record and Achievements
 
-**Iteration**: 1, last modification: March 02, 2025 by Mishela A
+**Iteration**: 1
 
 **Primary actor:** Player
 
@@ -364,7 +364,7 @@
 
 # Use Case: Friends Management
 
-**Iteration:** 1, by Ipshita
+**Iteration:** 1
 
 **Primary Actor:** Player
 
@@ -415,7 +415,7 @@
 
 # Use Case: Recently Played Games
 
-**Iteration:** 1 , by Ipshita
+**Iteration:** 1 
 
 **Primary Actor:** Player
 
@@ -464,7 +464,7 @@
 
 # Use Case: Home Page
 
-**Iteration:** 1, by Badhan S
+**Iteration:** 1
 
 **Primary Actor:** Player (User)
 
@@ -515,7 +515,7 @@
 
 # Use Case: Leaderboard Page
 
-**Iteration:** 1 by Jham
+**Iteration:** 1 
 
 **Primary Actor:** Player
 
@@ -578,7 +578,7 @@
 
 **Iteration**: 2
 
-**Last modification**: March 2nd, 2025, Carlos Bernal
+**Last modification**: March 2nd, 2025
 
 **Priority**: Essential; the entire platform is redundant without the capability to find a match for games.
 
@@ -662,7 +662,7 @@ For reconnecting to a match the main actor was midway through playing, see [Reco
 
 **Iteration**: 1.
 
-**Last modification**: March 4th 2025, Carlos Bernal.
+**Last modification**: March 4th 2025
 
 **Priority**: Low.
 
@@ -732,7 +732,7 @@ For joining matches that are ongoing by _other_ players, not the joining player,
 
 **Iteration**: 1.
 
-**Last modification**: March 4th 2025, Carlos Bernal.
+**Last modification**: March 4th 2025
 
 **Priority**: _Medium_\*.
 
@@ -783,7 +783,7 @@ For joining matches that are ongoing by _other_ players, not the joining player,
 
 # Use Case: In-game Chat
 
-**Iteration:** 1, by Riyan
+**Iteration:** 1
 
 **Primary Actor:** Players
 
