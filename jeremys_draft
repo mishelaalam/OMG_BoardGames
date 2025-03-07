@@ -1,0 +1,51 @@
+Use Case: Get User Data
+
+Iteration: 1
+
+Primary Actor: Server
+
+Goal in Context: to get user data and send it to the requester
+
+Precondition:
+- The server is connected to the network
+- The server is connected to the database
+
+Trigger:
+- The client sends a request for user data
+
+Scenario:
+- The client puts in a request to get user data
+- The client sends the request to the server
+- The server acknowledges the request and verify the user authentication status
+- The server pulls the data of requested user from the database
+- If user exists, the server sends the data back to the client
+- If user does not exists, the server sends a no user found error
+- The client gets the user data or error from the server and displays the data accordingly
+
+Postcondition:
+- The client receives the requested user data if user exists
+- The client receives an error about how the user does not exists
+
+Exception:
+- If user authentication failed, client will not relay the request to the server (returns authentication error)
+- If user does not exists, server sends user does not exists to client
+- If network failed, client will timeout after a certain time
+- If server failed, server will throw an server error, or client does a timeout if server does not respond
+- If the database failed, server sends a database error to client (internal error)
+
+Priority: High - user needs to be able to fetch other user data for multiplayer gaming
+
+When Available: First Iteration
+
+Frequency of Use: Occasional - when user searches for other user
+
+Channel to Actor: Client - Server network connection
+
+Secondary Actor: User Database
+
+Channel to Secondary Actor: Server - Database Connection
+
+Open Issues:
+- Should the server use cache or a proxy server to store user data for efficiency?
+- How much information is stored and sent when a client requests another user's data?
+- Should the server store a log of user and user request for added security?
