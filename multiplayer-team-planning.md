@@ -2,18 +2,18 @@ Project: SENG300\_Group7\_Project
 
 Team: Multiplayer 
 
-1. Goal 
+1. **Goal**
 
 Develop a multiplayer network that supports the asynchronous gameplay of basic games. Emulate smooth game state synchronization and reliable networking using stubs and drivers.
 
-2. Responsibilities  
+2. **Responsibilities** 
 - Asynchronous, turn based multiplayer support  
 - Networking implementation  
 - Game and user data synchronization  
 - Connection to server for access to games  
 - Various User interactions via profiles and invites  
     
-3. Milestones
+3. **Milestones**
 
 | Milestone  | Priority | Iteration | Description | Deadline |
 | :---- | :---- | :---- | :---- | :---- |
@@ -25,7 +25,7 @@ Develop a multiplayer network that supports the asynchronous gameplay of basic g
 | Testing and debugging  | Medium  | Iteration 3 | Create tests, refactor codebase if necessary | TBD |
 | Final Submission | Medium  | End of Iterations | Submit all completed components | 04-11-2025 |
 
-4. Assigned Tasks
+4. **Assigned Tasks**
 
 When tasks arise, add them to the below table and document their respective deadline, the priority of getting that task done, and the status of the task (Finished, WIP, To-Do)
 
