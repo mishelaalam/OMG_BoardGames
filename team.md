@@ -44,12 +44,15 @@
 | Katrina Chu     | 30137415 |
 | Othoye Promete  | 30194659 |
 | Yutong Wang     | 30205763 |
+| Rio He       | 30240814 |
 
 ## Leaderboard & Matchmaking Team
 | Name         | UCID     |
 |--------------|----------|
 | Rio He       | 30240814 |
 | Ethan Tino   | 30204400 |
+| Anna Khoriakova | 30207435 |
+| Othoye Promete  | 30194659 |
 
 
 ## Integration Team
