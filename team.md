@@ -18,13 +18,13 @@
 | Name                     | UCID      |
 |--------------------------|-----------|
 | Milad Rahmani            | 30173120  |
-| Jasper Harvey            | 30206228  |
 | Ipshita Das              | 30177082  |
 | Jham Alyia Manalaysay    | 30170662  |
 | Mishela Alam             | 30009432  |
 | Carlos Bernal            | 30137776  |
 | Badhan Saha              | 30225819  |
 | Nancy (Phuong Ngan) Tran | 30210600  |
+| Riyan Rehmat Ullah Momin | 30235411  | 
 
 ## Multiplayer Team
 | Name                 | UCID     |
