@@ -25,13 +25,13 @@
 | Carlos Bernal            | 30137776  |
 | Badhan Saha              | 30225819  |
 | Nancy (Phuong Ngan) Tran | 30210600  |
-| Riyan Rehmat Ullah Momin | 30235411  | 
+| Riyan Rehmat Ullah Momin  | 30235411 |
 
 ## Multiplayer Team
 | Name                 | UCID      |
 |----------------------|-----------|
 | Gavin Walters        | 30142712  |
-| jeremiah pratanata   | 30203920  |
+| jeremiah Pratanata   | 30203920  |
 | Noah Hong Anh Khoa   | 30205245  |
 | Dannielle Gatchalian | 30206686  |
 | Ethan Ostapiuk       | 30205216  |
