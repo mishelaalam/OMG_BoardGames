@@ -67,6 +67,7 @@
 | Badhan Saha              | 30225819  | 
 | Nancy (Phuong Ngan) Tran | 30210600  |
 
+
 ---
 
 Each team is responsible for their respective parts of the project. Feel free to update roles as needed.
