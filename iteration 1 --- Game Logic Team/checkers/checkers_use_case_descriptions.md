@@ -17,7 +17,7 @@
 13. Exit Checkers
 14. Settings
 
-### Use Case: Piece Kinging
+## Use Case: Piece Kinging
 
 **Iteration:** 2
 
@@ -58,7 +58,7 @@
 
 **Open Issues:** N/A
 
-### Use case: Start Game
+## Use case: Start Game
 
 **Iteration**: 1
 
@@ -99,7 +99,7 @@
 
 **Open issues**: N/A
 
-### Use Case: Save game
+## Use Case: Save game
 
 **Iteration:** 2
 
@@ -147,7 +147,7 @@
 
 **Open Issues:** Should the game automatically save in case of a crash? If only one player initiates “Save Game,” does the other player's game save on their device automatically? How much disk space should be used per save?
 
-### Use Case: Load game
+## Use Case: Load game
 
 **Iteration:** 2
 
@@ -195,7 +195,7 @@
 
 **Open Issues:** Should a message occur if unsaved progress is about to be overwritten of the current match?
 
-### Use Case: Tutorial Mode
+## Use Case: Tutorial Mode
 
 **Iteration:** 3
 
@@ -240,7 +240,7 @@
 
 **Open Issues:** Is this necessary to our total product? Should there be an interactive tutorial, a simple text-based guide, or a combination of both? Should there be a help section accessible at any time in case players forget the rules?
 
-### Use Case: Exit Checkers
+## Use Case: Exit Checkers
 
 **Iteration:** 1
 
@@ -279,7 +279,7 @@
 
 **Open Issues:** Should an auto save occur? Should the exiting player be asked if they wish to save the game? Does exiting return to the main game hosting platform?
 
-### Use Case: Exit Game
+## Use Case: Exit Game
 
 **Iteration:** 1
 
@@ -319,7 +319,7 @@
 
 **Open Issues:** Should an auto save occur? Should the exiting player be asked if they wish to save the game?
 
-### Use Case: Settings
+## Use Case: Settings
 
 **Iteration:** 2
 
@@ -363,7 +363,7 @@ OR
 
 **Open Issues:** Should one player opening settings notify another player that they are paused?
 
-### Use case: Move Piece
+## Use case: Move Piece
 
 **Iteration**: 1
 
@@ -407,7 +407,7 @@ Once the move is complete, the system updates the game state and switches the tu
 
 **Open issues**: N/A
 
-### Use case: Display Possible Moves
+## Use case: Display Possible Moves
 
 **Iteration**: 2
 
@@ -445,7 +445,7 @@ Once the move is complete, the system updates the game state and switches the tu
 
 **Open issues**: N/A
 
-### Use case: Game Termination
+## Use case: Game Termination
 
 **Iteration**: 1
 
@@ -489,7 +489,7 @@ Once the move is complete, the system updates the game state and switches the tu
 
 **Open issues**: N/A
 
-### Use case: Forfeiting
+## Use case: Forfeiting
 
 **Iteration**: 1
 
@@ -532,7 +532,7 @@ Once the move is complete, the system updates the game state and switches the tu
 
 **Open issues**: N/A
 
-### Use case: Capture Move
+## Use case: Capture Move
 
 **Iteration**: 1
 
@@ -576,7 +576,7 @@ If additional captures are available, the system prompts the player to continue 
 
 **Open issues**: N/A
 
-### Use case: Display Details
+## Use case: Display Details
 
 **Iteration**: 2
 
