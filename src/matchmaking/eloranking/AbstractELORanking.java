@@ -1,6 +1,6 @@
 package matchmaking.eloranking;
 
-public abstract class AbstractELORanking {
+public abstract class AbstractELORanking implements Comparable<AbstractELORanking> {
     private long rank;
 
     static final double WIN = 1;    // For ELO ranking calculations, use 1 for "result" argument
@@ -58,5 +58,16 @@ public abstract class AbstractELORanking {
 
     public void playerTie(AbstractELORanking opponent) {
         newRanking(opponent, TIE);
+    }
+
+    /**
+     * Compares the rank of two AbstractELORankings
+     * @param other The ELO ranking to be compared.
+     * @return 0 if ELO rankings are equal, a value less than 0 if other.rank > this.rank, and a value
+     * greater than 0 if other.rank < this.rank
+     */
+    @Override
+    public int compareTo(AbstractELORanking other) {
+        return Integer.compare((int) this.rank, (int) other.rank);
     }
 }
