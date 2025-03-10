@@ -1,13 +1,17 @@
 package matchmaking;
 import matchmaking.eloranking.*;
+
+import java.lang.reflect.Array;
 import java.util.Queue;
-import java.util.LinkedList;
+import java.util.ArrayList;
 
 public class SkillBasedMatchmaking {
     Queue<TemporaryPlayerClass> playerQueue;
+    ArrayList<Match> findingOpponentMatches;
 
-    public SkillBasedMatchmaking(Queue<TemporaryPlayerClass> playerQueue) {
+    public SkillBasedMatchmaking(Queue<TemporaryPlayerClass> playerQueue, ArrayList<Match> findingOpponentMatches) {
         this.playerQueue = playerQueue;
+        this.findingOpponentMatches = findingOpponentMatches;
     }
 
     // Basic Queue functions
@@ -23,4 +27,30 @@ public class SkillBasedMatchmaking {
     public TemporaryPlayerClass removePlayer() {
         return getPlayerQueue().remove();
     }
+
+    // The algorithm itself
+
+    /**
+     * Given a player that had been recently removed from the queue, find them a match within their ranking OR if none found,
+     * create a match so that they can wait for an opponent.
+     *
+     * TODO: Will be part of another method involving the queue
+     *
+     * @param player - player who will have been polled from queue
+     * @return - whether a match was found or not
+     */
+
+    public boolean findMatch(TemporaryPlayerClass player) {
+        for (Match match : findingOpponentMatches) {
+            if (!match.isMatchFull() && match.getPlayerOne() != null) {  // TODO: include check for rank difference
+                match.setPlayerTwo(player);
+                match.setMatchFull(true);
+                return true;
+            }
+        }
+        Match newMatch = new Match(player, null, false);
+        findingOpponentMatches.add(newMatch);
+        return false;
+    }
+
 }
