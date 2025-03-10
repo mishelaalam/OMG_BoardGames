@@ -1,4 +1,5 @@
 package matchmaking.eloranking;
+import java.lang.*;
 
 public abstract class AbstractELORanking implements Comparable<AbstractELORanking> {
     private long rank;
@@ -68,6 +69,6 @@ public abstract class AbstractELORanking implements Comparable<AbstractELORankin
      */
     @Override
     public int compareTo(AbstractELORanking other) {
-        return Integer.compare((int) this.rank, (int) other.rank);
+        return Long.compare(this.rank, other.rank);
     }
 }
