@@ -10,6 +10,8 @@ public class SkillBasedMatchmaking {
         this.playerQueue = playerQueue;
     }
 
+    // Basic Queue functions
+
     public Queue<TemporaryPlayerClass> getPlayerQueue() {
         return this.playerQueue;
     }

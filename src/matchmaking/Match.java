@@ -1,10 +1,10 @@
 package matchmaking;
 
-public class MatchmakingSystem {
+public class Match {
     TemporaryPlayerClass playerOne;
     TemporaryPlayerClass playerTwo;
 
-    public MatchmakingSystem(TemporaryPlayerClass playerOne, TemporaryPlayerClass playerTwo) {
+    public Match(TemporaryPlayerClass playerOne, TemporaryPlayerClass playerTwo) {
         this.playerOne = playerOne;
         this.playerTwo = playerTwo;
     }

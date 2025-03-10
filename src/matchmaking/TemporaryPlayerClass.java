@@ -9,8 +9,9 @@ import java.util.ArrayList;
 
 public class TemporaryPlayerClass {
     private ArrayList<AbstractELORanking> rankingList;
+    int playerID;
 
-    public TemporaryPlayerClass(ArrayList<AbstractELORanking> rankingList) {
+    public TemporaryPlayerClass(ArrayList<AbstractELORanking> rankingList, int playerID) {
         this.rankingList = rankingList;
         CheckersELORanking checkersELORanking = new CheckersELORanking();
         ConnectFourELORanking connectFourELORanking = new ConnectFourELORanking();
@@ -18,6 +19,7 @@ public class TemporaryPlayerClass {
         this.rankingList.add(checkersELORanking);
         this.rankingList.add(connectFourELORanking);
         this.rankingList.add(ticTacToeELORanking);
+        this.playerID = playerID;
     }
 
 }

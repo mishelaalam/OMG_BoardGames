@@ -11,7 +11,7 @@ target-vscode/
 .idea/
 *.iml
 venv/
-out/
+.out/
 .ropeproject/
 uv.lock
 
