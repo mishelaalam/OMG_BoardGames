@@ -22,4 +22,23 @@ public class TemporaryPlayerClass {
         this.playerID = playerID;
     }
 
+    public int getPlayerID() {
+        return playerID;
+    }
+
+    public AbstractELORanking getCheckersRanking() {
+        return getRankingList().getFirst();
+    }
+
+    public AbstractELORanking getConnectFourRanking() {
+        return getRankingList().get(1);
+    }
+
+    public AbstractELORanking getTicTacToeRanking() {
+        return getRankingList().getLast();
+    }
+
+    public ArrayList<AbstractELORanking> getRankingList() {
+        return rankingList;
+    }
 }

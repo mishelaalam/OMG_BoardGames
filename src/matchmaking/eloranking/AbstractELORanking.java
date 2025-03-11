@@ -65,4 +65,8 @@ public abstract class AbstractELORanking {
     public void playerTie(AbstractELORanking opponent) {
         newRanking(opponent, TIE);
     }
+
+    public long rankDifference(AbstractELORanking opponent) {
+        return Math.abs(getRank() - opponent.getRank());
+    }
 }
