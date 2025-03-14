@@ -1,0 +1,90 @@
+Feedback Draft
+Jeremiah Pratanata
+
+
+From use_case_descriptions PDF:
+Comments:
+-	The use case description could be more detailed in terms of using the provided template:
+o	Use case:
+Iteration:
+Primary Actor:
+Goal in context:
+Preconditions:
+Trigger:
+Scenario:
+1.
+Post conditions:
+Exceptions:
+1.
+Priority:
+When available:
+Frequency of use:
+Channel to actor:
+Secondary actors:
+Channel to secondary actors:
+Open issues:
+-	Mermaid code does not render at the end of the document
+
+UC9: Receive Opponent Move
+Primary Actor: Inactive Player
+Preconditions: Opponent has made move
+Main Success Scenario:
+Use Case Diagram
+Mermaid code does not render
+2. Server sends error to player
+3. Turn remains with current player
+1. Client receives move from server
+2. Client validates move locally
+3. Client updates game board
+4. Client enables player controls
+Alternative Flow:
+If connection lost:
+1. Client detects timeout
+2. Client attempts reconnection
+3. Client displays error if failed
+- the player control being enabled should be determined by server instead of client for security reasons, which is mentioned in use case 4, which is inconsistent with this use case
+
+UC7: Handle Player Disconnection
+Primary Actor: Game Server
+Preconditions: At least one player is connected
+Main Success Scenario:
+UC8: Process Game Logic
+Primary Actor: Game Server
+Preconditions: Valid move received
+Main Success Scenario:
+1. Server detects player disconnection
+2. Server notifies remaining player
+3. Server updates game state
+4. Server terminates game session
+5. Remaining client displays disconnect message
+- what about client reconnection that does not involve starting a new game state?
+
+UC4: Turn Management
+Primary Actor: Game Server
+Preconditions: Game in progress
+Main Success Scenario:
+4. Players receive game start notification
+1. Player selects board position (1-9)
+2. Client sends move to server
+3. Server validates move
+4. Server updates game state
+5. Server notifies opponent
+6. Opponent's board updates
+Alternative Flow:
+If invalid move:
+1. Server rejects move
+2. Player receives error message
+3. Player must select different position
+- this is inconsistent with the use case number 9 where it states that the player moves is determined by client
+
+From Use Case Diagram:
+-	The diagram itself is hidden behind files with no clear indication where it is
+
+From flowchartPlan.md
+2. Server Processes the Move
+     - GameServer validates the move via processMove(gameId, move).
+     - If valid, the server updates the game state.
+     - If invalid, the server sends an error response.
+Comments:
+-	The invalid move should not even be an option (should not be reachable)
+
