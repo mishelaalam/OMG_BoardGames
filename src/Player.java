@@ -32,6 +32,11 @@ public class Player {
     private String colour;
     private int turnNumber;
 
+    //matchmaking variables
+    private ArrayList<AbstractELORanking> rankingList;
+    int playerID;
+
+
 
     // Constructor
     public Player(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList) {
@@ -50,6 +55,8 @@ public class Player {
         this.rankingList.add(checkersELORanking);
         this.rankingList.add(connectFourELORanking);
         this.rankingList.add(ticTacToeELORanking);
+
+        this.playerID = playerID;
 
     }
 
@@ -202,6 +209,28 @@ public class Player {
      */
     public void getRecentGames(String username) {
         //talk to the database? or get from the list of match histories? you pass in the username but the user already has a set username?
+    }
+
+    //match making functions
+
+    public int getPlayerID() {
+        return playerID;
+    }
+
+    public AbstractELORanking getCheckersRanking() {
+        return getRankingList().getFirst();
+    }
+
+    public AbstractELORanking getConnectFourRanking() {
+        return getRankingList().get(1);
+    }
+
+    public AbstractELORanking getTicTacToeRanking() {
+        return getRankingList().getLast();
+    }
+
+    public ArrayList<AbstractELORanking> getRankingList() {
+        return rankingList;
     }
 
 
