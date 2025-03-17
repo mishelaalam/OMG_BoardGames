@@ -1,6 +1,12 @@
 import java.util.ArrayList;
 import java.util.List;
 
+import matchmaking.eloranking.AbstractELORanking;
+import matchmaking.eloranking.CheckersELORanking;
+import matchmaking.eloranking.ConnectFourELORanking;
+import matchmaking.eloranking.TicTacToeELORanking;
+
+
 public class Player {
     // base attributes, authentication
     private String username;
@@ -28,7 +34,7 @@ public class Player {
 
 
     // Constructor
-    public Player(String username, String email, String password, String profile, String serverIP, int port) {
+    public Player(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList) {
         this.username = username;
         this.email = email;
         this.password = password;
@@ -36,6 +42,15 @@ public class Player {
         this.serverIP = serverIP;
         this.port = port;
         this.matchHistory = new List<String, Object>();//what is the match history data type?
+
+        this.rankingList = rankingList;
+        CheckersELORanking checkersELORanking = new CheckersELORanking();
+        ConnectFourELORanking connectFourELORanking = new ConnectFourELORanking();
+        TicTacToeELORanking ticTacToeELORanking = new TicTacToeELORanking();
+        this.rankingList.add(checkersELORanking);
+        this.rankingList.add(connectFourELORanking);
+        this.rankingList.add(ticTacToeELORanking);
+
     }
 
     // Common Methods / Authentication
