@@ -41,7 +41,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
     public boolean findMatch(TemporaryPlayerClass player) {
         for (Match match : findingOpponentMatches) {
             if (!match.isMatchFull() && match.getPlayerOne() != null
-                    && getDifference(player, match.getPlayerOne()) <= 100) {  // TODO: include check for rank difference
+                    && getDifference(player, match.getPlayerOne()) <= 100) {
                 match.setPlayerTwo(player);
                 match.setMatchFull(true);
                 findingOpponentMatches.remove(match);
