@@ -8,14 +8,16 @@ import matchmaking.eloranking.TicTacToeELORanking;
 import java.util.*;
 public class PlayerData {
     private final Map<Integer, AbstractELORanking> players;
+    private final Map<Integer, String> regionSelect;
     private int addPlayerID;
 
     public PlayerData() {
         this.players = new HashMap<>();
+        this.regionSelect = new HashMap<>();
         this.addPlayerID = 1;
     }
 
-    public int addPlayer(String gameName) {
+    public int addPlayer(String gameName, String region) {
         AbstractELORanking newPlayer;
         switch (gameName.toLowerCase()) {
             case "checkers":
@@ -33,6 +35,10 @@ public class PlayerData {
 
         int playerID = addPlayerID++;
         players.put(playerID, newPlayer);
+        if (region == null || region.isEmpty()) {
+            region = "Global";
+        }
+        regionSelect.put(playerID, region);
         return playerID;
     }
 
@@ -40,7 +46,23 @@ public class PlayerData {
         return players.get(playerID);
     }
 
-    public void updatePlayer(int playerID, AbstractELORanking player){
+    public String getRegion(int playerID) {
+        return regionSelect.get(playerID);
+    }
+
+    public void updatePlayer(int playerID, AbstractELORanking player) {
         players.put(playerID, player);
     }
+
+    public Map<Integer, AbstractELORanking> getPlayerRegion(String region) {
+        Map<Integer, AbstractELORanking> playerRegion = new HashMap<>();
+        for (Integer playerID : playerRegion.keySet()) {
+            String playerRegion = regionSelect.get(playerID).toString();
+            if (region.equals(playerRegion)) ||region.equals("Global") {
+                playerRegion.put(playerID, players.get(playerID));
+            }
+        }
+        return playerRegion;
+    }
 }
+

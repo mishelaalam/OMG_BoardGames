@@ -11,9 +11,20 @@ public abstract class AbstractLeaderboard {
     }
     public abstract AbstractELORanking getPlayer(int playerID);
 
-    public abstract int addPlayer(String gameName);
+    public abstract int addPlayer(String gameName, String region);
 
     public abstract void updateRanking(int player1ID, int player2ID, boolean isTie);
+
+    public Map<Integer, AbstractELORanking> getLeaderboard(String region) {
+        if (region == null || region.isEmpty()) {
+            region = "Global";
+            return ascendingSort(playerData.getPlayerRegion(region));
+        }
+        else {
+            return ascendingSort(playerData.getPlayerRegion(region));
+        }
+    }
+
 
     /**
      * Sorts a database of players in ascending order

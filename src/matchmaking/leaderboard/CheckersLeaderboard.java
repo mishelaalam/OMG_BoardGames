@@ -5,11 +5,11 @@ import matchmaking.eloranking.AbstractELORanking;
 //my plan is we create three different leaderboard but use the same mode, for this one it's "Checkersleadarboard"
 public class CheckersLeaderboard extends AbstractLeaderboard{
     @Override
-    public int addPlayer(String gameName) {
+    public int addPlayer(String gameName, String region) {
         if (!gameName.equals("checkers")) {
             throw new IllegalArgumentException("Invalid game name");
         }
-        return playerData.addPlayer(gameName);
+        return playerData.addPlayer(gameName, region);
     }
 
     @Override
