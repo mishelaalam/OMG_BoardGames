@@ -4,13 +4,13 @@ import java.util.*;
 public class EmailServiceStub {
     private final Map<String, UserProfile> database;
 
-    public EmailServiceStub(database) {
+    public EmailServiceStub(Map<String, UserProfile> database) {
         this.database = new HashMap<>();
     }
 
     public boolean sendEmail(String username, String subject, String message) {
 
-        // Check if ther user or email exist in the database
+        // Check if their user or email exist in the database
         UserProfile user = database.get(username);
         if (user == null) {
             System.out.println("User " + username + " not found");
@@ -30,5 +30,14 @@ public class EmailServiceStub {
             System.out.println("Email sent successfully.");
             return true;
         }
+    }
+
+    /**
+     * Checks if an email address if valid
+     * @param email The String email address to validate
+     * @return True if the email is valid, false otherwise
+     */
+    protected boolean checkValidEmail(String email) {
+        return email.contains("@");
     }
 }
