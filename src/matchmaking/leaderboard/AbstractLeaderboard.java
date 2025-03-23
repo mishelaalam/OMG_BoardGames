@@ -9,21 +9,42 @@ public abstract class AbstractLeaderboard {
     public AbstractLeaderboard() {
         playerData = new PlayerData();
     }
-    public abstract AbstractELORanking getPlayer(int playerID);
+    public abstract MultiTypeELORanking getPlayer(int playerID);
+    public enum RankingType {
+        PERMANENT, SEASONAL, WEEKLY
+    }
 
     public abstract int addPlayer(String gameName, String region);
 
-    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie);
+    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie, RankingType type);
 
-    public Map<Integer, AbstractELORanking> getLeaderboard(String region) {
+    public Map<Integer, AbstractELORanking> getLeaderboard(String region, RankingType type) {
         if (region == null || region.isEmpty()) {
             region = "Global";
-            return ascendingSort(playerData.getPlayerRegion(region));
         }
-        else {
-            return ascendingSort(playerData.getPlayerRegion(region));
+            Map<Integer, MultiTypeELORanking> playerRegion = playerData.getPlayerRegion(region);
+            Map<Integer, AbstractELORanking> selectedType = new HashMap<>();
+
+        for (Map.Entry<Integer, MultiTypeELORanking> entry : playerRegion.entrySet()) {
+            AbstractELORanking rank;
+            switch (type){
+                case PERMANENT:
+                    rank = entry.getValue().getPermanent();
+                    break;
+                case WEEKLY:
+                    rank = entry.getValue().getWeekly();
+                    break;
+                case SEASONAL:
+                    rank = entry.getValue().getSeasonal();
+                    break;
+                default:
+                    throw new IllegalStateException("Unknown ranking tier: " + type);
+            }
+            selectedType.put(entry.getKey(), rank);
         }
-    }
+            //return ascendingSort(playerData.getPlayerRegion(region));
+            return ascendingSort(selectedType);
+        }
 
 
     /**

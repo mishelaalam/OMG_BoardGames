@@ -7,7 +7,7 @@ import matchmaking.eloranking.TicTacToeELORanking;
 
 import java.util.*;
 public class PlayerData {
-    private final Map<Integer, AbstractELORanking> players;
+    private final Map<Integer, MultiTypeELORanking> players;
     private final Map<Integer, String> regionSelect;
     private int addPlayerID;
 
@@ -32,9 +32,9 @@ public class PlayerData {
             default:
                 throw new IllegalArgumentException("Invalid game name");
         }
-
+        MultiTypeELORanking Player = new MultiTypeELORanking(newPlayer);
         int playerID = addPlayerID++;
-        players.put(playerID, newPlayer);
+        players.put(playerID, Player);
         if (region == null || region.isEmpty()) {
             region = "Global";
         }
@@ -42,7 +42,8 @@ public class PlayerData {
         return playerID;
     }
 
-    public AbstractELORanking getPlayer(int playerID) {
+    public MultiTypeELORanking getPlayer(int playerID) {
+
         return players.get(playerID);
     }
 
@@ -50,15 +51,15 @@ public class PlayerData {
         return regionSelect.get(playerID);
     }
 
-    public void updatePlayer(int playerID, AbstractELORanking player) {
+    public void updatePlayer(int playerID, MultiTypeELORanking player) {
         players.put(playerID, player);
     }
 
-    public Map<Integer, AbstractELORanking> getPlayerRegion(String region) {
-        Map<Integer, AbstractELORanking> playerRegion = new HashMap<>();
-        for (Integer playerID : playerRegion.keySet()) {
-            String playerRegion = regionSelect.get(playerID).toString();
-            if (region.equals(playerRegion)) ||region.equals("Global") {
+    public Map<Integer, MultiTypeELORanking> getPlayerRegion(String region) {
+        Map<Integer, MultiTypeELORanking> playerRegion = new HashMap<>();
+        for (Integer playerID : regionSelect.keySet()) {
+            String regionName = regionSelect.get(playerID);
+            if (region.equals(regionName) || region.equals("Global")) {
                 playerRegion.put(playerID, players.get(playerID));
             }
         }
