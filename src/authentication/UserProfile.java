@@ -4,11 +4,13 @@ public class UserProfile {
     private String username;
     private String password;
     private String email;
+    private double eloScore;
 
-    public UserProfile(String username, String password, String email) {
+    public UserProfile(String username, String password, String email, double eloScore) {
         this.username = username;
         this.password = password;
         this.email = email;
+        this.eloScore = eloScore;
     }
 
     public String getUsername() {
@@ -21,5 +23,9 @@ public class UserProfile {
 
     public String getEmail() {
         return email;
+    }
+
+    public double getEloScore() {
+        return eloScore;
     }
 }
