@@ -6,7 +6,7 @@ in games like Chess, Go, Tic Tac Toe, Connect Four, and Checkers. The platform o
 leaderboards, and a rich graphical user interface (GUI) for a seamless gaming experience.
 
 ## Project Structure
-test
+
 ```
 
 /seng300_P7_Project
