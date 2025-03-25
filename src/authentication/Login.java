@@ -26,4 +26,16 @@ public class Login {
             return true;
         }
     }
+
+    // Delete user account
+    public boolean deleteAccount(String username, String password, EmailServiceStub emailService) {
+        UserProfile user = database.get(username);
+
+        database.remove(username);
+        System.out.println("User " + username + " deleted successfully");
+
+        boolean  emailConfirm = emailService.sendEmail(username, "Account Delete Confirmation", "Your account has been deleted.");
+        return true;
+
+    }
 }
