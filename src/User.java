@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.List;
 
 import matchmaking.eloranking.AbstractELORanking;
 import matchmaking.eloranking.CheckersELORanking;
@@ -7,7 +6,7 @@ import matchmaking.eloranking.ConnectFourELORanking;
 import matchmaking.eloranking.TicTacToeELORanking;
 
 
-public class Player {
+public class User {
     // base attributes, authentication
     private String username;
     private String email;
@@ -29,7 +28,7 @@ public class Player {
 
 
     // Constructor
-    public Player(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList) {
+    public User(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList) {
         this.username = username;
         this.email = email;
         this.password = password;
