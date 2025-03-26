@@ -1,4 +1,17 @@
 package game;
 
 public abstract class Piece {
+
+    private Player owner;
+    private int playerNum;
+
+    public Piece(Player owner, int playerNum) {
+        this.owner = owner;
+        this.playerNum = playerNum;
+    }
+
+    @Override
+    public String toString() {
+        return "*";
+    }
 }
