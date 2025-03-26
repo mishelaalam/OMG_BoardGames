@@ -7,4 +7,9 @@ public class NullPiece extends Piece {
         super(null, -1); // assigns the playNumber to an invalid number
 
     }
+
+    @Override
+    public String toString() {
+        return "*";
+    }
 }
