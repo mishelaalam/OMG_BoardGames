@@ -19,4 +19,11 @@ public class Server {
         this.matchmakingSystem = new TicTacToeSkillBasedMatchmaking(playerQueue, activeMatches);
         this.matchmakingSystem = new ConnectFourSkillBasedMatchmaking(playerQueue, activeMatches);
     }
+
+    // this function is for adding the player to the queue using addPlayer method
+    public void addPlayerToQueue(TemporaryPlayerClass player) {
+        matchmakingSystem.addPlayer(player);
+        System.out.println("[Server] Added player " + player.getPlayerID() + " to queue");
+        processMatchmaking();
+    }
 }
