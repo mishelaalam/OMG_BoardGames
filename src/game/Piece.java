@@ -12,6 +12,10 @@ public abstract class Piece {
 
     @Override
     public String toString() {
-        return "*";
+        if (playerNum == 1) {
+            return "1";
+        }
+
+        return "2";
     }
 }
