@@ -26,4 +26,17 @@ public class Server {
         System.out.println("[Server] Added player " + player.getPlayerID() + " to queue");
         processMatchmaking();
     }
+
+    // function to process the queue (based heavily from abstract matchmaking class)
+    private void processMatchmaking() {
+        while (!playerQueue.isEmpty()) {
+            TemporaryPlayerClass player = matchmakingSystem.removePlayer();
+            boolean matchFound = matchmakingSystem.findMatch(player);
+            if (matchFound) {
+                Match latestMatch = activeMatches.get(activeMatches.size() - 1);
+                System.out.println(latestMatch.getPlayerOne().getPlayerID() +
+                        " matching with " + latestMatch.getPlayerTwo().getPlayerID());
+            }
+        }
+    }
 }
