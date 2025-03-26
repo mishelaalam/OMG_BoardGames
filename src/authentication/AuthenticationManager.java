@@ -1,6 +1,69 @@
 package authentication;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class AuthenticationManager {
+
+    // Maximum number of login attempts before triggering a notification
+    final int MAX_LOGIN_ATTEMPTS = 3;
+    private final UserDatabaseStub database;
+
+    // Map to track the number of failed login attempts for each user
+    private final Map<String, Integer> failedAttempts;
+    int currentAttempt;
+
+
+    public AuthenticationManager(UserDatabaseStub database, Map<String, Integer> failedAttempts) {
+        this.database = database;
+        this.failedAttempts = failedAttempts;
+    }
+
+    /**
+     * Attempts to log in a user by verifying their credentials.
+
+     * This method checks if the username exists in the database and verifies the provided password against the stored password.
+     * If the login fails, the method tracks the number of failed attempts. If the number exceeds the maximum allowed attempts,
+     * the user will be notified via email. After notification, the failed attempts are reset.
+
+     * @param username The username of the user attempting to log in.
+     * @param password The password provided by the user to authenticate.
+     * @return true if the login is successful (username exists and password matches), otherwise false.
+     */
+    public boolean login(String username, String password) {
+        // check if username exist
+        if (!database.getDatabase().containsKey(username)) {
+            System.out.println("User " + username + " not found");
+            return false;
+        }
+
+        // verify credentials
+        String storedPassword = database.getUserPassword(username);
+        if (storedPassword.equals(password)) {
+            System.out.println("Login successful!");
+            return true;
+
+        } else {
+            // increments and check attempts
+            int attempts = failedAttempts.getOrDefault(username, 0) + 1;
+            failedAttempts.put(username, attempts);
+
+            if (attempts >= MAX_LOGIN_ATTEMPTS) {
+                String email = database.getUserEmail(username);
+                sendFailedLoginNotification(email);
+
+                // reset after notifying
+                failedAttempts.remove(username);
+            }
+
+            System.out.println("Login failed!");
+            return false;
+        }
+    }
+
+    public void sendFailedLoginNotification(String email){
+
+    }
 
 
 }
