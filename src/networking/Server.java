@@ -1,22 +1,13 @@
 package networking;
 
-import matchmaking.Match;
-import matchmaking.MatchmakingService;
 import matchmaking.TemporaryPlayerClass;
-import java.util.Optional;
+import matchmaking.AbstractSkillBasedMatchmaking;
+import java.util.Queue;
+import java.util.ArrayList;
 
-public class MatchmakingServer {
-
-    private final MatchmakingService matchmakingService;
-
-    public MatchmakingServer() {
-        this.matchmakingService = new MatchmakingService();
-    }
-
-    public Optional<Match> handleMatchRequest(TemporaryPlayerClass player) {
-        System.out.println("Processing matchmaking request for player: " + player.getPlayerId());
-
-        // calls the matchmaking logic (just a rough stub for now)
-        return matchmakingService.findMatch(player);
-    }
+public class Server {
+    // uses the matchmaking team queue and match list
+    private AbstractSkillBasedMatchmaking matchmakingSystem;
+    private Queue<TemporaryPlayerClass> playerQueue;
+    private ArrayList<Match> activeMatches;
 }
