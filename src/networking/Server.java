@@ -20,13 +20,26 @@ public class Server {
         this.matchmakingSystem = new ConnectFourSkillBasedMatchmaking(playerQueue, activeMatches);
     }
 
+    /**
+     * @pre - player is initialized
+     * @post - player is in the matchmaking queue
+     *
+     * @param - the initialized player object
+     * @return - a print statement of player being added to queue
+     */
     // this function is for adding the player to the queue using addPlayer method
     public void addPlayerToQueue(TemporaryPlayerClass player) {
         matchmakingSystem.addPlayer(player);
-        System.out.println("[Server] Added player " + player.getPlayerID() + " to queue");
+        System.out.println("[Server] " + player.getPlayerID() + "added to matchmaking queue");
         processMatchmaking();
     }
 
+    /**
+     * @pre - player is in the matchmaking queue
+     * @post - player no longer in matchmaking queue (is not playing/matched)
+     *
+     * @return - print the player vs player
+     */
     // function to process the queue (based heavily from abstract matchmaking class)
     private void processMatchmaking() {
         while (!playerQueue.isEmpty()) {
@@ -35,7 +48,7 @@ public class Server {
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
                 System.out.println(latestMatch.getPlayerOne().getPlayerID() +
-                        " matching with " + latestMatch.getPlayerTwo().getPlayerID());
+                        " playing with " + latestMatch.getPlayerTwo().getPlayerID());
             }
         }
     }
