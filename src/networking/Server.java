@@ -12,7 +12,6 @@ public class Server {
     private ArrayList<Match> activeMatches; // Shared with matchmaking
 
     public Server() {
-        //
         this.playerQueue = new java.util.LinkedList<>();
         this.activeMatches = new ArrayList<>();
         this.matchmakingSystem = new CheckersSkillBasedMatchmaking(playerQueue, activeMatches);
