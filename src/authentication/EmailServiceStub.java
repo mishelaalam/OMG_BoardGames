@@ -8,7 +8,7 @@ public class EmailServiceStub {
         this.database = new HashMap<>();
     }
 
-    public boolean sendEmail(String username, String subject, String message) {
+    public boolean sendEmailUsername(String username, String subject, String message) {
 
         // Check if their user or email exist in the database
         UserProfile user = database.get(username);
@@ -33,11 +33,31 @@ public class EmailServiceStub {
     }
 
     /**
-     * Checks if an email address if valid
+     * Checks if an email address is valid
      * @param email The String email address to validate
      * @return True if the email is valid, false otherwise
      */
     protected boolean checkValidEmail(String email) {
         return email.contains("@");
+    }
+
+    /**
+     * Sends an email to the given email address
+     * @param email The email address of the recipient
+     * @param subject The subject of the email
+     * @param message The email message/body
+     * @return True if the email was successfully sent, false otherwise
+     */
+    public boolean sendEmail(String email, String subject, String message) {
+        boolean validEmail = checkValidEmail(email);
+
+        if (validEmail) {
+            System.out.printf("\nEmail Recipient: %s\nSubject: %s\nMessage: %s\nEmail Sent Successfully",
+                    email, subject, message);
+            return true;
+        } else {
+            System.out.println("Email is invalid");
+            return false;
+        }
     }
 }
