@@ -1,4 +1,6 @@
 package game.connect4;
 
-public class Connect4Board {
+import game.Board;
+
+public class Connect4Board extends Board {
 }
