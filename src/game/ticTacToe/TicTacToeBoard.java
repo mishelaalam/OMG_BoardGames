@@ -1,4 +1,6 @@
 package game.ticTacToe;
 
-public class TicTacToeBoard {
+import game.Board;
+
+public class TicTacToeBoard extends Board {
 }

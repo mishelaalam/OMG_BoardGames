@@ -1,4 +1,6 @@
 package game.checkers;
 
-public class CheckersBoard {
+import game.Board;
+
+public class CheckersBoard extends Board {
 }
