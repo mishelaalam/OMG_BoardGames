@@ -28,4 +28,18 @@ public class OTPGenerator {
 
         return otp.toString(); // Return the generated one-time password
     }
+
+    /**
+     * Generates a one-time password using generateOTP() and sends it to the user
+     * @param email The email address of the user
+     * @return True if the one-time password is successfully sent, false otherwise
+     */
+    public static boolean sendOTP(String email) {
+        String otp = generateOTP(); // Generate one-time password
+        // Create email subject and body
+        String subject = "Online Multiplayer Board Game Verification Code";
+        String body = "Enter the following one-time password in your browser: " + otp;
+        // Send the generate one-time password to the user. True if the one-time password is successfully sent, false otherwise
+        return EmailServiceStub.sendEmail(email, subject, body);
+    }
 }
