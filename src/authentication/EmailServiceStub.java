@@ -5,7 +5,7 @@ public class EmailServiceStub {
     private final Map<String, UserProfile> database;
 
     public EmailServiceStub(Map<String, UserProfile> database) {
-        this.database = new HashMap<>();
+        this.database = database;
     }
 
     public boolean sendEmailUsername(String username, String subject, String message) {
