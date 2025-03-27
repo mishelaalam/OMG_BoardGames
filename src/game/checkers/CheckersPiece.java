@@ -5,9 +5,14 @@ import game.Player;
 
 public class CheckersPiece extends Piece {
 
+    // Indicates whether the piece is still in play (not captured)
     private boolean isAlive = true;
+    // Indicates whether this piece has been promoted to a "king"
     private boolean isKing = false;
+
+    // Constructor: takes the owner (a Player object) and the player's number
     public CheckersPiece(Player owner, int playerNum) {
+        // Calls the constructor of the superclass (Piece) to initialize common properties
         super(owner, playerNum);
     }
 
