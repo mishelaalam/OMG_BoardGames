@@ -11,13 +11,14 @@ public class AuthenticationManager {
 
     // Map to track the number of failed login attempts for each user
     private final Map<String, Integer> failedAttempts;
-    int currentAttempt;
 
 
     public AuthenticationManager(UserDatabaseStub database, Map<String, Integer> failedAttempts) {
         this.database = database;
         this.failedAttempts = failedAttempts;
     }
+
+
 
     /**
      * Attempts to log in a user by verifying their credentials.
