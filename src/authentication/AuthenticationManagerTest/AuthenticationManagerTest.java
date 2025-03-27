@@ -13,8 +13,8 @@ class AuthenticationManagerTest {
     private TestUserDatabaseStub userDatabase;
 
     // Inner subclass to access protected methods
-    /* THIS IS UGLY, as all tests won't be in the same package as Database, I believe there should be a
-       better way to handle this. I'll stick with it for now since it works.
+    /* This is a bit messy, as all tests won't be in the same package as Database. I feel like there might be a
+       better way to handle this. I'll update once I come up with a cleaner way.
      */
     static class TestUserDatabaseStub extends UserDatabaseStub {
         public TestUserDatabaseStub() {
