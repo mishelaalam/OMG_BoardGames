@@ -64,5 +64,6 @@ public class CheckersGameLogic implements IGameLogic {
         }
         // if neither, square is not black
         return false;
+
     }
 }
