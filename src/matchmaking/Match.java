@@ -34,4 +34,12 @@ public class Match {
     public void setMatchFull(boolean matchFull) {
         this.matchFull = matchFull;
     }
+
+    public static Match matchPlacementAfterChallengeRequest(TemporaryPlayerClass challenger, TemporaryPlayerClass recipient, boolean accepted) {
+        if (accepted) {
+            return new Match(challenger, recipient, true);
+        } else {
+            return null;
+        }
+    }
 }
