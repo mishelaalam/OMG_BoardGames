@@ -1,7 +1,6 @@
 package matchmaking;
 
-import java.util.Queue;
-import java.util.ArrayList;
+import java.util.*;
 
 public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBasedMatchmaking {
     Queue<TemporaryPlayerClass> playerQueue;
@@ -53,4 +52,18 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
         return false;
     }
 
+    public void releasePlayerFromQueue() {
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                if (!playerQueue.isEmpty()) {
+                    findMatch(playerQueue.poll());
+                }
+            }
+        };
+
+        Timer timer = new Timer();
+        timer.scheduleAtFixedRate(task, 0, 3000);
+
+    }
 }
