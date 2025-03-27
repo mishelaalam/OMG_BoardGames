@@ -1,4 +1,4 @@
 package game;
 
-public class LocalGameController implements IGameController{
+public class LocalGameController extends AbstractGameController{
 }
