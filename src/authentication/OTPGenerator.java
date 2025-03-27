@@ -1,7 +1,9 @@
 package authentication;
+import java.util.*;
 import java.security.SecureRandom;
 
 public class OTPGenerator {
+    private String otp;
     /**
      * Generates a 6-digit one-time password for 2FA
      * @return A string representing the one time password
@@ -34,12 +36,21 @@ public class OTPGenerator {
      * @param email The email address of the user
      * @return True if the one-time password is successfully sent, false otherwise
      */
-    public static boolean sendOTP(String email) {
-        String otp = generateOTP(); // Generate one-time password
+    public boolean sendOTP(String email) {
+        otp = generateOTP(); // Generate one-time password
         // Create email subject and body
         String subject = "Online Multiplayer Board Game Verification Code";
         String body = "Enter the following one-time password in your browser: " + otp;
         // Send the generate one-time password to the user. True if the one-time password is successfully sent, false otherwise
         return EmailServiceStub.sendEmail(email, subject, body);
+    }
+
+    /**
+     * Verifies the one-time password provided by the user to the expected one-time password generated
+     * @param userInput The one-time password entered by the user
+     * @return True if the user's one-time password matches the expected one-time password, false otherwise
+     */
+    public boolean verifyOTP(String userInput) {
+        return (Objects.equals(userInput, otp));
     }
 }
