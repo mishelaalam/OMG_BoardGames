@@ -27,4 +27,18 @@ public class CheckersPiece extends Piece {
         return "*"; // BETTER YET, WHEN A PIECE DIES,
                     // JUST CREATE ANOTHER NULL PIECE AND REPLEACE IT THERE
     }
+
+    /**
+     * Promotes this checker piece.
+     */
+    public void promote(){
+
+    }
+
+    /**
+     * Removes this checker piece from the board.
+     */
+    public void remove(){
+
+    }
 }
