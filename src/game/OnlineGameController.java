@@ -1,4 +1,4 @@
 package game;
 
-public class OnlineGameController {
+public class OnlineGameController implements IGameController {
 }
