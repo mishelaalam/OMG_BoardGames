@@ -1,10 +1,8 @@
 package networking;
-
 import matchmaking.*;
 import java.util.*;
 
 public class Server {
-
     private AbstractSkillBasedMatchmaking matchmakingSystem;
     private Queue<TemporaryPlayerClass> playerQueue;
     private ArrayList<Match> activeMatches;
@@ -29,7 +27,7 @@ public class Server {
 
     /**
      * @pre - player is in the matchmaking queue
-     * @post - player no longer in matchmaking queue (is not playing/matched)\
+     * @post - player no longer in matchmaking queue (is now playing/matched)
      *
      * function to process the queue (based heavily from abstract matchmaking class)
      */
