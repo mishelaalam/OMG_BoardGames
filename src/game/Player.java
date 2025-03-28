@@ -1,11 +1,11 @@
 package game;
 
 import authentication.UserProfile;
+import utilities.User;
 
 public class Player {
 
-    // UserProfile probably will be changed to User later
-    public Player(UserProfile User) {
+    public Player(User user) {
 
     }
 }
