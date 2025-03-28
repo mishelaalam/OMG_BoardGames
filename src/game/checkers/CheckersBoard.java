@@ -10,6 +10,15 @@ public class CheckersBoard extends Board {
         super(rows, columns);
     }
 
+
+    public CheckersPiece getPieceAt(int row, int col){
+        return null;
+    }
+
+    public CheckersPiece setPieceAt(CheckersPiece piece, int row, int col){
+        return null;
+    }
+
     /**
      * Returns the number of rows in this checkers board.
      * @return the number of rows
@@ -37,6 +46,7 @@ public class CheckersBoard extends Board {
     public String toString() {
         return super.toString();
     }
+
 
 
 
