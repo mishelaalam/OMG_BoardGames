@@ -112,25 +112,28 @@ public class Database {
      * this function is to update the win lose record
      */
     private void updatePlayerRecords(int player1Id, int player2Id, Integer winnerId) {
+        // computeIfAbsent is for adding to when data isnt there yet (edge cases for new player)
         PlayerRecord p1Record = playerRecords.computeIfAbsent(player1Id, k -> new PlayerRecord());
         PlayerRecord p2Record = playerRecords.computeIfAbsent(player2Id, k -> new PlayerRecord());
 
         if (winnerId == null) {
             p1Record.ties++;
             p2Record.ties++;
-        } else if (winnerId == player1Id) {
+        } 
+        else if (winnerId == player1Id) {
             p1Record.wins++;
             p2Record.losses++;
-        } else {
+        } 
+        else if (winnerId == player2Id) {
             p1Record.losses++;
             p2Record.wins++;
         }
     }
 
     /**
-     * @param playerId player 1 (again should be string)
+     * @param playerId player ID (again should be string)
      *
-     * getter function for client
+     * getter function for client to call and get the player record
      */
     public PlayerRecord getPlayerRecord(int playerId) {
         return playerRecords.getOrDefault(playerId, new PlayerRecord());
