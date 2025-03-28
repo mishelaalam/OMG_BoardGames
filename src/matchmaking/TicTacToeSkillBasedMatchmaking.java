@@ -7,7 +7,7 @@ import utilities.User;
 public class TicTacToeSkillBasedMatchmaking extends AbstractSkillBasedMatchmaking {
 
     protected TicTacToeSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches) {
-        super(playerQueue, findingOpponentMatches);
+        super(playerQueue, findingOpponentMatches, GameType.TIC_TAC_TOE);
     }
 
     @Override

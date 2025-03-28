@@ -6,13 +6,15 @@ import utilities.User;
 public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBasedMatchmaking {
     Queue<User> playerQueue;
     ArrayList<Match> findingOpponentMatches;
+    GameType gameType;
 
-    protected AbstractSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches) {
+    protected AbstractSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches, GameType gameType) {
         this.playerQueue = playerQueue;
         this.findingOpponentMatches = findingOpponentMatches;
+        this.gameType = gameType;
     }
 
-    // Basic Queue functions
+    // Basic functions
 
     public Queue<User> getPlayerQueue() {
         return this.playerQueue;
@@ -24,6 +26,10 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
 
     public User removePlayer() {
         return getPlayerQueue().remove();
+    }
+
+    public GameType getGameType() {
+        return gameType;
     }
 
     // The algorithm itself
@@ -48,7 +54,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
                 return true;
             }
         }
-        Match newMatch = new Match(player, null, false);
+        Match newMatch = new Match(player, null, false, getGameType());
         findingOpponentMatches.add(newMatch);
         return false;
     }

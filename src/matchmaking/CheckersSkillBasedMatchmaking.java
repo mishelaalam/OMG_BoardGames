@@ -7,7 +7,7 @@ import utilities.User;
 public class CheckersSkillBasedMatchmaking extends AbstractSkillBasedMatchmaking {
 
     protected CheckersSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches) {
-        super(playerQueue, findingOpponentMatches);
+        super(playerQueue, findingOpponentMatches, GameType.CHECKERS);
     }
 
     @Override

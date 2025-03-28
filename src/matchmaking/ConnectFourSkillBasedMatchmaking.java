@@ -7,7 +7,7 @@ import utilities.User;
 public class ConnectFourSkillBasedMatchmaking extends AbstractSkillBasedMatchmaking {
 
     protected ConnectFourSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches) {
-        super(playerQueue, findingOpponentMatches);
+        super(playerQueue, findingOpponentMatches, GameType.CONNECT_FOUR);
     }
 
     @Override

@@ -1,11 +1,13 @@
 package utilities;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import matchmaking.eloranking.AbstractELORanking;
 import matchmaking.eloranking.CheckersELORanking;
 import matchmaking.eloranking.ConnectFourELORanking;
 import matchmaking.eloranking.TicTacToeELORanking;
+import matchmaking.MatchRequest;
 
 
 public class User {
@@ -26,11 +28,11 @@ public class User {
     //matchmaking variables
     private ArrayList<AbstractELORanking> rankingList;
     int playerID;
-
+    private HashMap<String, MatchRequest> matchRequests;
 
 
     // Constructor
-    public User(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList) {
+    public User(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList, HashMap<String, MatchRequest> matchRequests) {
         this.username = username;
         this.email = email;
         this.password = password;
@@ -47,7 +49,7 @@ public class User {
         this.rankingList.add(connectFourELORanking);
         this.rankingList.add(ticTacToeELORanking);
 
-        this.playerID = playerID;
+        this.matchRequests = matchRequests;
 
     }
 
