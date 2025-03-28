@@ -1,7 +1,7 @@
 package matchmaking;
 
 import java.util.*;
-import user.User;
+import utilities.User;
 
 public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBasedMatchmaking {
     Queue<User> playerQueue;

@@ -2,7 +2,7 @@ package matchmaking;
 
 import java.util.ArrayList;
 import java.util.Queue;
-import user.User;
+import utilities.User;
 
 public class CheckersSkillBasedMatchmaking extends AbstractSkillBasedMatchmaking {
 

@@ -1,4 +1,4 @@
-package user;
+package utilities;
 
 import java.util.ArrayList;
 

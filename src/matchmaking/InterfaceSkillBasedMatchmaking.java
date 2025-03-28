@@ -1,6 +1,6 @@
 package matchmaking;
 
-import user.User;
+import utilities.User;
 
 public interface InterfaceSkillBasedMatchmaking {
     long getDifference(User playerOne, User playerTwo);

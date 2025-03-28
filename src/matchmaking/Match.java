@@ -1,5 +1,5 @@
 package matchmaking;
-import user.User;
+import utilities.User;
 
 public class Match {
     User playerOne;
