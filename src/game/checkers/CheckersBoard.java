@@ -26,25 +26,7 @@ public class CheckersBoard extends Board {
 
     }
 
-    /**
-     * Retrieves the piece located at the specified row and column
-     * @param row
-     * @param column
-     * @return
-     */
-    public Piece getPieceAt(int row, int column){
 
-    }
-
-    /**
-     * Sets a piece at the specified position on the board.
-     * @param row
-     * @param column
-     * @param piece
-     */
-    public void setPiece(int row, int column, Piece piece){
-
-    }
 
     @Override
     public void updateBoard(CheckersMove move) {
