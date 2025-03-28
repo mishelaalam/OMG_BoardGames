@@ -3,8 +3,11 @@ package authentication.AuthenticationManagerTest;
 import authentication.AuthenticationManager;
 import authentication.UserDatabaseStub;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AuthenticationManagerTest {
 
@@ -37,5 +40,11 @@ class AuthenticationManagerTest {
         userDatabase.addUser("Bob", Arrays.asList("bob@email.com", "passwordBob") );
 
         authManager = new AuthenticationManager(userDatabase, failedAttempts);
+    }
+
+    @Test
+    void login_successful() {
+        boolean result = authManager.login("Alice", "passwordAlice");
+        assertTrue(result, "Login should succeed with correct credentials");
     }
 }
