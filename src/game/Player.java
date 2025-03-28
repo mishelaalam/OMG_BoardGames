@@ -15,4 +15,29 @@ public class Player {
         this.hasWon = false;
         this.numOfPieces = 0;
     }
+
+    // Marks the player as the winner
+    public void setWin() {
+        this.hasWon = true;
+    }
+
+    // Checks if the player has won
+    public boolean hasWon() {
+        return hasWon;
+    }
+
+    // Sets whether it's this player's turn
+    public void setTurn(boolean isTurn) {
+        this.isTurn = isTurn;
+    }
+
+    // Checks if it's this player's turn
+    public boolean isTurn() {
+        return isTurn;
+    }
+
+    // Gets the player's username
+    public String getUsername() {
+        return username;
+    }
 }
