@@ -18,12 +18,12 @@ public class Database {
 
     // storing the match result for leaderboard
     public static class MatchResult {
-        public final int player1Id;
-        public final int player2Id;
-        public final Integer winnerId;
+        public final String player1Id;
+        public final String player2Id;
+        public final String winnerId;
         public final long timestamp;
 
-        public MatchResult(int player1Id, int player2Id, Integer winnerId) {
+        public MatchResult(String player1Id, String player2Id, String winnerId) {
             this.player1Id = player1Id;
             this.player2Id = player2Id;
             this.winnerId = winnerId;
@@ -46,24 +46,25 @@ public class Database {
     /**
      * @param playerId
      *
-     * getter for player ranking
-     */
-    public AbstractELORanking getPlayerRanking(int playerId) {
+     * getter for player ranking (this is going to be copy-pasted to server)
+     */ 
+    public AbstractELORanking getPlayerRanking(String playerId) {
         AbstractELORanking ranking = playerData.getPlayer(playerId);
+        System.out.print(ranking); // for testing
         return ranking;
     }
 
     /**
      * @param gameType - what game is played
-     * @param player1Id - the id (should be username but id for now until matchmaking changes it)
+     * @param player1Id - the id of the player 1
      * @param player2Id - the id of the player 2
      * @param isTie - boolean to determine if the game was a tie
      *
      * this function will update the leaderboard it is then sorted by matchmaking
      */
-    public void updateLeaderboard(String gameType, int player1Id, int player2Id, boolean isTie)
+    public void updateLeaderboard(String gameType, String player1Id, String player2Id, boolean isTie)
     {
-        Integer winnerId;
+        String winnerId;
         if (isTie) {
             winnerId = null;
         }
@@ -77,17 +78,17 @@ public class Database {
         // will be sorted by matchmaking
     }
 
-    private void updateLeaderboardRankings(String gameType, int player1Id, int player2Id, Integer winnerId) {
+    private void updateLeaderboardRankings(String gameType, String player1Id, String player2Id, String winnerId) {
        // update ranking here (or maybe it should be handled in server or in matchmaking?)
     }
 
     /**
      * @param player1Id - the id of player 1
-     * @param player2Id - the id of player 2 (again - should be user string)
+     * @param player2Id - the id of player 2
      *
-     * helper function for updating leaderboard
+     * helper function for updating leaderboard (mainly for testing)
      */
-    private int determineWinner(int player1Id, int player2Id) {
+    private int determineWinner(String player1Id, String player2Id) {
         // random but we can implement a real determination based on the actual game result
         return Math.random() > 0.5 ? player1Id : player2Id;
     }
@@ -98,32 +99,36 @@ public class Database {
      *
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
-    public List<Integer> getTopPlayers(String gameType) {
-        List<Integer> topPlayers = new ArrayList<>();
+    public List<String> getTopPlayers(String gameType) {
+        List<String> topPlayers = new ArrayList<>();
         for (int i = 1; i <= 10; i++) topPlayers.add(i);
+        System.out.print(topPlayers); // for testing
         return topPlayers;
     }
 
     /**
-     * @param player1Id player 1 (again should be string)
+     * @param player1Id player 1
      * @param player2Id player 2
-     * @param winnerId the winners id
+     * @param winnerId who the winner is
      *
      * this function is to update the win lose record
      */
-    private void updatePlayerRecords(int player1Id, int player2Id, Integer winnerId) {
+    private void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
         // computeIfAbsent is for adding to when data isnt there yet (edge cases for new player)
         PlayerRecord p1Record = playerRecords.computeIfAbsent(player1Id, k -> new PlayerRecord());
         PlayerRecord p2Record = playerRecords.computeIfAbsent(player2Id, k -> new PlayerRecord());
 
+        // if there is no winner add the tie record to both players
         if (winnerId == null) {
             p1Record.ties++;
             p2Record.ties++;
         } 
+        // if player one is determined as winner add to the player 1 win record, and add to player 2 lose record
         else if (winnerId == player1Id) {
             p1Record.wins++;
             p2Record.losses++;
         } 
+        // if player one is determined as winner add to the player 2 win record, and add to player 1 lose record
         else if (winnerId == player2Id) {
             p1Record.losses++;
             p2Record.wins++;
@@ -135,7 +140,7 @@ public class Database {
      *
      * getter function for client to call and get the player record
      */
-    public PlayerRecord getPlayerRecord(int playerId) {
+    public PlayerRecord getPlayerRecord(String playerId) {
         return playerRecords.getOrDefault(playerId, new PlayerRecord());
     }
 
