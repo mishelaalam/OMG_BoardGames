@@ -41,6 +41,13 @@ public class UserDatabaseStub {
         System.out.println("User " + username + " has been removed from the database.");
     }
 
+    protected boolean usernameExists(String username) {
+
+    }
+
+    protected boolean emailExists(String email) {
+
+    }
     /**
      * Retrieves a user's email
      * @param username The user's username
