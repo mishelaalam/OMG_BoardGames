@@ -87,7 +87,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
     public void searchAgain(User player, int threshold) {
         findingOpponentMatches.removeIf(match -> match.getPlayerOne() == player);
         boolean matchFound = findMatch(player, threshold);
-        if (!matchFound) {
+        if (!matchFound && threshold < 200) {
             searchAgain(player, threshold + 10);
         }
     }
