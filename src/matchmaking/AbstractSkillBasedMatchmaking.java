@@ -84,6 +84,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
 
     // TODO: Create a function that deletes the pending match "player" waits in while "player" searches for match again.
     public void searchAgain(TemporaryPlayerClass player, int threshold) {
+        findingOpponentMatches.removeIf(match -> match.getPlayerOne() == player);
         boolean matchFound = findMatch(player, threshold);
         if (!matchFound) {
             searchAgain(player, threshold + 10);
