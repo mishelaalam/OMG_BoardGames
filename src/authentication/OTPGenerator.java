@@ -12,7 +12,7 @@ public class OTPGenerator {
         int otpLength = 6; // Defines the length of the OTP
 
         // Defines the characters that can be used to generate the OTP
-        String validCharacters = "0123456789*&@$";
+        String validCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
         /* Use SecureRandom for generating random numbers, since it produces unpredictable values and
         seeds itself using random data from the operating system, which allows for a secure source of entropy
