@@ -1,6 +1,5 @@
 package authentication;
 
-import java.util.HashMap;
 import java.util.Map;
 
 public class AuthenticationManager {
@@ -17,6 +16,7 @@ public class AuthenticationManager {
         this.database = database;
         this.failedAttempts = failedAttempts;
     }
+
 
 
 
