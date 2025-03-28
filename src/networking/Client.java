@@ -6,10 +6,12 @@ public class Client {
     // the networking team agreed on String as "playerID" or username but since matchmaking uses int this will be int for now
     private final int playerId;
     private final Server server;
+    private final Database database;
 
-    public Client(int playerId, Server server) {
+    public Client(int playerId, Server server, Database database) {
         this.playerId = playerId;
         this.server = server;
+        this.database = database;
     }
 
     /**
@@ -32,5 +34,11 @@ public class Client {
     public void onMatchFound(Match match) {
         System.out.println("match found: " + match);
         // will notify the server of match found
+    }
+
+    public void displayRecord() {
+        Database.PlayerRecord record = database.getPlayerRecord(playerId);
+        System.out.printf("Player %d: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
+        // print for now gui later
     }
 }
