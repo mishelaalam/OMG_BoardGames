@@ -65,6 +65,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
                 if (!playerQueue.isEmpty()) {
                     findMatch(playerQueue.poll(), 100);
                 }
+                removeMatchesWithNoPlayers();
             }
         };
 
@@ -89,4 +90,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
         }
     }
 
+    public void removeMatchesWithNoPlayers() {
+        findingOpponentMatches.removeIf(match -> match.getPlayerOne() == null);
+    }
 }
