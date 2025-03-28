@@ -1,29 +1,30 @@
 package matchmaking;
+import user.User;
 
 public class Match {
-    TemporaryPlayerClass playerOne;
-    TemporaryPlayerClass playerTwo;
+    User playerOne;
+    User playerTwo;
     boolean matchFull;
 
-    public Match(TemporaryPlayerClass playerOne, TemporaryPlayerClass playerTwo, boolean matchFull) {
+    public Match(User playerOne, User playerTwo, boolean matchFull) {
         this.playerOne = playerOne;
         this.playerTwo = playerTwo;
         this.matchFull = matchFull;
     }
 
-    public TemporaryPlayerClass getPlayerOne() {
+    public User getPlayerOne() {
         return playerOne;
     }
 
-    public void setPlayerOne(TemporaryPlayerClass playerOne) {
+    public void setPlayerOne(User playerOne) {
         this.playerOne = playerOne;
     }
 
-    public TemporaryPlayerClass getPlayerTwo() {
+    public User getPlayerTwo() {
         return playerTwo;
     }
 
-    public void setPlayerTwo(TemporaryPlayerClass playerTwo) {
+    public void setPlayerTwo(User playerTwo) {
         this.playerTwo = playerTwo;
     }
 
@@ -35,7 +36,7 @@ public class Match {
         this.matchFull = matchFull;
     }
 
-    public static Match matchPlacementAfterChallengeRequest(TemporaryPlayerClass challenger, TemporaryPlayerClass recipient, boolean accepted) {
+    public static Match matchPlacementAfterChallengeRequest(User challenger, User recipient, boolean accepted) {
         if (accepted) {
             return new Match(challenger, recipient, true);
         } else {

@@ -1,27 +1,28 @@
 package matchmaking;
 
 import java.util.*;
+import user.User;
 
 public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBasedMatchmaking {
-    Queue<TemporaryPlayerClass> playerQueue;
+    Queue<User> playerQueue;
     ArrayList<Match> findingOpponentMatches;
 
-    protected AbstractSkillBasedMatchmaking(Queue<TemporaryPlayerClass> playerQueue, ArrayList<Match> findingOpponentMatches) {
+    protected AbstractSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches) {
         this.playerQueue = playerQueue;
         this.findingOpponentMatches = findingOpponentMatches;
     }
 
     // Basic Queue functions
 
-    public Queue<TemporaryPlayerClass> getPlayerQueue() {
+    public Queue<User> getPlayerQueue() {
         return this.playerQueue;
     }
 
-    public void addPlayer(TemporaryPlayerClass player) {
+    public void addPlayer(User player) {
         getPlayerQueue().add(player);
     }
 
-    public TemporaryPlayerClass removePlayer() {
+    public User removePlayer() {
         return getPlayerQueue().remove();
     }
 
@@ -37,7 +38,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
      */
 
     @Override
-    public boolean findMatch(TemporaryPlayerClass player, int threshold) {
+    public boolean findMatch(User player, int threshold) {
         for (Match match : findingOpponentMatches) {
             if (!match.isMatchFull() && match.getPlayerOne() != null
                     && getDifference(player, match.getPlayerOne()) <= threshold) {
@@ -78,12 +79,12 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
      * This specific base case is probably the function GUI uses on initial ask
      * @param player - player who is searching through available matches again. (Player will be prompted after 60 seconds of waiting.)
      */
-    public void searchAgainBaseCase(TemporaryPlayerClass player) {
+    public void searchAgainBaseCase(User player) {
         searchAgain(player, 100);
     }
 
     // TODO: Create a function that deletes the pending match "player" waits in while "player" searches for match again.
-    public void searchAgain(TemporaryPlayerClass player, int threshold) {
+    public void searchAgain(User player, int threshold) {
         findingOpponentMatches.removeIf(match -> match.getPlayerOne() == player);
         boolean matchFound = findMatch(player, threshold);
         if (!matchFound) {
