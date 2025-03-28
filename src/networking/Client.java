@@ -1,8 +1,5 @@
 package networking;
-
 import matchmaking.*;
-import matchmaking.leaderboard.PlayerData;
-
 import java.util.*;
 
 public class Client {
