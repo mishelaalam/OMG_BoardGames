@@ -9,6 +9,7 @@ public class Database {
     private final Map<Integer, String> data = new HashMap<>();
     private final Map<String, List<MatchResult>> matchHistory = new HashMap<>(); // GameType -> List<MatchResult>
     private final Map<String, List<Integer>> leaderboards = new HashMap<>();
+    private final Map<Integer, PlayerRecord> playerRecords = new HashMap<>();
     private PlayerData playerData;
 
     public Database() {
@@ -30,10 +31,16 @@ public class Database {
         }
     }
 
-    // adding player to the database
-    public int addPlayer(String gameName) {
-        int playerId = playerData.addPlayer(gameName);
-        return playerId;
+    public static class PlayerRecord {
+        public int wins;
+        public int losses;
+        public int ties;
+
+        public PlayerRecord() {
+            this.wins = 0;
+            this.losses = 0;
+            this.ties = 0;
+        }
     }
 
     /**
@@ -71,7 +78,7 @@ public class Database {
     }
 
     private void updateLeaderboardRankings(String gameType, int player1Id, int player2Id, Integer winnerId) {
-       // update ranking here
+       // update ranking here (or maybe it should be handled in server or in matchmaking?)
     }
 
     /**
@@ -96,6 +103,41 @@ public class Database {
         for (int i = 1; i <= 10; i++) topPlayers.add(i);
         return topPlayers;
     }
+
+    /**
+     * @param player1Id player 1 (again should be string)
+     * @param player2Id player 2
+     * @param winnerId the winners id
+     *
+     * this function is to update the win lose record
+     */
+    private void updatePlayerRecords(int player1Id, int player2Id, Integer winnerId) {
+        PlayerRecord p1Record = playerRecords.computeIfAbsent(player1Id, k -> new PlayerRecord());
+        PlayerRecord p2Record = playerRecords.computeIfAbsent(player2Id, k -> new PlayerRecord());
+
+        if (winnerId == null) {
+            p1Record.ties++;
+            p2Record.ties++;
+        } else if (winnerId == player1Id) {
+            p1Record.wins++;
+            p2Record.losses++;
+        } else {
+            p1Record.losses++;
+            p2Record.wins++;
+        }
+    }
+
+    /**
+     * @param playerId player 1 (again should be string)
+     *
+     * getter function for client
+     */
+    public PlayerRecord getPlayerRecord(int playerId) {
+        return playerRecords.getOrDefault(playerId, new PlayerRecord());
+    }
+
+    // it is late and i forgot that the database should just hold data and most of this function should be in server
+    // tomorrow!!
 }
 
 
