@@ -30,6 +30,18 @@ public class Database {
     }
 
     /**
+     * @param gameType   the game type the user is playing
+     * @param player1Id  the id of player 1 (to display the winner/loser)
+     * @param player2Id  the id of player 2 (to display the winner/loser)
+     * @param isTie      checking if the game is a tie
+     *
+     * this function is to update the leaderboard database
+     */
+    public void updateLeaderboard(String gameType, int player1Id, int player2Id, boolean isTie) {
+        // this will take some time
+    }
+
+    /**
      * @param gameType the game type
      * @return the list of player id
      *
