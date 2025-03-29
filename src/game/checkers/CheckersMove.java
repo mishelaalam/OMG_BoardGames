@@ -14,6 +14,47 @@ public class CheckersMove {
     private int toRow;
     // The column where the move ends
     private int toColumn;
+
+    public int getFromRow() {
+        return fromRow;
+    }
+
+    public void setFromRow(int fromRow) {
+        this.fromRow = fromRow;
+    }
+
+    public int getFromColumn() {
+        return fromColumn;
+    }
+
+    public void setFromColumn(int fromColumn) {
+        this.fromColumn = fromColumn;
+    }
+
+    public int getToRow() {
+        return toRow;
+    }
+
+    public void setToRow(int toRow) {
+        this.toRow = toRow;
+    }
+
+    public int getToColumn() {
+        return toColumn;
+    }
+
+    public void setToColumn(int toColumn) {
+        this.toColumn = toColumn;
+    }
+
+    public boolean isCapture() {
+        return isCapture;
+    }
+
+    public void setCapture(boolean capture) {
+        isCapture = capture;
+    }
+
     // Indicates whether this move captures an opponent's piece
     private boolean isCapture;
 
