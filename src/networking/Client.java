@@ -9,6 +9,7 @@ public class Client {
     private final Server server;
     private final Database database;
 
+    // initialize client constructor
     public Client(String playerId, Server server, Database database) {
         this.playerId = playerId;
         this.server = server;
