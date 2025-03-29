@@ -44,14 +44,10 @@ public class Database {
     }
 
     /**
-     * @param playerId
-     *
-     * getter for player ranking
-     */ 
-    public AbstractELORanking getPlayerRanking(String playerId) {
-        AbstractELORanking ranking = playerData.getPlayer(playerId); // playerID is string not int but matchmaking code for now still uses int: will cause errors
-        System.out.print(ranking); // for testing
-        return ranking;
+     * this function will be implemented by matchmaking team, just a helper placeholder here
+     */
+    private void updateLeaderboardRankings(String gameType, String player1Id, String player2Id, String winnerId) {
+        // update ranking here (or maybe it should be handled in server or in matchmaking?)
     }
 
     /**
@@ -76,10 +72,6 @@ public class Database {
         matchHistory.computeIfAbsent(gameType, k -> new ArrayList<>()).add(result);
         updateLeaderboardRankings(gameType, player1Id, player2Id, winnerId);
         // will be sorted by matchmaking
-    }
-
-    private void updateLeaderboardRankings(String gameType, String player1Id, String player2Id, String winnerId) {
-       // update ranking here (or maybe it should be handled in server or in matchmaking?)
     }
 
     /**
@@ -113,7 +105,7 @@ public class Database {
      *
      * this function is to update the win lose record
      */
-    private void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
+    public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
         // computeIfAbsent is for adding to when data isnt there yet (edge cases for new player)
         PlayerRecord p1Record = playerRecords.computeIfAbsent(player1Id, k -> new PlayerRecord());
         PlayerRecord p2Record = playerRecords.computeIfAbsent(player2Id, k -> new PlayerRecord());
@@ -133,6 +125,17 @@ public class Database {
             p1Record.losses++;
             p2Record.wins++;
         }
+    }
+
+    /**
+     * @param playerId
+     *
+     * getter for player ranking
+     */
+    public AbstractELORanking getPlayerRanking(String playerId) {
+        AbstractELORanking ranking = playerData.getPlayer(playerId); // playerID is string not int but matchmaking code for now still uses int: will cause errors
+        System.out.print(ranking); // for testing
+        return ranking;
     }
 
     /**
