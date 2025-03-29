@@ -165,11 +165,32 @@ public class CheckersGameLogic implements IGameLogic {
      * count amount of captures of player
      * @return int
      */
+    public int countCaptures() {
+        int captureCounter = 0; // init capture counter
+        // loop through the rows
+        for (int i = 0; i < board.getRows(); i++) {
+            // loop through the cols
+            for (int j = 0; j < board.getCols(); j++) {
+                // check if piece is captured
+                if (board.getPieceAt(i, j).isAlive() == false) {
+                    captureCounter++;   // increment counter
+                }
+            }
+        }
+        return captureCounter;
+    }
 
     /**
      * check is a player has forfeited
      * @return bool
      */
+    public boolean checkForfeit() {
+        // if isForeit flag is true return true
+        if (isForfeit == true) {    // <-- needs to come from wherever settings are
+            return true;
+        }
+        return false;
+    }
 
 
     /**
