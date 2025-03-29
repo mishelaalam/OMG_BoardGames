@@ -2,6 +2,7 @@ package game.connect4;
 
 import game.IGameLogic;
 import game.NullPiece;
+import game.Piece;
 
 public class Connect4GameLogic implements IGameLogic {
 
@@ -36,9 +37,16 @@ public class Connect4GameLogic implements IGameLogic {
 
     }
 
+
+    /**
+     * Check if the desired tile is an empty spot by checking if the piece at that coordinates is a NullPiece
+     * @param row The row of the desired move
+     * @param column The column of the desired move
+     * @return True if it is a valid move, False otherwise
+     */
     @Override
     public boolean isValidMove(int row, int column) {
-
-        return false;
+        Piece piece = board.getPieceAt(row, column);
+        return piece instanceof NullPiece;
     }
 }
