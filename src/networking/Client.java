@@ -1,7 +1,8 @@
 package networking;
+import java.util.*;
 import matchmaking.*;
 import matchmaking.eloranking.*;
-import java.util.*;
+import matchmaking.leaderboard.*;
 
 public class Client {
     // the networking team agreed on String as "playerID" or username but since matchmaking uses int this will be int for now

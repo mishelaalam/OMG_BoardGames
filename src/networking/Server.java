@@ -1,7 +1,8 @@
 package networking;
+import java.util.*;
 import matchmaking.*;
 import matchmaking.eloranking.*;
-import java.util.*;
+import matchmaking.leaderboard.*;
 
 public class Server {
     private AbstractSkillBasedMatchmaking matchmakingSystem;
