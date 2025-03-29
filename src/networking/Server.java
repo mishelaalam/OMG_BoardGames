@@ -36,7 +36,7 @@ public class Server {
             TemporaryPlayerClass player = matchmakingSystem.removePlayer();
             boolean matchFound = matchmakingSystem.findMatch(player);
             if (matchFound) {
-                Match latestMatch = activeMatches.getLast();
+                Match latestMatch = activeMatches.get(activeMatches.size() - 1);
                 System.out.println(latestMatch.getPlayerOne().getPlayerID() +
                         " vs " + latestMatch.getPlayerTwo().getPlayerID());
             }
