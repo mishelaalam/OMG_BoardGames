@@ -1,11 +1,13 @@
 package networking;
 import matchmaking.*;
+import matchmaking.eloranking.*;
 import java.util.*;
 
 public class Server {
     private AbstractSkillBasedMatchmaking matchmakingSystem;
     private Queue<TemporaryPlayerClass> playerQueue;
     private ArrayList<Match> activeMatches;
+    private Database database;
 
     public Server() {
         this.playerQueue = new java.util.LinkedList<>();
@@ -41,5 +43,15 @@ public class Server {
                         " vs " + latestMatch.getPlayerTwo().getPlayerID());
             }
         }
+    }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     * @return the player ranking of said player id
+     *
+     * function to get the player id from database to be used by client
+     */
+    public AbstractELORanking getPlayerRanking(String playerId) {
+        return database.getPlayerRanking(playerId);
     }
 }
