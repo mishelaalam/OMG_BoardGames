@@ -37,6 +37,11 @@ public class Client {
         // will notify the server of match found
     }
 
+    /**
+     * @pre - player exists
+     * @post - player record displayed
+     *
+     */
     public void displayRecord() {
         Database.PlayerRecord record = database.getPlayerRecord(playerId);
         System.out.printf("Player %s: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
