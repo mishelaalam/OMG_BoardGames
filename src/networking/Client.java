@@ -1,5 +1,6 @@
 package networking;
 import matchmaking.*;
+import matchmaking.eloranking.*;
 import java.util.*;
 
 public class Client {
@@ -41,4 +42,15 @@ public class Client {
         System.out.printf("Player %s: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
         // print for now gui later
     }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     *
+     * function to call the server method of getting player ranking from database
+     */
+    public void requestPlayerRanking(String playerId) {
+        AbstractELORanking ranking = server.getPlayerRanking(playerId);
+        System.out.println(playerId + " in ranked at " + ranking);
+    }
+
 }
