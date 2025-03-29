@@ -9,6 +9,7 @@ public class Server {
     private ArrayList<Match> activeMatches;
     private Database database;
 
+    // initialize match and player queue constructor (here or database?)
     public Server() {
         this.playerQueue = new java.util.LinkedList<>();
         this.activeMatches = new ArrayList<>();
