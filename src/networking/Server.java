@@ -65,4 +65,15 @@ public class Server {
         return database.getPlayerRecord(playerId);
     }
 
+    /**
+     * @param player1Id - the player 1s id
+     * @param player2Id - the player 1s id
+     * @param winnerId - the player 1s id
+     * @post the player record is updated
+     *
+     * function to update the player record from database
+     */
+    public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
+        database.updatePlayerRecords(player1Id, player2Id, winnerId);
+    }
 }
