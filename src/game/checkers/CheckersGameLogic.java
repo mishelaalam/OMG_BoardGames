@@ -199,6 +199,7 @@ public class CheckersGameLogic implements IGameLogic {
 
     }
 
+
     public boolean captureAvailable(CheckersMove move) {
         return false;
     }
