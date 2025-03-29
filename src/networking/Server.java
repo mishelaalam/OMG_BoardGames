@@ -46,6 +46,28 @@ public class Server {
     }
 
     /**
+     * @param gameType the game type
+     * @return a list of player id (the top players of specified game type)
+     *
+     * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
+     */
+    public List<String> getTopPlayers(String gameType) {
+        return database.getTopPlayers(gameType);
+    }
+
+    /**
+     * @param player1Id - the player 1s id
+     * @param player2Id - the player 1s id
+     * @param winnerId - the player 1s id
+     * @post the player record is updated
+     *
+     * function to update the player record from database
+     */
+    public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
+        database.updatePlayerRecords(player1Id, player2Id, winnerId);
+    }
+
+    /**
      * @param playerId - the requested player id's ranking
      * @return the player ranking of said player
      *
@@ -63,17 +85,5 @@ public class Server {
      */
     public Database.PlayerRecord getPlayerRecord(String playerId) {
         return database.getPlayerRecord(playerId);
-    }
-
-    /**
-     * @param player1Id - the player 1s id
-     * @param player2Id - the player 1s id
-     * @param winnerId - the player 1s id
-     * @post the player record is updated
-     *
-     * function to update the player record from database
-     */
-    public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
-        database.updatePlayerRecords(player1Id, player2Id, winnerId);
     }
 }
