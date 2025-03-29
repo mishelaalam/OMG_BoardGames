@@ -92,7 +92,7 @@ public class Database {
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
     public List<String> getTopPlayers(String gameType) {
-        List<String> topPlayers = new ArrayList<>();
+        List<String> topPlayers;
         if (leaderboards.containsKey(gameType)) {
             topPlayers = leaderboards.get(gameType);
         } else {
