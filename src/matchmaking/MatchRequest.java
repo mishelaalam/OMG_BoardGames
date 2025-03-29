@@ -13,4 +13,32 @@ public class MatchRequest {
         this.gameType = gameType;
     }
 
+    public User getChallenger() {
+        return challenger;
+    }
+
+    public void setChallenger(User challenger) {
+        this.challenger = challenger;
+    }
+
+    public User getRecipient() {
+        return recipient;
+    }
+
+    public void setRecipient(User recipient) {
+        this.recipient = recipient;
+    }
+
+    public GameType getGameType() {
+        return gameType;
+    }
+
+    public void setGameType(GameType gameType) {
+        this.gameType = gameType;
+    }
+
+    public Match acceptMatch () {
+            getRecipient().getMatchRequests().remove(getChallenger().getUsername()); // Remove challenger's match request from recipient's request list.
+            return new Match(getChallenger(), getRecipient(), true, getGameType());
+    }
 }

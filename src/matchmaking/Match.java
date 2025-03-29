@@ -38,11 +38,5 @@ public class Match {
         this.matchFull = matchFull;
     }
 
-    public static Match matchPlacementAfterChallengeRequest(User challenger, User recipient, boolean accepted, GameType gameType) {
-        if (accepted) {
-            return new Match(challenger, recipient, true, gameType);
-        } else {
-            return null;
-        }
-    }
+
 }

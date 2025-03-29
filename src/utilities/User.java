@@ -226,4 +226,7 @@ public class User {
         return rankingList;
     }
 
+    public HashMap<String, MatchRequest> getMatchRequests() {
+        return matchRequests;
+    }
 }
