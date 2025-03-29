@@ -6,9 +6,9 @@ import game.Piece;
 import game.*;
 
 public class Connect4GameLogic implements IGameLogic {
-    Board board;
+    Connect4Board board;
     //Constructors
-    public Connect4GameLogic(Board board){
+    public Connect4GameLogic(Connect4Board board){
         this.board = board;
     }
     /**
