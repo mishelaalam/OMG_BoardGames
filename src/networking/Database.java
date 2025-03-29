@@ -17,7 +17,7 @@ public class Database {
         this.playerData = new PlayerData();
     }
 
-    // storing the match result for leaderboard
+    // initialize the constructor for match result details
     public static class MatchResult {
         public final String player1Id;
         public final String player2Id;
@@ -32,6 +32,7 @@ public class Database {
         }
     }
 
+    // initialize another constructor for the player record
     public static class PlayerRecord {
         public int wins;
         public int losses;
