@@ -87,7 +87,7 @@ public class Database {
 
     /**
      * @param gameType the game type
-     * @return the list of player id
+     * @return a list of player id (the top players of specified game type)
      *
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
