@@ -42,35 +42,18 @@ public class UserDatabaseStub {
     }
 
     protected boolean usernameExists(String username) {
-
+        return database.containsKey(username);
     }
 
     protected boolean emailExists(String email) {
-
-    }
-    /**
-     * Retrieves a user's email
-     * @param username The user's username
-     * @return String representing the email associated with the given username
-     */
-    protected String getUserEmail(String username) {
-        return database.get(username).getFirst();
+        for (List<String> userData : database.values()) {
+            if (userData.get(0).equals(email)) {
+                return true;  // Email exists
+            }
+        }
+        return false;  // Email not found
     }
 
-    /**
-     * Retrieves a user's password
-     * @param username The user's password
-     * @return String representing the password associated with the given username
-     */
-    protected String getUserPassword(String username) {
-        return database.get(username).get(1);
-    }
-
-    /**
-     * Set a user's username
-     * @param username The user's original username
-     * @param newUsername The user's new username
-     */
     protected void setUsername(String username, String newUsername) {
         database.replace(newUsername, database.get(username)); // Replace the original username key with the provided one
         System.out.println("Username successfully set to " + newUsername);

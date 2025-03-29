@@ -4,13 +4,14 @@ import utilities.User;
 
 public class ProfileManager {
 
-    public changeUsername(User user, String username) {
+    public void changeUsername(User user, String username) {
+
         //get username, check if blank
         //check if username is already in database
         //create method to find a specific username in database
     }
 
-    public changeEmail(User user, String email) {
+    public void changeEmail(User user, String email) {
         //enter new email, check if blank
         //check if email already exists in the database
         //create method to find a specific username in database
@@ -18,7 +19,7 @@ public class ProfileManager {
         //update database user and database
     }
 
-    public changePassword(User user, String password) {
+    public void changePassword(User user, String password) {
         //authenticate user when changing password
         //check if password is valid/is at least 6 characters and not empty
 
