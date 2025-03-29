@@ -8,8 +8,8 @@ public class Database {
     // data will be stored in a hashmap with the unique player username (or ID for now) as the key to search
     private final Map<Integer, String> data = new HashMap<>();
     private final Map<String, List<MatchResult>> matchHistory = new HashMap<>(); // GameType -> List<MatchResult>
-    private final Map<String, List<Integer>> leaderboards = new HashMap<>();
-    private final Map<Integer, PlayerRecord> playerRecords = new HashMap<>();
+    private final Map<String, List<String>> leaderboards = new HashMap<>();
+    private final Map<String, PlayerRecord> playerRecords = new HashMap<>();
     private PlayerData playerData;
 
     public Database() {
@@ -49,7 +49,7 @@ public class Database {
      * getter for player ranking (this is going to be copy-pasted to server)
      */ 
     public AbstractELORanking getPlayerRanking(String playerId) {
-        AbstractELORanking ranking = playerData.getPlayer(playerId);
+        AbstractELORanking ranking = playerData.getPlayer(playerId); //playerid is string not int but matchmaking code for now still uses int: will cause errors
         System.out.print(ranking); // for testing
         return ranking;
     }
@@ -88,9 +88,9 @@ public class Database {
      *
      * helper function for updating leaderboard (mainly for testing)
      */
-    private int determineWinner(String player1Id, String player2Id) {
+    private String determineWinner(String player1Id, String player2Id) {
         // random but we can implement a real determination based on the actual game result
-        return Math.random() > 0.5 ? player1Id : player2Id;
+        return Math.random() > 0.5 ? player1Id : player2Id; // 50/50 chance of winner (helper for testing)
     }
 
     /**
@@ -101,7 +101,7 @@ public class Database {
      */
     public List<String> getTopPlayers(String gameType) {
         List<String> topPlayers = new ArrayList<>();
-        for (int i = 1; i <= 10; i++) topPlayers.add(i);
+        for (int i = 1; i <= 10; i++) topPlayers.add(String.valueOf(i));
         System.out.print(topPlayers); // for testing
         return topPlayers;
     }
@@ -124,12 +124,12 @@ public class Database {
             p2Record.ties++;
         } 
         // if player one is determined as winner add to the player 1 win record, and add to player 2 lose record
-        else if (winnerId == player1Id) {
+        else if (winnerId.equals(player1Id)) {
             p1Record.wins++;
             p2Record.losses++;
         } 
         // if player one is determined as winner add to the player 2 win record, and add to player 1 lose record
-        else if (winnerId == player2Id) {
+        else if (winnerId.equals(player2Id)) {
             p1Record.losses++;
             p2Record.wins++;
         }
@@ -143,9 +143,6 @@ public class Database {
     public PlayerRecord getPlayerRecord(String playerId) {
         return playerRecords.getOrDefault(playerId, new PlayerRecord());
     }
-
-    // it is late and i forgot that the database should just hold data and most of this function should be in server
-    // tomorrow!!
 }
 
 
