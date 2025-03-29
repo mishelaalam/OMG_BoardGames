@@ -5,7 +5,6 @@ import utilities.User;
 public class ProfileManager {
 
     public void changeUsername(User user, String username) {
-
         //get username, check if blank
         //check if username is already in database
         //create method to find a specific username in database
@@ -22,6 +21,9 @@ public class ProfileManager {
     public void changePassword(User user, String password) {
         //authenticate user when changing password
         //check if password is valid/is at least 6 characters and not empty
+    }
 
+    public void sendConfirmationEmail(String email, String changeType){
+        // send confirmation email to users depending on types: username/email/password
     }
 }
