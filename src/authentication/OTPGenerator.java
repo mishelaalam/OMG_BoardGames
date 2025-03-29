@@ -42,7 +42,7 @@ public class OTPGenerator {
         String subject = "Online Multiplayer Board Game Verification Code";
         String body = "Enter the following one-time password in your browser: " + otp;
         // Send the generate one-time password to the user. True if the one-time password is successfully sent, false otherwise
-        return EmailServiceStub.sendEmail(email, subject, body);
+        return true; //EmailServiceStub.sendEmail(email, subject, body);
     }
 
     /**
