@@ -87,4 +87,8 @@ public abstract class AbstractGameController {
         // if player1.isTurn -> player1.isTurn
     }
 
+    public void progressGame() {
+        // if timer of one of the user runs out -> setWin of the other player and break
+
+    }
 }
