@@ -12,6 +12,7 @@ public class Database {
     private final Map<String, PlayerRecord> playerRecords = new HashMap<>();
     private PlayerData playerData;
 
+    // initialize the player
     public Database() {
         this.playerData = new PlayerData();
     }
