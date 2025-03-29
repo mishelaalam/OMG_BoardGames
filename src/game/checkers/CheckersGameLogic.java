@@ -1,6 +1,7 @@
 package game.checkers;
 
 import game.IGameLogic;
+import game.Player;
 
 public class CheckersGameLogic implements IGameLogic {
 
@@ -9,7 +10,7 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
     @Override
-    public boolean checkWin() {
+    public boolean checkWin(Player player) {
         return false;
     }
 

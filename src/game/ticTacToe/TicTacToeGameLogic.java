@@ -1,6 +1,7 @@
 package game.ticTacToe;
 
 import game.IGameLogic;
+import game.Player;
 
 public class TicTacToeGameLogic implements IGameLogic {
 
@@ -9,7 +10,7 @@ public class TicTacToeGameLogic implements IGameLogic {
     }
 
     @Override
-    public boolean checkWin() {
+    public boolean checkWin(Player player) {
         return false;
     }
 
