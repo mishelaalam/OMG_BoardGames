@@ -24,7 +24,7 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
     @Override
-    public boolean isValidMove() {
+    public boolean isValidMove(int row, int column) {
         return false;
     }
 }
