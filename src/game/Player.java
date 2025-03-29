@@ -1,5 +1,7 @@
 package game;
 
+import utilities.User;
+
 public class Player {
     private User user;
     private String username;
@@ -35,10 +37,4 @@ public class Player {
     public boolean isTurn() {
         return isTurn;
     }
-
-    // Gets the player's username
-    public String getUsername() {
-        return username;
-    }
 }
-
