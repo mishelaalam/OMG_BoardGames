@@ -29,6 +29,22 @@ public class CheckersMove {
         this.toColumn = toColumn;
     }
 
+    public int getFromRow() {
+        return fromRow;
+    }
+
+    public int getFromColumn() {
+        return fromColumn;
+    }
+
+    public int getToRow() {
+        return toRow;
+    }
+
+    public int getToColumn() {
+        return toColumn;
+    }
+
     /**
      * Returns a string representation of this move.
      * @return a string in the format "Move from (fromRow, fromCol) to (toRow, toCol)"
