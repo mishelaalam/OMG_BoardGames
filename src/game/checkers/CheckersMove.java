@@ -13,7 +13,7 @@ public class CheckersMove {
     // The row where the move ends
     private final int toRow;
     // The column where the move ends
-    private int toColumn;
+    private final int toColumn;
 
     public boolean isCapture() {
         return isCapture;

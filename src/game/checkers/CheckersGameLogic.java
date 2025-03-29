@@ -25,6 +25,23 @@ public class CheckersGameLogic implements IGameLogic {
         this.board = board;     // set the board
     }
 
+
+    /**
+     * Captures (removes) the piece located at (row, col)
+     * @param row
+     * @param col
+     */
+    public void capturePiece(int row, int col) {
+        CheckersPiece capturedPiece = (CheckersPiece) board.getPieceAt(row, col);
+        if (capturedPiece != null) {
+            // Mark the piece as removed
+            capturedPiece.remove();
+            // Remove from the board
+            board.setPieceAt(row, col, null);
+        }
+    }
+
+
     /**
      * Checks if the game is won
      * if 0 pieces of a player, return true
