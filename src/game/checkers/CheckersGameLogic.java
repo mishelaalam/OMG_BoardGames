@@ -84,10 +84,10 @@ public class CheckersGameLogic implements IGameLogic {
     public void updateBoard(CheckersMove move) {
 
         // just setting intuitive variable names
-        int originRow = move.getfromRow();
-        int originCol = move.getfromCol();
-        int goalRow = move.gettoRow();
-        int goalCol = move.gettoCol();
+        int originRow = move.getFromRow();
+        int originCol = move.getFromColumn();
+        int goalRow = move.getToRow();
+        int goalCol = move.getToColumn();
 
         // check legality of player's chosen move
         if (isValidMove(move)) {
@@ -105,20 +105,41 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
     public boolean isValidMove(CheckersMove move) {
-        int originRow = move.getfromRow();
-        int originCol = move.getfromCol();
-        int goalRow = move.gettoRow();
-        int goalCol = move.gettoCol();
+        int originRow = move.getFromRow();
+        int originCol = move.getFromColumn();
+        int goalRow = move.getToRow();
+        int goalCol = move.getToColumn();
 
-        // first checking if destination is a black square
-        if (checkBlack(goalRow, goalCol)) {
+        // first checking if destination is a white square
+        if (checkWhite(goalRow, goalCol)) {
             return false;
         }
 
-        // {case for valid move to an empty spot one row ahead
-        // have to decide with team on how to get the current move's 'owner' and colour first
-        // move has to be within 1 row (only forwards) if not first move and piece not king
-        // move has to be within 1 col (left or right)}
+        // case for valid non-capturing move to an empty spot one row ahead + one col to left or right (kings are exceptions not accounted for yet)
+        if((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))){
+            if(board.getPieceAt(goalRow, goalCol) == null){
+                return true;
+            } else{
+                // goal position not empty & one of p1's pieces is occupying it
+                // player1 placeholder for host player
+                if(board.getPieceAt(goalRow,goalCol).getPlayerNum == player1.getPlayerNum){
+                    return false;
+                }else{
+                    // one of p2's pieces occupying it - check if a subsequent move is valid
+                    if(board.getPieceAt(goalRow + 1, goalCol + 1) == null || board.getPieceAt(goalRow + 1, goalCol - 1) == null){
+                        player1.setTurn(); //if a capture is available, the player must make it
+                        return true;
+                    }
+                }
+            }
+        }
+
+        // case for attempting to move two rows forward and 0 or two columns to the sides - only legal when capturing
+
+        else if (goalRow == originRow + 2 && ((goalCol == originCol) || (goalCol == originCol + 2))) {
+
+        }
+
 
         //finally, check for case where move may result in a 'take' of an enemy piece
 
@@ -126,23 +147,28 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
     // Helper method to check if a square on the checkerboard is black (pieces cannot be on black squares)
-    public boolean checkBlack(int row, int col) {
+    public boolean checkWhite(int row, int col) {
         // checking for even row, even column
         if (row % 2 == 0 && col % 2 == 0) {
-            return true;
+            return false;
         }
         // checking for odd row, odd column
         if (row % 2 != 0 && col % 2 != 0) {
-            return true;
+            return false;
         }
-        // if neither, square is not black
-        return false;
+        // if neither, square is white
+        return true;
 
+    }
+
+    public boolean captureAvailable(CheckersMove move) {
+        return false;
     }
 }
 
 
-    }
+
+
 
 
 

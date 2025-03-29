@@ -13,7 +13,16 @@ public class CheckersMove {
     // The row where the move ends
     private final int toRow;
     // The column where the move ends
-    private final int toColumn;
+    private int toColumn;
+
+    public boolean isCapture() {
+        return isCapture;
+    }
+
+
+    // Indicates whether this move captures an opponent's piece
+    private boolean isCapture;
+
 
     /**
      * Constructs a CheckersMove with specified starting and ending coordinates.
