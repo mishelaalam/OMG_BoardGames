@@ -74,7 +74,7 @@ public class Client {
      * @param winnerId - the player 1s id
      * @post the player record is updated
      *
-     * function to call the server's update leaderboard method
+     * function to call the server's update player record method
      */
     public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
         server.updatePlayerRecords(player1Id, player2Id, winnerId);
