@@ -5,7 +5,7 @@ import matchmaking.eloranking.*;
 import matchmaking.leaderboard.*;
 
 public class Database {
-    // data will be stored in a hashmap with the unique player username (or ID for now) as the key to search
+    // data will be stored in a hashmap with the unique player username (ID) as the key to search from the database
     private final Map<Integer, String> data = new HashMap<>();
     private final Map<String, List<MatchResult>> matchHistory = new HashMap<>(); // GameType -> List<MatchResult>
     private final Map<String, List<String>> leaderboards = new HashMap<>();
@@ -46,10 +46,10 @@ public class Database {
     /**
      * @param playerId
      *
-     * getter for player ranking (this is going to be copy-pasted to server)
+     * getter for player ranking
      */ 
     public AbstractELORanking getPlayerRanking(String playerId) {
-        AbstractELORanking ranking = playerData.getPlayer(playerId); //playerid is string not int but matchmaking code for now still uses int: will cause errors
+        AbstractELORanking ranking = playerData.getPlayer(playerId); // playerID is string not int but matchmaking code for now still uses int: will cause errors
         System.out.print(ranking); // for testing
         return ranking;
     }
