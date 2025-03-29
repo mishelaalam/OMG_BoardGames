@@ -23,7 +23,7 @@ public class ProfileManager {
         //check if password is valid/is at least 6 characters and not empty
     }
 
-    public void sendConfirmationEamil(String email, String changeType){
+    public void sendConfirmationEmail(String email, String changeType){
         // send confirmation email to users depending on types: username/email/password
     }
 }
