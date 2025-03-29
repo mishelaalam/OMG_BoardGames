@@ -93,8 +93,12 @@ public class Database {
      */
     public List<String> getTopPlayers(String gameType) {
         List<String> topPlayers = new ArrayList<>();
-        for (int i = 1; i <= 10; i++) topPlayers.add(String.valueOf(i));
-        System.out.print(topPlayers); // for testing
+        if (leaderboards.containsKey(gameType)) {
+            topPlayers = leaderboards.get(gameType);
+        } else {
+            topPlayers = new ArrayList<>();
+        }
+
         return topPlayers;
     }
 
