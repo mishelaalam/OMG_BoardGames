@@ -58,4 +58,15 @@ public class Client {
         System.out.println(playerId + " in ranked at " + ranking);
     }
 
+    /**
+     * @param playerId - the requested player id's ranking
+     *
+     * function to call the server method of getting player record from the database
+     */
+    public void requestPlayerRecord(String playerId) {
+        Database.PlayerRecord record = server.getPlayerRecord(playerId);
+        System.out.printf("%s: %d wins: %d, loss: %d tie: %n", playerId, record.wins, record.losses, record.ties);
+    }
+
+
 }

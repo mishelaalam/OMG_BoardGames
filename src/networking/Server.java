@@ -47,11 +47,22 @@ public class Server {
 
     /**
      * @param playerId - the requested player id's ranking
-     * @return the player ranking of said player id
+     * @return the player ranking of said player
      *
-     * function to get the player id from database to be used by client
+     * function to get the player ranking from database to be used by client
      */
     public AbstractELORanking getPlayerRanking(String playerId) {
         return database.getPlayerRanking(playerId);
     }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     * @return the player record of said player
+     *
+     * function to get the player record from database to be used by client
+     */
+    public Database.PlayerRecord getPlayerRecord(String playerId) {
+        return database.getPlayerRecord(playerId);
+    }
+
 }
