@@ -95,10 +95,11 @@ public class Database {
         List<String> topPlayers;
         if (leaderboards.containsKey(gameType)) {
             topPlayers = leaderboards.get(gameType);
-        } else {
+        }
+        else {
             topPlayers = new ArrayList<>();
         }
-
+        System.out.print(topPlayers); //for testing
         return topPlayers;
     }
 
