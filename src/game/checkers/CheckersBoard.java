@@ -3,44 +3,48 @@ package game.checkers;
 import game.Board;
 import game.Piece;
 
-
+/**
+ * Represents a specific board for a checkers game.
+ */
 public class CheckersBoard extends Board {
+
+
+    private String type;
+
+
     // Constructor for CheckersBoard
     public CheckersBoard(int rows, int columns) {
         super(rows, columns);
+        this.type = "Checkers";
     }
 
-
-    public CheckersPiece getPieceAt(int row, int col){
-        return null;
-    }
-
-    public CheckersPiece setPieceAt(CheckersPiece piece, int row, int col){
-        return null;
-    }
 
     /**
-     * Returns the number of rows in this checkers board.
-     * @return the number of rows
+     * Updates the board based on a specific checkers move.
+     * @param move move a CheckersMove containing the source and destination coordinates
      */
-    public int getRows(){
-
-    }
-
-    /**
-     * Returns the number of columns in this checkers board.
-     * @return the number of columns
-     */
-    public int getColumns(){
-
-    }
-
-
-
     @Override
     public void updateBoard(CheckersMove move) {
-        super.updateBoard();
+        int fromRow = move.getFromRow();
+        int fromCol = move.getFromColumn();
+        int toRow = move.getToRow();
+        int toCol = move.getToColumn();
+
+        Piece movingPiece = getPieceAt(fromRow, fromCol);
+        setPieceAt(fromRow, fromCol, null); // delete original
+        setPieceAt(toRow, toCol, movingPiece);
     }
+
+    @Override
+    public int getRows() {
+        return super.getRows();
+    }
+
+    @Override
+    public int getCols() {
+        return super.getCols();
+    }
+
 
     @Override
     public String toString() {

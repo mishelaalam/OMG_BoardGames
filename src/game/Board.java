@@ -40,11 +40,11 @@ public abstract class Board {
         // calls getPieceAt and setPieceAt
     }
 
-    private Piece getPieceAt(int row, int column) {
+    public Piece getPieceAt(int row, int column) {
         return this.grid[row][column];
     }
 
-    private void setPieceAt(int row, int column, Piece piece) {
+    public void setPieceAt(int row, int column, Piece piece) {
         this.grid[row][column] = piece;
     }
 
