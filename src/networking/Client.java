@@ -4,11 +4,11 @@ import java.util.*;
 
 public class Client {
     // the networking team agreed on String as "playerID" or username but since matchmaking uses int this will be int for now
-    private final int playerId;
+    private final String playerId;
     private final Server server;
     private final Database database;
 
-    public Client(int playerId, Server server, Database database) {
+    public Client(String playerId, Server server, Database database) {
         this.playerId = playerId;
         this.server = server;
         this.database = database;
@@ -21,7 +21,7 @@ public class Client {
      * Create a TemporaryPlayerClass (from matchmaking team's code) for stub and make that player join the queue
      */
     public void joinQueue() {
-        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId);
+        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId); //error here should change temporaryPLayerClass from matchmaking to String
         server.addPlayerToQueue(player); // call the servers adding player to queue method
     }
 
@@ -38,7 +38,7 @@ public class Client {
 
     public void displayRecord() {
         Database.PlayerRecord record = database.getPlayerRecord(playerId);
-        System.out.printf("Player %d: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
+        System.out.printf("Player %s: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
         // print for now gui later
     }
 }
