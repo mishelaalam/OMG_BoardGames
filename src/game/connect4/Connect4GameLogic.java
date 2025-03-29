@@ -17,9 +17,10 @@ public class Connect4GameLogic implements IGameLogic {
      *
      */
 
+    @Override
     public boolean checkWin(Player player){
         //checks if any of these functions are true
-        if(checkVertical(player) || checkLeftDiagnocal(player) || checkRightDiagonal(player) || checkHorizontal(player) == true){
+        if(checkVertical(player) || checkLeftDiagonal(player) || checkRightDiagonal(player) || checkHorizontal(player) == true){
             return true;
         }
         return false;
@@ -43,7 +44,7 @@ public class Connect4GameLogic implements IGameLogic {
         }
         return true;
     }
-    private boolean checkLeftDiagnoal(Player player){
+    private boolean checkLeftDiagonal(Player player){
         return true;
     }
     private boolean checkRightDiagonal(Player player){
@@ -53,17 +54,6 @@ public class Connect4GameLogic implements IGameLogic {
         return true;
     }
 
-    private Connect4Board board;
-
-    public Connect4GameLogic(Connect4Board board) {
-        this.board = board;
-    }
-
-
-    @Override
-    public boolean checkWin() {
-        return false;
-    }
 
     /**
      * Checks if the highest row is empty, if not the game continues
