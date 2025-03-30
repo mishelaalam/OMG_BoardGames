@@ -14,12 +14,7 @@ public class UserProfile {
     private boolean checkExistingEmail(String email, Map<String, List<String>> database) {
         if (email == null || email.isEmpty()) {
             throw new NullPointerException("Email cannot be null or empty.");
-        } else if (database.containsValue(email)) {
-            String matchFoundMessage = "This email is already in use by another account.";
-            return true;
-        } else {
-            return false;
-        }
+        } else return database.containsKey(email);
     }
 
     /**
@@ -31,12 +26,7 @@ public class UserProfile {
     private boolean checkExistingUsername(String username, Map<String, List<String>> database) {
         if (username == null || username.isEmpty()) {
             throw new NullPointerException("Username cannot be null or empty.");
-        } else if (database.containsValue(username)) {
-            String matchFoundMessage = "This username is already in use by another account.";
-            return true;
-        } else {
-            return false;
-        }
+        } else return database.containsKey(username);
     }
 
 }
