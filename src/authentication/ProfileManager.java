@@ -4,6 +4,12 @@ import utilities.User;
 
 public class ProfileManager {
 
+    private final UserDatabaseStub database;
+
+    public ProfileManager(UserDatabaseStub database) {
+        this.database = database;
+    }
+
     public void changeUsername(User user, String username) {
         //get username, check if blank
         //check if username is already in database
@@ -18,9 +24,14 @@ public class ProfileManager {
         //update database user and database
     }
 
-    public void changePassword(User user, String password) {
-        //authenticate user when changing password
-        //check if password is valid/is at least 6 characters and not empty
+    public void changePassword(User user, String newPassword) {
+        // authenticate user when changing password
+        // check if password is valid/is at least 6 characters and not empty, can't be the same as current password
+        // update changes to UserDatabaseStub and User class if new password is valid
+        // call sendConfirmationEmail to inform user
+
+
+
     }
 
     public void sendConfirmationEmail(String email, String changeType){
