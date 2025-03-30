@@ -7,6 +7,9 @@ import matchmaking.eloranking.TicTacToeELORanking;
 
 import java.util.ArrayList;
 
+/**
+ * Legacy class, no need to use. Will be deleted.
+ */
 public class TemporaryPlayerClass {
     private ArrayList<AbstractELORanking> rankingList;
     int playerID;

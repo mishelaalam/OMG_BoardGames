@@ -48,4 +48,20 @@ public class MatchRequest {
         // TODO: Challenger will be notified that the challenge has been rejected
     }
 
+    /**
+     * TODO: After retrieving a user from the database to be challenged, allow their information to be processed as "recipient"
+     *
+     * @param challenger - User sending the challenge.
+     * @param recipient - User receiving the challenge.
+     * @param gameType - Game being played (i.e. Checkers, Connect 4, Tic-Tac-Toe, etc.)
+     */
+    public static void createRequest(User challenger, User recipient, GameType gameType) {
+        MatchRequest request = new MatchRequest(challenger, recipient, gameType);
+        recipient.getMatchRequests().put(challenger.getUsername(), request);
+    }
+
+    public static void rescindRequest(User challenger, User recipient) {
+        recipient.getMatchRequests().remove(challenger.getUsername());
+    }
+
 }
