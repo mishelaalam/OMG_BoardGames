@@ -83,6 +83,17 @@ public class CheckersGameLogic implements IGameLogic {
         return false;
     }
 
+    @Override
+    public boolean checkWin(Player player) {
+        return false;
+    }
+
+    // THIS ONLY PLACEHOLDER FOR CHECKDRAW BEFORE EVERYTHING IN THE ACTUAL CHECKDRAW FUNCTION IS FIGURED OUT
+    @Override
+    public boolean checkDraw() {
+        return false;
+    }
+
     /**
      * Checks if the game is a draw.
      * if neither player can force a win (3 options):
@@ -92,46 +103,58 @@ public class CheckersGameLogic implements IGameLogic {
      *
      * @return true if the game is a draw, false otherwise
      */
-    public boolean checkDraw() {
-        // check move count without capture
-        if (movesWithoutCapture() == 40) {
-            return true;
-        }
-        // check if repeatedMoves() returns true
-        if (repeatedMoves(lastMove, recentMoves) == true) { // <-- idk where lastMove should come from
-            return true;
-        }
+//    public boolean checkDraw() {
+//        // check move count without capture
+//        if (movesWithoutCapture() == 40) {
+//            return true;
+//        }
+//        // check if repeatedMoves() returns true
+//        if (repeatedMoves(lastMove, recentMoves) == true) { // <-- idk where lastMove should come from
+//            return true;
+//        }
+//
+//        // check board for any possible isValidMove
+//        // for every piece on the board construct a move and check if it is valid
+//        for (int i = 0; i < board.getRows(); i++) {
+//            for (int j = 0; j < board.getCols(); j++) {
+//                // if piece is not null
+//                if (board.getPieceAt(i, j) != null) {
+//                    // if the piece is not a king
+//                    if (!((CheckersPiece) board.getPieceAt(i, j)).isKing()) {
+//                        // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
+//                        CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
+//                        CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
+//                        // check if move is valid
+//                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight)) {
+//                            return false;
+//                        }
+//                    } else {
+//                        // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
+//                        CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
+//                        CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
+//                        CheckersMove moveBackwardRight = new CheckersMove(i, j, i - 1, j + 1);
+//                        CheckersMove moveBackwardLeft = new CheckersMove(i, j, i - 1, j - 1);
+//                        // check if move is valid
+//                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight) || isValidMove(moveBackwardLeft) || isValidMove(moveBackwardRight)) {
+//                            return false;
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//        return true;   // return true if no valid move exists
+//    }
 
-        // check board for any possible isValidMove
-        // for every piece on the board construct a move and check if it is valid
-        for (int i = 0; i < board.getRows(); i++) {
-            for (int j = 0; j < board.getCols(); j++) {
-                // if piece is not null
-                if (board.getPieceAt(i, j) != null) {
-                    // if the piece is not a king
-                    if (board.getPieceAt(i, j).isKing() == false) {
-                        // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
-                        CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
-                        CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
-                        // check if move is valid
-                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight)) {
-                            return false;
-                        }
-                    } else (board.getPieceAt(i, j).isKing() == true) {
-                        // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
-                        CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
-                        CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
-                        CheckersMove moveBackwardRight = new CheckersMove(i, j, i - 1, j + 1);
-                        CheckersMove moveBackwardLeft = new CheckersMove(i, j, i - 1, j - 1);
-                        // check if move is valid
-                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight) || isValidMove(moveBackwardLeft) || isValidMove(moveBackwardRight)) {
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
-        return true;   // return true if no valid move exists
+    // TODO: deal with this mandatory method?
+    @Override
+    public void updateBoard() {
+
+    }
+
+    // TODO: deal with this mandatory method?
+    @Override
+    public boolean isValidMove(int row, int column) {
+        return false;
     }
 
 
@@ -146,8 +169,8 @@ public class CheckersGameLogic implements IGameLogic {
         // check legality of player's chosen move
         if (isValidMove(move)) {
             // if valid, execute move, updating board accordingly
-            CheckersPiece piece = board.getPieceAt(originRow, originCol);
-            board.setPieceAt(piece, goalRow, goalCol);
+            CheckersPiece piece = (CheckersPiece) board.getPieceAt(originRow, originCol);
+            board.setPieceAt(goalRow, goalCol, piece);
         } else {
             // if not, move does not execute, turn continues until player chooses a valid move
             while (!isValidMove(move)) {
@@ -173,19 +196,20 @@ public class CheckersGameLogic implements IGameLogic {
         if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
             if (board.getPieceAt(goalRow, goalCol) == null) {
                 return true;
-            } else {
-                // goal position not empty & one of p1's pieces is occupying it
-                // player1 placeholder for host player
-                if (board.getPieceAt(goalRow, goalCol).getPlayerNum == player1.getPlayerNum) {
-                    return false;
-                } else {
-                    // one of p2's pieces occupying it - check if a subsequent move is valid
-                    if (board.getPieceAt(goalRow + 1, goalCol + 1) == null || board.getPieceAt(goalRow + 1, goalCol - 1) == null) {
-                        player1.setTurn(); //if a capture is available, the player must make it
-                        return true;
-                    }
-                }
             }
+//            } else {
+//                // goal position not empty & one of p1's pieces is occupying it
+//                // player1 placeholder for host player
+//                if (board.getPieceAt(goalRow, goalCol).getPlayerNum() == player1.getPlayerNum) {
+//                    return false;
+//                } else {
+//                    // one of p2's pieces occupying it - check if a subsequent move is valid
+//                    if (board.getPieceAt(goalRow + 1, goalCol + 1) == null || board.getPieceAt(goalRow + 1, goalCol - 1) == null) {
+////                        player1.setTurn(); //if a capture is available, the player must make it
+//                        return true;
+//                    }
+//                }
+//            }
         }
 
         // case for attempting to move two rows forward and 0 or two columns to the sides - only legal when capturing
@@ -219,58 +243,58 @@ public class CheckersGameLogic implements IGameLogic {
     public boolean captureAvailable(CheckersMove move) {
         return false;
     }
-}
 
-/**
- * movesWithoutCapture <-- this should probably move into CheckersMove.java
- * a counter to count how many moves have occured between two players without a capture occuring
- * This will be used by isDraw() to determine if the game is a draw
- *
- * @return int
- */
-public int movesWithoutCapture() {
-    int moveCounter = 0;    // init move counter
-    // if move occurs without a capture, increment counter
-    if (isCapture == false) {               // <-- needs to come from super class
-        moveCounter++;  // increment counter
-    }
-    // if capture occurs, reset counter
-    else {
-        moveCounter = 0;    // reset counter
-    }
-    return moveCounter;
-}
+    /**
+     * movesWithoutCapture <-- this should probably move into CheckersMove.java
+     * a counter to count how many moves have occured between two players without a capture occuring
+     * This will be used by isDraw() to determine if the game is a draw
+     *
+     * @return int
+     */
+//    public int movesWithoutCapture() {
+//        int moveCounter = 0;    // init move counter
+//        // if move occurs without a capture, increment counter
+//        if (bisCapture == false) {               // <-- needs to come from super class
+//            moveCounter++;  // increment counter
+//        }
+//        // if capture occurs, reset counter
+//        else {
+//            moveCounter = 0;    // reset counter
+//        }
+//        return moveCounter;
+//    }
 
-/**
- * repeatedMoves
- * a method to check if the same board position has occured 3 times
- * This will be used by isDraw() to determine if the game is a draw
- * @param lastMove
- * @param recentMoves
- */
-public boolean repeatedMoves(CheckersMove lastMove, CheckersMove[] recentMoves) {
-    // counter for repeated moves
-    int repeatedMoves = 0;
-    // check if the last move is the same as any of the recent moves
-    for (int i = 0; i < recentMoves.length; i++) {
-        if (lastMove == recentMoves[i]) {
-            repeatedMoves++;
+    /**
+     * repeatedMoves
+     * a method to check if the same board position has occured 3 times
+     * This will be used by isDraw() to determine if the game is a draw
+     * @param lastMove
+     * @param recentMoves
+     */
+    public boolean repeatedMoves(CheckersMove lastMove, CheckersMove[] recentMoves) {
+        // counter for repeated moves
+        int repeatedMoves = 0;
+        // check if the last move is the same as any of the recent moves
+        for (int i = 0; i < recentMoves.length; i++) {
+            if (lastMove == recentMoves[i]) {
+                repeatedMoves++;
+            }
         }
+        if (repeatedMoves >= 3) {
+            return true;
+        }
+        return false;
+
+
+
+
+
+
+
+
     }
-    if (repeatedMoves >= 3) {
-        return true;
-    }
-    return false;
-
-
-
-
-
-
-
-
 }
-}
+
 
 
 
