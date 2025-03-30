@@ -37,8 +37,15 @@ public class MatchRequest {
         this.gameType = gameType;
     }
 
-    public Match acceptMatch () {
-            getRecipient().getMatchRequests().remove(getChallenger().getUsername()); // Remove challenger's match request from recipient's request list.
-            return new Match(getChallenger(), getRecipient(), true, getGameType());
+    // TODO: Figure out how Matches will be sent to a game.
+    public Match acceptRequest() {
+        getRecipient().getMatchRequests().remove(getChallenger().getUsername()); // Remove challenger's match request from recipient's request list.
+        return new Match(getChallenger(), getRecipient(), true, getGameType());
     }
+
+    public void declineRequest() {
+        getRecipient().getMatchRequests().remove(getChallenger().getUsername()); // Remove challenger's match request from recipient's request list.
+        // TODO: Challenger will be notified that the challenge has been rejected
+    }
+
 }

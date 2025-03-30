@@ -63,7 +63,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
      * Every 10 milliseconds, release a player from the queue to cycle through the ArrayList. Ideally, 100 players are released every second
      * Timed releases should prevent multiple cycles from happening at once.
      *
-     * Needs to be initiated at start.
+     * TODO: Needs to be initiated at start.
      */
     public void releasePlayerFromQueue() {
         TimerTask task = new TimerTask() {
@@ -99,6 +99,6 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
     }
 
     public void removeMatchesWithNoPlayers() {
-        findingOpponentMatches.removeIf(match -> match.getPlayerOne() == null);
+        findingOpponentMatches.removeIf(match -> match.getPlayerOne() == null && match.getPlayerTwo() == null);
     }
 }

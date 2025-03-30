@@ -38,5 +38,13 @@ public class Match {
         this.matchFull = matchFull;
     }
 
+    public void removePlayerTwo() {
+        setPlayerTwo(null);
+    }
+
+    public void removePlayerOne() {
+        setPlayerOne(null);
+    }
+
 
 }

@@ -229,4 +229,8 @@ public class User {
     public HashMap<String, MatchRequest> getMatchRequests() {
         return matchRequests;
     }
+
+    public void receiveMatchRequest(MatchRequest request) {
+        getMatchRequests().put(request.getChallenger().getUsername(), request);
+    }
 }
