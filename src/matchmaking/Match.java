@@ -46,5 +46,7 @@ public class Match {
         setPlayerOne(null);
     }
 
-
+    public void checkIfFull() {
+        setMatchFull(getPlayerOne() != null && getPlayerTwo() != null);
+    }
 }
