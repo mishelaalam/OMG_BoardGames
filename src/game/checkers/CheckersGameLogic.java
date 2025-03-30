@@ -216,10 +216,7 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
 
-    public boolean captureAvailable(CheckersMove move) {
-        return false;
-    }
-}
+
 
 /**
  * movesWithoutCapture <-- this should probably move into CheckersMove.java
@@ -261,15 +258,47 @@ public boolean repeatedMoves(CheckersMove lastMove, CheckersMove[] recentMoves) 
         return true;
     }
     return false;
+    }
+
+
+    /**
+     * Checks if the given move is a valid capture move.
+     * @param move the CheckersMove to check for capture availability.
+     * @return true if the move results in a capture; false otherwise.
+     */
+    public boolean CheckCaptureIsAvailable(CheckersMove move) {
+        // Calculate the row and column differences of the move.
+        int rowDiff = move.getToRow() - move.getFromRow();
+        int colDiff = move.getToColumn() - move.getFromColumn();
+
+        // A capture move must move exactly two cells diagonally.
+        if (rowDiff != 2 || colDiff != 2) {
+            return false;
+        }
+
+        // Calculate the coordinates of the cell in the middle of the move.
+        int midRow = (move.getFromRow() + move.getToRow()) / 2;
+        int midCol = (move.getFromColumn() + move.getToColumn()) / 2;
+
+        // Get the moving piece and the piece in the middle cell.
+        Piece movingPiece = board.getPieceAt(move.getFromRow(), move.getFromColumn());
+        Piece jumpedPiece = board.getPieceAt(midRow, midCol);
+
+        // If there is no piece in the middle, it is not a capture move.
+        if (jumpedPiece == null) {
+            return false;
+        }
+
+        // Cast the pieces to CheckersPiece to compare their player numbers.
+        CheckersPiece Moving = (CheckersPiece) movingPiece;
+        CheckersPiece Jumped = (CheckersPiece) jumpedPiece;
+
+        // The move is a valid capture if the piece in the middle belongs to the opponent.
+        return Moving.getPlayerNum() != Jumped.getPlayerNum();
+    }
 
 
 
-
-
-
-
-
-}
 }
 
 
