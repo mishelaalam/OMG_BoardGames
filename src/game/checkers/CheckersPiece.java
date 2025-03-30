@@ -43,4 +43,12 @@ public class CheckersPiece extends Piece {
     public void remove(){
         isAlive = false;
     }
+
+    public boolean isKing() {
+        return this.isKing;
+    }
+
+    public boolean isAlive() {
+        return this.isAlive;
+    }
 }
