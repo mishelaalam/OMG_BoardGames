@@ -2,6 +2,7 @@ package game;
 
 public interface IGameLogic {
 
+    
     boolean checkWin(Player player);
 
     public boolean checkDraw();
