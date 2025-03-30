@@ -56,7 +56,8 @@ public class CheckersGameLogic implements IGameLogic {
      *
      * @return true if the game is won, false otherwise
      */
-    public boolean checkWin() {
+    @Override
+    public boolean checkWin(Player player) {
         // loop through the board and count each player piece
         int player1 = 0;    // init player1 piece count
         int player2 = 0;    // init player2 piece count
@@ -93,6 +94,7 @@ public class CheckersGameLogic implements IGameLogic {
      *
      * @return true if the game is a draw, false otherwise
      */
+    @Override
     public boolean checkDraw() {
         // check move count without capture
         if (movesWithoutCapture() == 40) {
@@ -110,7 +112,7 @@ public class CheckersGameLogic implements IGameLogic {
                 // if piece is not null
                 if (board.getPieceAt(i, j) != null) {
                     // if the piece is not a king
-                    if (board.getPieceAt(i, j).isKing() == false) {
+                    if ((board.getPieceAt(i, j).isKing()) == false){
                         // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
                         CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
                         CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
@@ -142,6 +144,7 @@ public class CheckersGameLogic implements IGameLogic {
      *
      * @param move
      */
+    @Override
     public void updateBoard(CheckersMove move) {
 
         // just setting intuitive variable names
@@ -153,8 +156,8 @@ public class CheckersGameLogic implements IGameLogic {
         // check legality of player's chosen move
         if (isValidMove(move)) {
             // if valid, execute move, updating board accordingly
-            CheckersPiece piece = board.getPieceAt(originRow, originCol);
-            board.setPieceAt(piece, goalRow, goalCol);
+            CheckersPiece piece = (CheckersPiece) board.getPieceAt(originRow, originCol);
+            board.setPieceAt(goalRow, goalCol, piece);
         } else {
             // if not, move does not execute, turn continues until player chooses a valid move
             while (!isValidMove(move)) {
@@ -171,6 +174,7 @@ public class CheckersGameLogic implements IGameLogic {
      * @param move The move chosen by the player to be checked for validity
      * @return True or False depending on the legality of the move
      */
+    @Override
     public boolean isValidMove(CheckersMove move) {
         int originRow = move.getFromRow();
         int originCol = move.getFromColumn();
