@@ -41,9 +41,9 @@ public abstract class AbstractGameController {
         this.player1 = new Player(user1);
         this.player2 = new Player(user2);
 
-        // Timer for each player
-        this.gameTimer1 = new GameTimer();
-        this.gameTimer2 = new GameTimer();
+        // Set up an initial timer for each player
+        this.gameTimer1 = new GameTimer(300, false);
+        this.gameTimer2 = new GameTimer(300, false);
 
         initializeGame(gameNo, rows, columns);
     }
@@ -83,8 +83,10 @@ public abstract class AbstractGameController {
         return  Game.TICTACTOE;
     }
 
-    private void switchTurn() {
-        // if player1.isTurn -> player1.isTurn
+    public void switchTurn() {
+        if (player1.isTurn()) {
+            player2.setTurn();
+        }
     }
 
     public void progressGame() {
