@@ -36,7 +36,82 @@ public class CheckersGameLogic implements IGameLogic {
      * when adding a new move to history, shift all elements to the left
      */
     private CheckersMove[] recentMoves = new CheckersMove[3]; // init array of 3 moves
+    /**
+     * counter for keeping track of amount of moves without a capture
+     * if 40 moves occur without a capture, the game is a draw
+     */
+    private int movesWithoutCapture = 0; // init counter for moves without capture
+    /**
+     * boolean flag for state endGame
+     * if true, the game is over
+     */
+    private boolean endGame = false; // init endGame flag
 
+    /**
+     * makeMove method
+     *      to make a move
+     * @param move object instance of move being made
+     * @param player object instance of player making the move
+     */
+    public void makeMove(CheckersMove move, Player player) {
+        // update the board
+        updateBoard();
+        // add the move to the moves array
+        Moves.add(move);
+        // check if the move is a capture
+        if (checkCaptureIsAvailable(move)) {
+            // capture the piece
+            capturePiece(move.getToRow(), move.getToColumn());
+        }
+        // check if the move will promote a piece to a king
+            // if the move will promote then call CheckersPiece.promote()
+        if (move.getToRow() == 0 || move.getToRow() == 7) {
+            // get the piece at the destination
+            CheckersPiece piece = (CheckersPiece) board.getPieceAt(move.getToRow(), move.getToColumn());
+            // promote the piece
+            piece.promote();
+        }
+        // check if the move is a valid move
+        if (isValidMove(move.getToRow(), move.getToColumn())) {
+            // update the board
+            updateBoard();
+        }
+        // check if the move is a win
+        if (checkWin(player)) {
+            // end the game
+            endGame();
+        }
+        // check if the game is a draw
+        if (checkDraw()) {
+            // end the game
+            endGame();
+        }
+        // check if the move is a capture
+        if (checkCaptureIsAvailable(move)) {
+            // make capture
+            capturePiece(move.getToRow(), move.getToColumn());
+        }else{
+            // increment the movesWithoutCapture counter
+            movesWithoutCapture++;
+        }
+        // check if the move is a draw
+        if (checkDraw()) {
+            // end the game
+            endGame();
+        }
+    }
+
+    /**
+     * endGame method
+     *       to end the game
+     *  when called, sets the endGame flag to true
+     *  prints "Game Over" <-- print message can be removed if its being handled in Controller
+     */
+    private void endGame() {
+        // end the game
+        endGame = true;
+        System.out.println("Game Over");
+    }
 
     /**
      * Captures (removes) the piece located at (row, col)
@@ -51,6 +126,8 @@ public class CheckersGameLogic implements IGameLogic {
             capturedPiece.remove();
             // Remove from the board
             board.setPieceAt(row, col, null);
+            // reset movesWithoutCapture counter
+            movesWithoutCapture = 0;
         }
     }
 
@@ -102,7 +179,7 @@ public class CheckersGameLogic implements IGameLogic {
     @Override
     public boolean checkDraw() {   // add piece transformation, add lastMove(ArrayList)
         // check move count without capture
-        if (movesWithoutCapture() == 40) {
+        if (movesWithoutCapture == 40) {
             return true;
         }
 
@@ -125,7 +202,7 @@ public class CheckersGameLogic implements IGameLogic {
                         CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
                         CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
                         // check if move is valid
-                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight)) {
+                        if (isValidMove(moveForwardLeft.getToRow(), moveForwardLeft.getToColumn()) || isValidMove(moveForwardRight.getToRow(), moveForwardRight.getToColumn())) {
                             return false;
                         }
                     } else {
@@ -135,7 +212,7 @@ public class CheckersGameLogic implements IGameLogic {
                         CheckersMove moveBackwardRight = new CheckersMove(i, j, i - 1, j + 1);
                         CheckersMove moveBackwardLeft = new CheckersMove(i, j, i - 1, j - 1);
                         // check if move is valid
-                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight) || isValidMove(moveBackwardLeft) || isValidMove(moveBackwardRight)) {
+                        if (isValidMove(moveForwardLeft.getToRow(), moveForwardLeft.getToColumn()) || isValidMove(moveForwardRight.getToRow(), moveForwardRight.getToColumn()) || isValidMove(moveBackwardLeft.getToRow(), moveBackwardLeft.getToColumn()) || isValidMove(moveBackwardRight.getToRow(), moveBackwardRight.getToColumn())) {
                             return false;
                         }
                     }
@@ -235,25 +312,6 @@ public class CheckersGameLogic implements IGameLogic {
 
     }
 
-    /**
-     * movesWithoutCapture <-- this should probably move into CheckersMove.java
-     * a counter to count how many moves have occured between two players without a capture occuring
-     * This will be used by isDraw() to determine if the game is a draw
-     *
-     * @return int
-     */
-    public int movesWithoutCapture() {
-        int moveCounter = 0;    // init move counter
-        // if move occurs without a capture, increment counter
-        if (isCapture == false) {               // <-- needs to come from super class
-            moveCounter++;  // increment counter
-        }
-        // if capture occurs, reset counter
-        else {
-            moveCounter = 0;    // reset counter
-        }
-        return moveCounter;
-    }
 
     /**
      * repeatedMoves
@@ -286,7 +344,7 @@ public class CheckersGameLogic implements IGameLogic {
      * @param move the CheckersMove to check for capture availability.
      * @return true if the move results in a capture; false otherwise.
      */
-    public boolean CheckCaptureIsAvailable(CheckersMove move) {
+    public boolean checkCaptureIsAvailable(CheckersMove move) {
         // Calculate the row and column differences of the move.
         int rowDiff = move.getToRow() - move.getFromRow();
         int colDiff = move.getToColumn() - move.getFromColumn();
