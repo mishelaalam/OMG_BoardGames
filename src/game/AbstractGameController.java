@@ -33,8 +33,14 @@ public abstract class AbstractGameController {
     public AbstractGameController(User user1, User user2, int gameNo, int rows, int columns) {
 
         // Link the users received to two player instances
-        this.player1 = new Player(user1);
-        this.player2 = new Player(user2);
+        // Randomly assign playerNum to each player
+        if (Math.random() < 0.5) {
+            this.player1 = new Player(user1, 1);
+            this.player2 = new Player(user2, 2);
+        } else {
+            this.player1 = new Player(user2, 1);
+            this.player2 = new Player(user1, 2);
+        }
 
         initializeGame(gameNo, rows, columns);
     }
@@ -75,7 +81,7 @@ public abstract class AbstractGameController {
     }
 
     /**
-     *
+     * Switch turn to the player who is not currently in turn
      */
     public void switchTurn() {
         if (player1.isTurn()) {
@@ -89,6 +95,7 @@ public abstract class AbstractGameController {
 
     /**
      * Method responsible for running the game
+     * Stops only when a player has won or the timer of the current player runs out
      */
     public void progressGame() {
         while (true) {
@@ -136,6 +143,7 @@ public abstract class AbstractGameController {
             // Switch turn and continue game
             switchTurn();
         }
+
     }
 
 
@@ -179,4 +187,5 @@ public abstract class AbstractGameController {
     public void endGame() {
         // implement game-ending logics (when timer stops, everything freezes -> return stats for winning player, disable inputs)
     }
+
 }
