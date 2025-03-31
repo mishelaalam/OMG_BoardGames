@@ -5,6 +5,8 @@ import game.IGameLogic;
 import game.Player;
 
 import game.Piece;
+import matchmaking.eloranking.AbstractELORanking;
+import utilities.User;
 
 import java.util.ArrayList;
 
@@ -228,8 +230,8 @@ public class CheckersGameLogic implements IGameLogic {
      * Handles moving pieces from one square to another, removing captured pieces, and adjusting the status of said pieces accordingly - to be discussed
      */
     @Override
-    public void updateBoard() {    // can't have parameter here
-
+    public void updateBoard(){
+        CheckersMove move = new CheckersMove(0,0,1,1);
         // just setting intuitive variable names
         int originRow = move.getFromRow();
         int originCol = move.getFromColumn();
@@ -237,13 +239,13 @@ public class CheckersGameLogic implements IGameLogic {
         int goalCol = move.getToColumn();
 
         // check legality of player's chosen move
-        if (isValidMove(move)) {
+        if (isValidMove(move.getToRow(),move.getToColumn())) {
             // if valid, execute move, updating board accordingly
             CheckersPiece piece = (CheckersPiece) board.getPieceAt(originRow, originCol);
             board.setPieceAt(goalRow, goalCol, piece);
         } else {
             // if not, move does not execute, turn continues until player chooses a valid move
-            while (!isValidMove(move)) {
+            while (!isValidMove((move.getToRow()), (move.getToColumn()))) {
                 System.out.println("Invalid move");
                 // not really sure how this would be handled yet
             }
@@ -258,11 +260,19 @@ public class CheckersGameLogic implements IGameLogic {
      * @return True or False depending on the legality of the move
      */
     @Override
-    public boolean isValidMove(int row, int column) { // Change CheckersMove move parameter to  int row, int column
+    public boolean isValidMove(int row, int column) {
+        CheckersMove move = new CheckersMove(0,0,1,1);
+
         int originRow = move.getFromRow();
         int originCol = move.getFromColumn();
         int goalRow = move.getToRow();
         int goalCol = move.getToColumn();
+
+        ArrayList<AbstractELORanking> dummyArray = new ArrayList<AbstractELORanking>();
+        User user1 = new User("dummy", "dummy.email", "password", "profile", "1.1.1.1", 1, dummyArray);
+        User user2 = new User("dummy", "dummy.email", "password", "profile", "2.2.2.2", 2, dummyArray);
+        Player player1 = new Player(user1);
+        Player player2 = new Player(user2);
 
         // first checking if destination is a white square
         if (checkWhite(goalRow, goalCol)) {
@@ -273,15 +283,19 @@ public class CheckersGameLogic implements IGameLogic {
         if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
             if (board.getPieceAt(goalRow, goalCol) == null) {
                 return true;
-            } else if (board.getPieceAt(goalRow, goalCol).getOwner() = player1) {
+            } else if (board.getPieceAt(goalRow, goalCol).getOwner() == player1) {
                 // player tries to move piece onto a position occupied by their own piece
                 return false;
             } else { // reached when goal position occupied by enemy piece
-                CheckersMove potentialMove1 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol + 1);
-                CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
-                if (isValidMove(potentialMove1) || isValidMove(potentialMove2)) {
+                if (isValidMove(goalRow + 1, goalCol + 1) || isValidMove(goalRow + 1, goalCol - 1)) {
                     // if a capture is valid, player is forced to move to a valid position after moving their piece onto the captured one.
-                    board.currentlyMoving().setTurn(true); //placeholder name for getting currently moving player: currentlyMoving() returns the player who is currently moving
+                    if(board.getPieceAt(originRow,originCol).getPlayerNum() == 1){
+                        player1.setTurn(true);
+                        player2.setTurn(false);
+                    }else if(board.getPieceAt(originRow,originCol).getPlayerNum() == 2){
+                        player2.setTurn(true);
+                        player1.setTurn(false);
+                    }
                 } else {
                     // no successive valid moves available, capture is impossible
                     return false;
