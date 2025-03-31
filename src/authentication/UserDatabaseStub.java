@@ -42,6 +42,23 @@ public class UserDatabaseStub {
     }
 
     /**
+     * Retrieves a user's email
+     * @param username The user's username
+     * @return String representing the email associated with the given username
+     */
+    protected String getUserEmail(String username) {
+        return database.get(username).getFirst();
+    }
+
+    /**
+     * Retrieves a user's password
+     * @param username The user's password
+     * @return String representing the password associated with the given username
+     */
+    protected String getUserPassword(String username) {
+        return database.get(username).get(1);
+    }
+    /**
      * Checks the database against the user inputted email for matching strings
      * @param email
      * @return true if the email is already associated with another account, false if otherwise
