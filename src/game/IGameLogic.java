@@ -1,7 +1,6 @@
 package game;
 
 public interface IGameLogic {
-
     
     boolean checkWin(Player player);
 
@@ -10,4 +9,5 @@ public interface IGameLogic {
     public void updateBoard();
 
     public boolean isValidMove(int row, int column);
+
 }
