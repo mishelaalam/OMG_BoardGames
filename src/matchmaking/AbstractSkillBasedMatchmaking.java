@@ -1,0 +1,56 @@
+package matchmaking;
+
+import java.util.Queue;
+import java.util.ArrayList;
+
+public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBasedMatchmaking {
+    Queue<TemporaryPlayerClass> playerQueue;
+    ArrayList<Match> findingOpponentMatches;
+
+    protected AbstractSkillBasedMatchmaking(Queue<TemporaryPlayerClass> playerQueue, ArrayList<Match> findingOpponentMatches) {
+        this.playerQueue = playerQueue;
+        this.findingOpponentMatches = findingOpponentMatches;
+    }
+
+    // Basic Queue functions
+
+    public Queue<TemporaryPlayerClass> getPlayerQueue() {
+        return this.playerQueue;
+    }
+
+    public void addPlayer(TemporaryPlayerClass player) {
+        getPlayerQueue().add(player);
+    }
+
+    public TemporaryPlayerClass removePlayer() {
+        return getPlayerQueue().remove();
+    }
+
+    // The algorithm itself
+
+    /**
+     * Given a player that had been recently removed from the queue, find them a match within their ranking OR if none found,
+     * create a match so that they can wait for an opponent.
+     * TODO: Will be part of another method involving the queue
+     *
+     * @param player - player who will have been polled from queue
+     * @return - whether a match was found or not
+     */
+
+    @Override
+    public boolean findMatch(TemporaryPlayerClass player) {
+        for (Match match : findingOpponentMatches) {
+            if (!match.isMatchFull() && match.getPlayerOne() != null
+                    && getDifference(player, match.getPlayerOne()) <= 100) {
+                match.setPlayerTwo(player);
+                match.setMatchFull(true);
+                findingOpponentMatches.remove(match);
+                return true;
+            }
+        }
+        Match newMatch = new Match(player, null, false);
+        findingOpponentMatches.add(newMatch);
+        return false;
+    }
+
+}
