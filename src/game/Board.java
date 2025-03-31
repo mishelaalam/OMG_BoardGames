@@ -91,4 +91,7 @@ public abstract class Board {
         this.grid[row][column] = piece;
     }
 
+    public Piece setPiece(int row, int column, Piece piece) {return this.grid[row][column];}
+
+
 }

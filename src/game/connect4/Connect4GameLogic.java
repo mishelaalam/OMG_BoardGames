@@ -69,9 +69,29 @@ public class Connect4GameLogic implements IGameLogic {
         return true;
     }
 
-    @Override
-    public void updateBoard() {
+    /**
+     * Checks for a valid move before calling place piece
+     * Allows user's selected move to be placed on the board
+     * @param columns
+     * @param piece
+     */
+    public void updateBoard(int columns, Piece piece) {
+        if (isValidMove(board.getRows(), board.getCols())){
+            placePiece(columns, piece);
+        }
+    }
 
+    /**
+     * Checks that the column selected by the user is not full
+     * Creates a new piece in the column selected by the user
+     * @param columns
+     * @param piece
+     */
+    public void placePiece(int columns, Piece piece) {
+        assert(columns >= 0 && columns < board.getCols());
+        Connect4Piece newPiece = (Connect4Piece) board.getPieceAt(board.getRows() -1, board.getCols());
+
+        board.setPiece(board.getRows(), board.getCols(), newPiece);
     }
 
 
