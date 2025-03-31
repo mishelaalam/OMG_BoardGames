@@ -75,17 +75,6 @@ public class Connect4GameLogic implements IGameLogic {
     }
 
     /**
-     * Checks for a valid move before calling place piece
-     * Allows user's selected move to be placed on the board
-     *
-     * @param columns
-     * @param piece
-     */
-    public void updateBoard(int columns, Piece piece) {
-
-    }
-
-    /**
      * Creates a new piece in the column selected by the user
      * And then calls updateBoard
      *
