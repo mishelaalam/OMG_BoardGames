@@ -2,6 +2,9 @@ package authentication;
 
 import utilities.User;
 
+import static authentication.ChangeType.EMAIL;
+import static authentication.ChangeType.PASSWORD;
+
 public class ProfileManager {
 
     private final UserDatabaseStub database;
@@ -24,12 +27,15 @@ public class ProfileManager {
         //update database user and database
     }
 
+    /**
+     * Changes the password of the specified user after authentication and validation.
+     * @param user        The user whose password is being changed.
+     * @param newPassword The new password to be set.
+     *
+     * @throws IllegalArgumentException if the user does not exist, the password is invalid,
+     *                                  or the new password is the same as the current password.
+     */
     public void changePassword(User user, String newPassword) {
-        // authenticate user when changing password
-        // check if password is valid/is at least 6 characters and not empty, can't be the same as current password
-        // update changes to UserDatabaseStub and User class if new password is valid
-        // call sendConfirmationEmail to inform user
-
         // Authenticate user
         String currentPw = database.getUserPassword(user.getUsername());
         if (currentPw == null) {
@@ -50,12 +56,10 @@ public class ProfileManager {
         database.setUserPassword(user.getUsername(), newPassword);
 
         // Send confirmation email
-        sendConfirmationEmail(user.getUsername(), "Password");
-
-
+        sendConfirmationEmail(user.getUsername(), PASSWORD);
     }
 
-    public void sendConfirmationEmail(String email, String changeType){
+    public void sendConfirmationEmail(String email, ChangeType changeType){
         // send confirmation email to users depending on types: username/email/password
     }
 }
