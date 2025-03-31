@@ -30,6 +30,27 @@ public class ProfileManager {
         // update changes to UserDatabaseStub and User class if new password is valid
         // call sendConfirmationEmail to inform user
 
+        // Authenticate user
+        String currentPw = database.getUserPassword(user.getUsername());
+        if (currentPw == null) {
+            throw new IllegalArgumentException("User not found in the database.");
+        }
+
+        // Validate new password
+        if (newPassword.isEmpty()|| newPassword.length() < 6) {
+            throw new IllegalArgumentException("Password must be at least " + 6 + " characters long.");
+        }
+
+        if (newPassword.equals(currentPw)) {
+            throw new IllegalArgumentException("New password cannot be the same as the current password.");
+        }
+
+        // Update password in User class and UserDatabaseStub
+        user.setPassword(newPassword);
+        database.setUserPassword(user.getUsername(), newPassword);
+
+        // Send confirmation email
+        sendConfirmationEmail(user.getUsername(), "Password");
 
 
     }

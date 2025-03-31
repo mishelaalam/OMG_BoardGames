@@ -80,6 +80,15 @@ public class UserDatabaseStub {
     }
 
     /**
+     * Retrieves a user's password
+     * @param username The user's password
+     * @return String representing the password associated with the given username
+     */
+    protected String getUserPassword(String username) {
+        return database.get(username).get(1);
+    }
+
+    /**
      * Retrieves the user authentication database
      * @return The database of users
      */
