@@ -44,11 +44,19 @@ public class CheckersPiece extends Piece {
         isAlive = false;
     }
 
-    public boolean isKing() {
-        return this.isKing;
+    public boolean isAlive() {
+        return isAlive;
     }
 
-    public boolean isAlive() {
-        return this.isAlive;
+    public void setAlive(boolean alive) {
+        isAlive = alive;
+    }
+
+    public boolean isKing() {
+        return isKing;
+    }
+
+    public void setKing(boolean king) {
+        isKing = king;
     }
 }
