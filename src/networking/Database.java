@@ -7,7 +7,7 @@ import matchmaking.leaderboard.*;
 public class Database {
     // data will be stored in a hashmap with the unique player username (ID) as the key to search from the database
     private final Map<Integer, String> data = new HashMap<>();
-    private final Map<String, List<MatchResult>> matchHistory = new HashMap<>(); // GameType -> List<MatchResult>
+    public final Map<String, List<MatchResult>> matchHistory = new HashMap<>(); // GameType -> List<MatchResult>
     private final Map<String, List<String>> leaderboards = new HashMap<>();
     private final Map<String, PlayerRecord> playerRecords = new HashMap<>();
     private PlayerData playerData;
