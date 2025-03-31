@@ -7,10 +7,4 @@ public class OnlineGameController extends AbstractGameController {
         super(user1, user2, gameNo, rows, columns);
     }
 
-
-
-
-
-
-
 }
