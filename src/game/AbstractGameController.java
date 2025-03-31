@@ -176,16 +176,26 @@ public abstract class AbstractGameController {
         // TODO: implement how to reject inputs from the wrong player?
     }
 
+    /**
+     * Method to display message onto the GUI
+     * @param message The string message
+     */
     public void displayMessage(String message) {
         // implement GUI feedback mechanism
     }
 
+    /**
+     * Method to update the board game GUI
+     */
     public void updateGameGUI() {
         // implement GUI board update
     }
 
+    /**
+     * Method to involve everything that happens when a game ends & update GUI when game ends
+     */
     public void endGame() {
-        // implement game-ending logics (when timer stops, everything freezes -> return stats for winning player, disable inputs)
+        // implement game-ending logics (when timer stops, everything freezes, update winning/ drawing screen -> return stats for winning player, disable inputs)
     }
 
 }
