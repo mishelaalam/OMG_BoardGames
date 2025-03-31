@@ -44,4 +44,8 @@ public abstract class Piece {
     public Player getOwner() {
         return owner;
     }
+
+    public int getPlayerNum() {
+        return this.playerNum;
+    }
 }
