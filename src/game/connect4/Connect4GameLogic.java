@@ -77,26 +77,46 @@ public class Connect4GameLogic implements IGameLogic {
     /**
      * Checks for a valid move before calling place piece
      * Allows user's selected move to be placed on the board
+     *
      * @param columns
      * @param piece
      */
     public void updateBoard(int columns, Piece piece) {
-        if (isValidMove(board.getRows(), board.getCols())){
-            placePiece(columns, piece);
+
+    }
+
+    /**
+     * Creates a new piece in the column selected by the user
+     * And then calls updateBoard
+     *
+     * @param column
+     * @param Connect4Piece
+     */
+    public void placePiece(int rowIndex, int column, Piece Connect4Piece, Piece[][] board) {
+        if (isValidMove(rowIndex, column) && findFirstEmptySpace(board, column) > -1) {
+            board[rowIndex][column] = Connect4Piece;
+            updateBoard();
         }
     }
 
     /**
-     * Checks that the column selected by the user is not full
-     * Creates a new piece in the column selected by the user
-     * @param columns
-     * @param piece
+     * Searches the column the user has selected to find the null value at the bottom-most index
+     * Makes the piece 'fall' to the bottom of the grid by searching from the bottom to the top
+     * of the grid
+     *
+     * @param board
+     * @param searchColumnIndex
+     * @return the index of the column where the first null value is located
      */
-    public void placePiece(int columns, Piece piece) {
-        assert(columns >= 0 && columns < board.getCols());
-        Connect4Piece newPiece = (Connect4Piece) board.getPieceAt(board.getRows() -1, board.getCols());
-
-        board.setPiece(board.getRows(), board.getCols(), newPiece);
+    public static int findFirstEmptySpace(Piece[][] board, int searchColumnIndex) {
+        int rowIndex = 0;
+        for (int i = board.length - 1; i >= 0; i--) {
+            if (board[i][searchColumnIndex] == null) {
+                rowIndex = i;
+                return rowIndex;
+            }
+        }
+        return -1;
     }
 
 
