@@ -27,12 +27,25 @@ public abstract class Board {
     public int getRows() {
         return this.rows;
     }
+
     /**
      * get column count for the board
      *
      */
     public int getCols() {
         return this.columns;
+    }
+    /**
+     * get grid
+     *
+     */
+    public Piece[][] getGrid() {return this.grid;}
+    /**
+     * set grid
+     *
+     */
+    public void setGrid(Piece[][] grid1){
+        grid = grid1;
     }
 
     @Override
