@@ -30,7 +30,7 @@ public class Player {
 
     // Sets whether it's this player's turn
     public void setTurn(boolean setTo) {
-        this.isTurn = isTurn;
+        this.isTurn = setTo;
     }
 
     // Checks if it's this player's turn
