@@ -9,10 +9,10 @@ public abstract class AbstractLeaderboard {
     public AbstractLeaderboard() {
         playerData = new PlayerData();
     }
-    public abstract MultiTypeELORanking getPlayer(int playerID);
-    public enum RankingType {
-        PERMANENT, SEASONAL, WEEKLY
-    }
+    //public abstract MultiTypeELORanking getPlayer(int playerID);
+    //public enum RankingType {
+        //PERMANENT, SEASONAL, WEEKLY
+    //}
 
     public abstract int addPlayer(String gameName, String region);
 
@@ -22,29 +22,29 @@ public abstract class AbstractLeaderboard {
         if (region == null || region.isEmpty()) {
             region = "Global";
         }
-            Map<Integer, MultiTypeELORanking> playerRegion = playerData.getPlayerRegion(region);
-            Map<Integer, AbstractELORanking> selectedType = new HashMap<>();
+            //Map<Integer, MultiTypeELORanking> playerRegion = playerData.getPlayerRegion(region);
+            //Map<Integer, AbstractELORanking> selectedType = new HashMap<>();
 
-        for (Map.Entry<Integer, MultiTypeELORanking> entry : playerRegion.entrySet()) {
-            AbstractELORanking rank;
-            switch (type){
-                case PERMANENT:
-                    rank = entry.getValue().getPermanent();
-                    break;
-                case WEEKLY:
-                    rank = entry.getValue().getWeekly();
-                    break;
-                case SEASONAL:
-                    rank = entry.getValue().getSeasonal();
-                    break;
-                default:
-                    throw new IllegalStateException("Unknown ranking tier: " + type);
-            }
-            selectedType.put(entry.getKey(), rank);
-        }
+        //for (Map.Entry<Integer, MultiTypeELORanking> entry : playerRegion.entrySet()) {
+            //AbstractELORanking rank;
+            //switch (type){
+                //case PERMANENT:
+                    //rank = entry.getValue().getPermanent();
+                    //break;
+                //case WEEKLY:
+                    //rank = entry.getValue().getWeekly();
+                    //break;
+                //case SEASONAL:
+                    //rank = entry.getValue().getSeasonal();
+                    //break;
+                //default:
+                    //throw new IllegalStateException("Unknown ranking tier: " + type);
+            //}
+            //selectedType.put(entry.getKey(), rank);
+        //}
             //return ascendingSort(playerData.getPlayerRegion(region));
-            return ascendingSort(selectedType);
-        }
+            //return ascendingSort(selectedType);
+        //}
 
 
     /**

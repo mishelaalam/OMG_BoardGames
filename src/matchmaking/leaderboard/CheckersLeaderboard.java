@@ -16,39 +16,39 @@ public class CheckersLeaderboard extends AbstractLeaderboard{
     }
 
     @Override
-    public MultiTypeELORanking getPlayer(int playerID) {
+    //public MultiTypeELORanking getPlayer(int playerID) {
         return playerData.getPlayer(playerID);
     }
 
     @Override
     public void updateRanking(int player1ID, int player2ID, boolean isTie, RankingType type) {
-        MultiTypeELORanking player1 = playerData.getPlayer(player1ID);
-        MultiTypeELORanking player2 = playerData.getPlayer(player2ID);
+        //MultiTypeELORanking player1 = playerData.getPlayer(player1ID);
+        //MultiTypeELORanking player2 = playerData.getPlayer(player2ID);
 
         AbstractELORanking playRank1, playRank2;
 
-        switch (type){
-            case PERMANENT:
-                playRank1 = player1.getPermanent();
-                playRank2 = player2.getPermanent();
-                break;
+        //switch (type){
+            //case PERMANENT:
+                //playRank1 = player1.getPermanent();
+                //playRank2 = player2.getPermanent();
+                //break;
 
-            case WEEKLY:
-                playRank1 = player1.getWeekly();
-                playRank2 = player2.getWeekly();
-                break;
+            //case WEEKLY:
+                //playRank1 = player1.getWeekly();
+                //playRank2 = player2.getWeekly();
+                //break;
 
-            case SEASONAL:
-                playRank1 = player1.getSeasonal();
-                playRank2 = player2.getSeasonal();
-                break;
+            //case SEASONAL:
+                //playRank1 = player1.getSeasonal();
+                //playRank2 = player2.getSeasonal();
+                //break;
 
-            default:
-                throw new IllegalArgumentException("Unknown Ranking type " + type);
-        }
+            //default:
+                //throw new IllegalArgumentException("Unknown Ranking type " + type);
+        //}
 
         if (isTie){
-            playRank1.playerTie(playRank2);
+            player1.playerTie(playRank2);
             playRank2.playerTie(playRank1);
         }
         else{
