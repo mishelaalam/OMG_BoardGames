@@ -9,7 +9,6 @@ import game.ticTacToe.TicTacToeGameLogic;
 import utilities.GameTimer;
 import utilities.User;
 
-
 public abstract class AbstractGameController {
     private Player player1;
 
@@ -18,10 +17,6 @@ public abstract class AbstractGameController {
     private IGameLogic gameLogic;
 
     private Board board;
-
-    private GameTimer gameTimer1;
-
-    private GameTimer gameTimer2;
 
     /**
      * Creates an instance of the game controller that controls the progression of a game and tracks game state.
@@ -40,10 +35,6 @@ public abstract class AbstractGameController {
         // Link the users received to two player instances
         this.player1 = new Player(user1);
         this.player2 = new Player(user2);
-
-        // Set up an initial timer for each player
-        this.gameTimer1 = new GameTimer(300, false);
-        this.gameTimer2 = new GameTimer(300, false);
 
         initializeGame(gameNo, rows, columns);
     }
@@ -83,14 +74,109 @@ public abstract class AbstractGameController {
         return  Game.TICTACTOE;
     }
 
+    /**
+     *
+     */
     public void switchTurn() {
         if (player1.isTurn()) {
-            player2.setTurn();
+            player2.setTurn(true);
+            player1.setTurn(false);
+        } else {
+            player1.setTurn(true);
+            player2.setTurn(false);
         }
     }
 
+    /**
+     * Method responsible for running the game
+     */
     public void progressGame() {
-        // if timer of one of the user runs out -> setWin of the other player and break
+        while (true) {
+            Player currentPlayer = player1;
+            if (player2.isTurn()) {
+                currentPlayer = player2;
+            }
+            startTimerForCurrentPlayer(currentPlayer);
 
+            // Get input from GUI get row, and column?
+            int[] move = getMoveFromGUI();
+            while (move == null) {
+                move = getMoveFromGUI(); // If no move is provided, wait for input
+            }
+
+            int row = move[0];
+            int column = move[1];
+
+            while (!gameLogic.isValidMove(row, column)) {
+                displayMessage("Invalid move. Try again!"); // Feedback for invalid move
+                move = getMoveFromGUI();
+                row = move[0];
+                column = move[1];
+            }
+
+            // Make the move and update the actual board instance
+            gameLogic.updateBoard();
+
+            // Update the board on the GUI
+            updateGameGUI();
+
+            // Check for win or draw
+            if (gameLogic.checkWin(currentPlayer)) {
+                currentPlayer.setWin();
+                displayMessage(currentPlayer.getUsername() + " wins!");
+                endGame();
+                break;
+
+            } else if (gameLogic.checkDraw()) {
+                displayMessage("It's a draw!");
+                endGame();
+                break;
+            }
+
+            // Switch turn and continue game
+            switchTurn();
+        }
+    }
+
+
+    /**
+     * Starts a countdown timer for the current player's turn.
+     */
+    public void startTimerForCurrentPlayer(Player player) {
+
+        // Create a new GameTimer for 5 minutes
+        GameTimer timer = new GameTimer(300, false);
+
+        // Start the timer. When time runs out set the other player as the winner
+        timer.start(() -> {
+            if (player == player1) {
+                player2.setWin();
+            } else {
+                player1.setWin();
+            }
+            // TODO: STOP THE GAME ON THE GUI!!!!
+            endGame();
+        });
+    }
+
+    /**
+     * Helper method to get new move from GUI PLACEHOLDER FOR NOW
+     * @return The coordinates of the new move
+     */
+    public int[] getMoveFromGUI() {
+        return new int[]{0,0}; // placeholder
+        // TODO: implement how to reject inputs from the wrong player?
+    }
+
+    public void displayMessage(String message) {
+        // implement GUI feedback mechanism
+    }
+
+    public void updateGameGUI() {
+        // implement GUI board update
+    }
+
+    public void endGame() {
+        // implement game-ending logics (when timer stops, everything freezes -> return stats for winning player, disable inputs)
     }
 }
