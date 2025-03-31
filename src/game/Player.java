@@ -37,4 +37,9 @@ public class Player {
     public boolean isTurn() {
         return isTurn;
     }
+
+    // Get the username
+    public String getUsername () {
+        return this.user.getUsername();
+    }
 }
