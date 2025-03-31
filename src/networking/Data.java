@@ -24,4 +24,10 @@ public class Data {
         database.get(username).put("FriendRequests", new ArrayList<User>());
         database.get(username).put("Email", email);
     }
+    public HashMap<String, HashMap<String, Object>> getDatabase(){
+        return database;
+    }
+    public void setDatabase(HashMap<String, HashMap<String, Object>> database){
+        this.database = database;
+    }
 }
