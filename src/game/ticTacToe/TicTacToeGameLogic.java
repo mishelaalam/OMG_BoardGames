@@ -35,23 +35,58 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     // Check if the given row has a winning combination
     private static boolean isRowWin(int row) {
-        return (grid[row][0] != ' ' && grid[row][0] == grid[row][1] && grid[row][1] == grid[row][2]);
+    if (grid[row][0] == ' ') {
+        return false; // If the first cell of the row is empty, no win is possible IN THE ROW
+    }
+    
+    for (int col = 1; col < grid[row].length; col++) {
+        if (grid[row][col] != grid[row][col - 1]) {
+            return false; // If any element in the row is different, return false
+        }
+    }
+    return true; // All elements in the row are the same
     }
 
     // Check if the given column has a winning combination
     private static boolean isColWin(int col) {
-        return (grid[0][col] != ' ' && grid[0][col] == grid[1][col] && grid[1][col] == grid[2][col]);
+    char first = grid[0][col];
+    if (first = '') return false;
+
+    for (int row = 1; row < grid.length; row++) {
+        if (grid[row][col] != first) {
+            return false;
+        }
     }
+    return true;
+
 
     // Check if the first diagonal has a winning combination
     private static boolean isDiag1Win() {
-        return (grid[0][0] != ' ' && grid[0][0] == grid[1][1] && grid[1][1] == grid[2][2]);
+    char first = grid[0][0];
+    if (first == ' ') return false;
+
+    for (int i = 1; i < grid.length; i++) {
+        if (grid[i][i] != first) {
+            return false;
+        }
     }
+    return true;
+}
 
     // Check if the second diagonal has a winning combination
     private static boolean isDiag2Win() {
-        return (grid[0][2] != ' ' && grid[0][2] == grid[1][1] && grid[1][1] == grid[2][0]);
+    int n = grid.length;
+    char first = grid[0][n - 1];
+    if (first == ' ') return false;
+
+    for (int i = 1; i < n; i++) {
+        if (grid[i][n - 1 - i] != first) {
+            return false;
+        }
     }
+    return true;
+}
+
     @Override
     public boolean checkDraw() {
         for (int i = 0; i < SIZE; i++) {
