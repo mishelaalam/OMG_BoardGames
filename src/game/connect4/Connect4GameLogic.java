@@ -69,6 +69,11 @@ public class Connect4GameLogic implements IGameLogic {
         return true;
     }
 
+    @Override
+    public void updateBoard() {
+
+    }
+
     /**
      * Checks for a valid move before calling place piece
      * Allows user's selected move to be placed on the board
