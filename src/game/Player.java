@@ -45,4 +45,6 @@ public class Player {
     public String getUsername () {
         return this.username;
     }
+
+    public int getPlayerNum() {return playerNum;}
 }
