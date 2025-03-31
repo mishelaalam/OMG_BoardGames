@@ -5,6 +5,8 @@ import game.Player;
 
 public class TicTacToeGameLogic implements IGameLogic {
 
+    TicTacToeBoard board = new TicTacToeBoard;
+
     public TicTacToeGameLogic(TicTacToeBoard board) {
 
     }
@@ -35,12 +37,12 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     // Check if the given row has a winning combination
     private static boolean isRowWin(int row) {
-    if (grid[row][0] == ' ') {
+    if (board[row][0] == ' ') {
         return false; // If the first cell of the row is empty, no win is possible IN THE ROW
     }
     
-    for (int col = 1; col < grid[row].length; col++) {
-        if (grid[row][col] != grid[row][col - 1]) {
+    for (int col = 1; col < board[row].length; col++) {
+        if (board[row][col] != board[row][col - 1]) {
             return false; // If any element in the row is different, return false
         }
     }
@@ -49,11 +51,11 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     // Check if the given column has a winning combination
     private static boolean isColWin(int col) {
-    char first = grid[0][col];
+    char first = board[0][col];
     if (first = '') return false;
 
-    for (int row = 1; row < grid.length; row++) {
-        if (grid[row][col] != first) {
+    for (int row = 1; row < board.length; row++) {
+        if (board[row][col] != first) {
             return false;
         }
     }
@@ -62,11 +64,11 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     // Check if the first diagonal has a winning combination
     private static boolean isDiag1Win() {
-    char first = grid[0][0];
+    char first = board[0][0];
     if (first == ' ') return false;
 
-    for (int i = 1; i < grid.length; i++) {
-        if (grid[i][i] != first) {
+    for (int i = 1; i < board.length; i++) {
+        if (board[i][i] != first) {
             return false;
         }
     }
@@ -75,12 +77,12 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     // Check if the second diagonal has a winning combination
     private static boolean isDiag2Win() {
-    int n = grid.length;
-    char first = grid[0][n - 1];
+    int n = board.length;
+    char first = board[0][n - 1];
     if (first == ' ') return false;
 
     for (int i = 1; i < n; i++) {
-        if (grid[i][n - 1 - i] != first) {
+        if (board[i][n - 1 - i] != first) {
             return false;
         }
     }
