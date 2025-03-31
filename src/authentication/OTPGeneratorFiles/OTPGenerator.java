@@ -1,14 +1,18 @@
-package authentication;
+package authentication.OTPGeneratorFiles;
 import java.util.*;
 import java.security.SecureRandom;
 
 public class OTPGenerator {
-    private String otp;
+    private StringBuilder otp;
+    OTPGenerator() {
+        this.otp = new StringBuilder(); // Create a StringBuilder for generating the OTP
+    }
+
     /**
      * Generates a 6-digit one-time password for 2FA
      * @return A string representing the one time password
      */
-    protected static String generateOTP() {
+    protected String generateOTP() {
         int otpLength = 6; // Defines the length of the OTP
 
         // Defines the characters that can be used to generate the OTP
@@ -18,8 +22,6 @@ public class OTPGenerator {
         seeds itself using random data from the operating system, which allows for a secure source of entropy
          */
         SecureRandom secureRandom = new SecureRandom();
-
-        StringBuilder otp = new StringBuilder(); // Create a StringBuilder for generating the OTP
 
         /* Use SecureRandom to obtain a random index number bounded by the length of validCharacters. This
         index is then used to obtain the corresponding character in the validCharacters string. This randomly chosen
@@ -37,12 +39,14 @@ public class OTPGenerator {
      * @return True if the one-time password is successfully sent, false otherwise
      */
     public boolean sendOTP(String email) {
-        otp = generateOTP(); // Generate one-time password
+        otp = new StringBuilder(generateOTP()); // Generate one-time password
         // Create email subject and body
         String subject = "Online Multiplayer Board Game Verification Code";
         String body = "Enter the following one-time password in your browser: " + otp;
+        if (!email.contains("@")) // TODO: Temporary adjustment, will be implemented by email service stub
+            return false;
         // Send the generate one-time password to the user. True if the one-time password is successfully sent, false otherwise
-        return true; //EmailServiceStub.sendEmail(email, subject, body);
+        return true; //EmailServiceStub.sendEmail(email, subject, body); -> Implemented by email service stub
     }
 
     /**
@@ -51,6 +55,6 @@ public class OTPGenerator {
      * @return True if the user's one-time password matches the expected one-time password, false otherwise
      */
     public boolean verifyOTP(String userInput) {
-        return (Objects.equals(userInput, otp));
+        return (Objects.equals(userInput, otp.toString()));
     }
 }
