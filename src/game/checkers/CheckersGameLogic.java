@@ -261,6 +261,7 @@ public class CheckersGameLogic implements IGameLogic {
      */
     @Override
     public boolean isValidMove(int row, int column) {
+
         CheckersMove move = new CheckersMove(0,0,1,1);
 
         int originRow = move.getFromRow();
