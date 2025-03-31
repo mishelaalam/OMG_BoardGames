@@ -63,10 +63,10 @@ public class UserDatabaseStub {
      * @param email
      * @return true if the email is already associated with another account, false if otherwise
      */
-    private boolean checkExistingEmail(String email) {
+    protected boolean checkExistingEmail(String email) {
         if (email == null || email.isEmpty()) {
             throw new NullPointerException("Email cannot be null or empty.");
-        } else return database.containsValue(email);
+        } else return database.containsValue(email); //really inefficient, consider another approach if you would like!
     }
 
     /**
@@ -74,7 +74,7 @@ public class UserDatabaseStub {
      * @param username
      * @return true if username is already being used by another account, false if otherwise
      */
-    private boolean checkExistingUsername(String username) {
+    protected boolean checkExistingUsername(String username) {
         if (username == null || username.isEmpty()) {
             throw new NullPointerException("Username cannot be null or empty.");
         } else return database.containsKey(username);
