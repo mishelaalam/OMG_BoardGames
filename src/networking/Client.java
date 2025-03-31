@@ -1,5 +1,4 @@
 package networking;
-import java.util.*;
 
 public class Client {
     String serverIP;
@@ -64,5 +63,49 @@ public class Client {
     public void logout(String username) {
         onlineStatus = networking.onlineStatus.OFFLINE;
         return;
+    }
+}
+
+    /**
+     * @param gameType the game type
+     * @return a list of player id (the top players of specified game type)
+     *
+     * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
+     */
+    public void requestTopPlayers(String gameType) {
+        List<String> topPlayers = server.getTopPlayers(gameType);
+        System.out.println("top 10 players of " + gameType + ": " + topPlayers);
+    }
+
+    /**
+     * @param player1Id - the player 1s id
+     * @param player2Id - the player 1s id
+     * @param winnerId - the player 1s id
+     * @post the player record is updated
+     *
+     * function to call the server's update player record method
+     */
+    public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
+        server.updatePlayerRecords(player1Id, player2Id, winnerId);
+    }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     *
+     * function to call the server method of getting player ranking from database
+     */
+    public void requestPlayerRanking(String playerId) {
+        AbstractELORanking ranking = server.getPlayerRanking(playerId);
+        System.out.println(playerId + " in ranked at " + ranking);
+    }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     *
+     * function to call the server method of getting player record from the database
+     */
+    public void requestPlayerRecord(String playerId) {
+        Database.PlayerRecord record = server.getPlayerRecord(playerId);
+        System.out.printf("%s: %d wins: %d, loss: %d tie: %n", playerId, record.wins, record.losses, record.ties);
     }
 }

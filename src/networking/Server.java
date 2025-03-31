@@ -1,4 +1,91 @@
 package networking;
+import java.util.*;
+import matchmaking.*;
+import matchmaking.eloranking.*;
+import matchmaking.leaderboard.*;
 
 public class Server {
+    private AbstractSkillBasedMatchmaking matchmakingSystem;
+    private Queue<TemporaryPlayerClass> playerQueue;
+    private ArrayList<Match> activeMatches;
+    private Database database;
+
+    // initialize match and player queue constructor (here or database?)
+    public Server() {
+        this.playerQueue = new java.util.LinkedList<>();
+        this.activeMatches = new ArrayList<>();
+    }
+
+    /**
+     * @pre - player is initialized
+     * @post - player is in the matchmaking queue
+     * @param player - the initialized player object
+     *
+     * this function is for adding the player to the queue using addPlayer method
+     */
+    public void addPlayerToQueue(TemporaryPlayerClass player) {
+        matchmakingSystem.addPlayer(player);
+        System.out.println(player.getPlayerID() + " added to matchmaking queue");
+        processMatchmaking();
+    }
+
+    /**
+     * @pre - player is in the matchmaking queue
+     * @post - player no longer in matchmaking queue (is now playing/matched)
+     *
+     * function to process the queue (based heavily from abstract matchmaking class)
+     */
+    private void processMatchmaking() {
+        while (!playerQueue.isEmpty()) {
+            TemporaryPlayerClass player = matchmakingSystem.removePlayer();
+            boolean matchFound = matchmakingSystem.findMatch(player);
+            if (matchFound) {
+                Match latestMatch = activeMatches.get(activeMatches.size() - 1);
+                System.out.println(latestMatch.getPlayerOne().getPlayerID() +
+                        " vs " + latestMatch.getPlayerTwo().getPlayerID());
+            }
+        }
+    }
+
+    /**
+     * @param gameType the game type
+     * @return a list of player id (the top players of specified game type)
+     *
+     * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
+     */
+    public List<String> getTopPlayers(String gameType) {
+        return database.getTopPlayers(gameType);
+    }
+
+    /**
+     * @param player1Id - the player 1s id
+     * @param player2Id - the player 1s id
+     * @param winnerId - the player 1s id
+     * @post the player record is updated
+     *
+     * function to update the player record from database
+     */
+    public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
+        database.updatePlayerRecords(player1Id, player2Id, winnerId);
+    }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     * @return the player ranking of said player
+     *
+     * function to get the player ranking from database to be used by client
+     */
+    public AbstractELORanking getPlayerRanking(String playerId) {
+        return database.getPlayerRanking(playerId);
+    }
+
+    /**
+     * @param playerId - the requested player id's ranking
+     * @return the player record of said player
+     *
+     * function to get the player record from database to be used by client
+     */
+    public Database.PlayerRecord getPlayerRecord(String playerId) {
+        return database.getPlayerRecord(playerId);
+    }
 }
