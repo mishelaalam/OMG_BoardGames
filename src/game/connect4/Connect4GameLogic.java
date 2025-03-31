@@ -20,38 +20,131 @@ public class Connect4GameLogic implements IGameLogic {
     @Override
     public boolean checkWin(Player player){
         //checks if any of these functions are true
-        if(checkVertical(player) || checkLeftDiagonal(player) || checkRightDiagonal(player) || checkHorizontal(player) == true){
+        if(checkVertical(player) || checkLeftDiagonal(player) || checkRightDiagonal(player) || checkHorizontal(player)){
             return true;
         }
         return false;
 
     }
-    private boolean checkVertical(Player player){
+    private boolean checkVertical(Player player) {
+        boolean isWin = true;
         int rowsaved = -1;
         int colsaved = -1;
-        //Piece piece = player.getPiece;
+        int id = player.getPlayerNum();
         Piece[][] grid = board.getGrid();
-        for(Piece[] rowpieces: grid){
+        for (Piece[] rows : grid) {
             rowsaved += 1;
-            for(Piece colpieces: rowpieces){
-                colsaved += 1;
-                //if(Piece == piece.get){
-                for(int x = 1;x <= 3; x++){
-                    //if(grid[(rowsaved + x)][colsaved] == Piece]
+            for(int x = 0; x >= board.getCols(); x++){
+                Piece rowpiece = rows[x];
+                if (rowpiece.getPlayerNum() == id) {
+                    for (int y = 1; x <= 3; x++) {
+                        try {
+                            if (board.getPieceAt(rowsaved + y, x).getPlayerNum() != id) {
+                                isWin = false;
+                            }
+                        } catch (ArrayIndexOutOfBoundsException exception) {
+                            continue;
+                        }
+                    }
+                    if (isWin) {
+                        return isWin;
+                    }
+                    isWin = true;
                 }
+
             }
 
-        }
-        return true;
+        }return false;
     }
     private boolean checkLeftDiagonal(Player player){
-        return true;
+        boolean isWin = true;
+        int rowsaved = -1;
+        int colsaved = -1;
+        int id = player.getPlayerNum();
+        Piece[][] grid = board.getGrid();
+        for (Piece[] rows : grid) {
+            rowsaved += 1;
+            for(int x = 0; x >= board.getCols(); x++){
+                Piece rowpiece = rows[x];
+                if (rowpiece.getPlayerNum() == id) {
+                    for (int y = 1; x <= 3; x++) {
+                        try {
+                            if (board.getPieceAt(rowsaved + y, x + y).getPlayerNum() != id) {
+                                isWin = false;
+                            }
+                        } catch (ArrayIndexOutOfBoundsException exception) {
+                            continue;
+                        }
+                    }
+                    if (isWin) {
+                        return isWin;
+                    }
+                    isWin = true;
+                }
+
+            }
+
+        }return false;
     }
     private boolean checkRightDiagonal(Player player){
-        return true;
+        boolean isWin = true;
+        int rowsaved = -1;
+        int colsaved = -1;
+        int id = player.getPlayerNum();
+        Piece[][] grid = board.getGrid();
+        for (Piece[] rows : grid) {
+            rowsaved += 1;
+            for(int x = 0; x >= board.getCols(); x++){
+                Piece rowpiece = rows[x];
+                if (rowpiece.getPlayerNum() == id) {
+                    for (int y = 1; x <= 3; x++) {
+                        try {
+                            if (board.getPieceAt(rowsaved + y, x - y).getPlayerNum() != id) {
+                                isWin = false;
+                            }
+                        } catch (ArrayIndexOutOfBoundsException exception) {
+                            continue;
+                        }
+                    }
+                    if (isWin) {
+                        return isWin;
+                    }
+                    isWin = true;
+                }
+
+            }
+
+        }return false;
     }
     private boolean checkHorizontal(Player player){
-        return true;
+        boolean isWin = true;
+        int rowsaved = -1;
+        int colsaved = -1;
+        int id = player.getPlayerNum();
+        Piece[][] grid = board.getGrid();
+        for (Piece[] rows : grid) {
+            rowsaved += 1;
+            for(int x = 0; x >= board.getCols(); x++){
+                Piece rowpiece = rows[x];
+                if (rowpiece.getPlayerNum() == id) {
+                    for (int y = 1; x <= 3; x++) {
+                        try {
+                            if (board.getPieceAt(rowsaved, x + y).getPlayerNum() != id) {
+                                isWin = false;
+                            }
+                        } catch (ArrayIndexOutOfBoundsException exception) {
+                            continue;
+                        }
+                    }
+                    if (isWin) {
+                        return isWin;
+                    }
+                    isWin = true;
+                }
+
+            }
+
+        }return false;
     }
 
 
