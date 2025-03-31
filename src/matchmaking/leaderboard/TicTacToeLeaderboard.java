@@ -24,7 +24,7 @@ public class TicTacToeLeaderboard extends AbstractLeaderboard{
 
         AbstractELORanking playRank1, playRank2;
 
-        switch (type){
+        /*switch (type){
             case PERMANENT:
                 playRank1 = player1.getPermanent();
                 playRank2 = player2.getPermanent();
@@ -43,7 +43,7 @@ public class TicTacToeLeaderboard extends AbstractLeaderboard{
             default:
                 throw new IllegalArgumentException("Unknown Ranking type " + type);
         }
-
+*/
         if (isTie){
             playRank1.playerTie(playRank2);
             playRank2.playerTie(playRank1);
