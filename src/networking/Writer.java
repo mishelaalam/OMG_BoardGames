@@ -18,8 +18,8 @@ public class Writer {
                 HashMap<String, Object> userData = data.database.get(username);
                 String email = (String) userData.get("Email");
                 int connect4Rank = (int) userData.get("Connect4Rank");
-                int checkersRank = (int) userData.get("CheckersRank");
                 int ticTacToeRank = (int) userData.get("TicTacToeRank");
+                int checkersRank = (int) userData.get("CheckersRank");
 
                 // reformat friend list and requests to a csv suitable format
                 // may need to ensure correct casting, however we can predetermine list type when created
