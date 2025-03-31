@@ -62,7 +62,7 @@ public class ProfileManager {
     /**
      * Sends a confirmation email to the user based on the type of account change.
      *This method notifies the user when they change their username, email, or password.
-     * The email content is determined by the specified {@link ChangeType}.</p>
+     * The email content is determined by the specified {@link ChangeType}.
      *
      * @param email      The email address of the user receiving the confirmation.
      * @param changeType The type of change that triggered the confirmation email
@@ -83,7 +83,6 @@ public class ProfileManager {
                 break;
             default:
                 throw new IllegalArgumentException("Invalid change type.");
-
         }
     }
 }
