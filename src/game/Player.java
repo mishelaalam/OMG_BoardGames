@@ -40,6 +40,6 @@ public class Player {
 
     // Get the username
     public String getUsername () {
-        return this.user.getUsername();
+        return this.username;
     }
 }
