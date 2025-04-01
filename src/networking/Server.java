@@ -27,14 +27,15 @@ public class Server {
     }
 
     public void initServer(int port){
+        this.port = port;
+        System.out.println("Server initialized on port " + port);
+    }
+
+    public void sendClient(Data packet){
         return;
     }
 
-    public void sendClient(Data dataPiece){
-        return;
-    }
-
-    public javax.xml.crypto.Data receiveClient(){
+    public Data receiveClient(){
         Data dataPiece = null;
         return dataPiece;
     }
