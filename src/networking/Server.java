@@ -22,7 +22,7 @@ public class Server {
         this.port = 1;
         this.clients = new ArrayList<String>();
         this.AllGames = new HashMap<>();
-        this.playerQueue = new java.util.LinkedList<>();
+        this.playerQueue = new LinkedList<>();
         this.activeMatches = new ArrayList<>();
     }
 
@@ -32,13 +32,14 @@ public class Server {
     }
 
     public void sendClient(Data packet){
-        return;
+        System.out.println("Sending data to client");
     }
 
     public Data receiveClient(){
-        Data dataPiece = null;
-        return dataPiece;
+        Data packet = null;
+        return packet;
     }
+
 
     public Boolean clientConnection(){
         // returning True for now, will add more logic later
