@@ -31,7 +31,7 @@ public class Reader {
                 int checkersRank = parseRank(values[4]);
 
                 // set the default values for missing params
-                String password = "ServerIP";
+                String password = "testPassword";
                 String profile = "testUserName";
                 String serverIP = "ServerIP";
                 int port = 1234;
