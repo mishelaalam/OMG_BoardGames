@@ -31,10 +31,10 @@ public class Reader {
                 int checkersRank = parseRank(values[4]);
 
                 // set the default values for missing params
-                String password = "default";
-                String profile = "default";
-                String serverIP = "localhost";
-                int port = 8080;
+                String password = "ServerIP";
+                String profile = "testUserName";
+                String serverIP = "ServerIP";
+                int port = 1234;
 
                 // get the elo ranking list to be added to user data
                 ArrayList<AbstractELORanking> rankingList = readAbstractELORankings(checkersRank, ticTacToeRank, connect4Rank);

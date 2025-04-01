@@ -22,10 +22,10 @@ public class Client {
     public Client() {
         this.matchHistory = new ArrayList<String>();
         this.serverIP = "ServerIP";
-        this.port = 1;
+        this.port = 1234;
         this.username = "testUserName";
         this.password = "testPassword";
-        this.rank = 1;
+        this.rank = 1000;
         this.onlineStatus = networking.onlineStatus.ONLINE;
 
         this.playerId = username;
