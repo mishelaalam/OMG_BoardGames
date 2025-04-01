@@ -1,6 +1,5 @@
 package game;
 
-
 public class Player {
     private User user;
     private String username;
