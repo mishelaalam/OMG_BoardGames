@@ -73,6 +73,6 @@ public abstract class AbstractELORanking implements Comparable<AbstractELORankin
     }
 
     public void reset(){
-        setRank(2500); // feel free to change the default score
+        setRank(1000); // feel free to change the default score
     }
 }
