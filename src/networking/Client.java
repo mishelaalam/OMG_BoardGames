@@ -1,4 +1,6 @@
 package networking;
+import matchmaking.eloranking.*;
+import java.util.*;
 
 public class Client {
     String serverIP;
@@ -73,7 +75,7 @@ public class Client {
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
     public void requestTopPlayers(String gameType) {
-        List<String> topPlayers = server.getTopPlayers(gameType);
+        List<String> topPlayers = Server.getTopPlayers(gameType);
         System.out.println("top 10 players of " + gameType + ": " + topPlayers);
     }
 
@@ -86,7 +88,7 @@ public class Client {
      * function to call the server's update player record method
      */
     public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
-        server.updatePlayerRecords(player1Id, player2Id, winnerId);
+        Server.updatePlayerRecords(player1Id, player2Id, winnerId);
     }
 
     /**
@@ -95,7 +97,7 @@ public class Client {
      * function to call the server method of getting player ranking from database
      */
     public void requestPlayerRanking(String playerId) {
-        AbstractELORanking ranking = server.getPlayerRanking(playerId);
+        AbstractELORanking ranking = Server.getPlayerRanking(playerId);
         System.out.println(playerId + " in ranked at " + ranking);
     }
 
@@ -105,7 +107,7 @@ public class Client {
      * function to call the server method of getting player record from the database
      */
     public void requestPlayerRecord(String playerId) {
-        Database.PlayerRecord record = server.getPlayerRecord(playerId);
+        Database.PlayerRecord record = Server.getPlayerRecord(playerId);
         System.out.printf("%s: %d wins: %d, loss: %d tie: %n", playerId, record.wins, record.losses, record.ties);
     }
 }
