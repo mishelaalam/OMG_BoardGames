@@ -70,8 +70,12 @@ public class ProfileManager {
      *
      * @throws IllegalArgumentException if an invalid {@link ChangeType} is provided.
      */
-    public void sendConfirmationEmail(String email, ChangeType changeType){
-        switch (changeType){
+    public void sendConfirmationEmail(String email, ChangeType changeType) {
+        if (changeType == null) {
+            throw new IllegalArgumentException("Change type cannot be null.");
+        }
+
+        switch (changeType) {
             case USERNAME:
                 System.out.println("Confirmation email sent for username change to: " + email);
                 break;
