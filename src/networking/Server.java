@@ -4,17 +4,47 @@ import matchmaking.*;
 import matchmaking.eloranking.*;
 import matchmaking.leaderboard.*;
 
+import javax.xml.crypto.Data;
+
 public class Server {
     private AbstractSkillBasedMatchmaking matchmakingSystem;
     private Queue<TemporaryPlayerClass> playerQueue;
     private ArrayList<Match> activeMatches;
     private Database database;
+    String ip;
+    int port;
+    ArrayList<String> clients;
+    HashMap<String,String> AllGames;
 
     // initialize match and player queue constructor (here or database?)
     public Server() {
+        this.ip = "testIP";
+        this.port = 1;
+        this.clients = new ArrayList<String>();
+        this.AllGames = new HashMap<>();
         this.playerQueue = new java.util.LinkedList<>();
         this.activeMatches = new ArrayList<>();
     }
+
+    public void initServer(int port){
+        return;
+    }
+
+    public void sendClient(Data dataPiece){
+        return;
+    }
+
+    public javax.xml.crypto.Data receiveClient(){
+        Data dataPiece = null;
+        return dataPiece;
+    }
+
+    public Boolean clientConnection(){
+        // returning True for now, will add more logic later
+        return true;
+    }
+
+
 
     /**
      * @pre - player is initialized
