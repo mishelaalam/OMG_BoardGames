@@ -105,6 +105,7 @@ public class UserDatabaseStub {
         System.out.println("Password successfully set to " + newPassword);
     }
 
+
     /**
      * Retrieves the user authentication database
      * @return The database of users

@@ -2,12 +2,20 @@ package authentication;
 
 import utilities.User;
 
+import static authentication.ChangeType.EMAIL;
+import static authentication.ChangeType.PASSWORD;
+
 public class ProfileManager {
+
+    private final UserDatabaseStub database;
+
+    public ProfileManager(UserDatabaseStub database) {
+        this.database = database;
+    }
 
     /**
      * Changes the username of a user.
      *
-     * @param database The UserDatabaseStub containing all users.
      * @param user      The user whose username is to be changed.
      * @param username  The new username.
      *
@@ -15,7 +23,7 @@ public class ProfileManager {
      *
      * @throws NullPointerException if username is null or empty.
      */
-    public boolean changeUsername(UserDatabaseStub database, User user, String username) {
+    public boolean changeUsername(User user, String username) {
         boolean exists = database.checkExistingUsername(username); //throws null pointer exception if empty/null
         if (!exists) {
             user.setUsername(username);
@@ -30,7 +38,6 @@ public class ProfileManager {
     /**
      * Changes the email address associated with a user.
      *
-     * @param database The UserDatabaseStub containing all users.
      * @param user      The user whose email is to be changed.
      * @param email     The new email address.
      *
@@ -38,7 +45,7 @@ public class ProfileManager {
      *
      * @throws NullPointerException if email is null or empty.
      */
-    public boolean changeEmail(UserDatabaseStub database, User user, String email) {
+    public boolean changeEmail(User user, String email) {
         boolean exists = database.checkExistingEmail(email); //throws null pointer exception if empty/null
         if (!exists) {
             //authenticate the new email
@@ -51,12 +58,62 @@ public class ProfileManager {
         }
     }
 
-    public void changePassword(User user, String password) {
-        //authenticate user when changing password
-        //check if password is valid/is at least 6 characters and not empty
+    /**
+     * Changes the password of the specified user after authentication and validation.
+     * @param user        The user whose password is being changed.
+     * @param newPassword The new password to be set.
+     *
+     * @throws IllegalArgumentException if the user does not exist, the password is invalid,
+     *                                  or the new password is the same as the current password.
+     */
+    public void changePassword(User user, String newPassword) {
+        // Authenticate user
+        String currentPw = database.getUserPassword(user.getUsername());
+        if (currentPw == null) {
+            throw new IllegalArgumentException("User not found in the database.");
+        }
+
+        // Validate new password
+        if (newPassword.isEmpty()|| newPassword.length() < 6) {
+            throw new IllegalArgumentException("Password must be at least " + 6 + " characters long.");
+        }
+
+        if (newPassword.equals(currentPw)) {
+            throw new IllegalArgumentException("New password cannot be the same as the current password.");
+        }
+
+        // Update password in User class and UserDatabaseStub
+        user.setPassword(newPassword);
+        database.setUserPassword(user.getUsername(), newPassword);
+
+        // Send confirmation email
+        sendConfirmationEmail(user.getUsername(), PASSWORD);
     }
 
-    public void sendConfirmationEmail(String email, String changeType){
-        // send confirmation email to users depending on types: username/email/password
+    /**
+     * Sends a confirmation email to the user based on the type of account change.
+     *This method notifies the user when they change their username, email, or password.
+     * The email content is determined by the specified {@link ChangeType}.
+     *
+     * @param email      The email address of the user receiving the confirmation.
+     * @param changeType The type of change that triggered the confirmation email
+     *                   (USERNAME, EMAIL, or PASSWORD).
+     *
+     * @throws IllegalArgumentException if an invalid {@link ChangeType} is provided.
+     */
+    public void sendConfirmationEmail(String email, ChangeType changeType){
+        switch (changeType){
+            case USERNAME:
+                System.out.println("Confirmation email sent for username change to: " + email);
+                break;
+            case EMAIL:
+                System.out.println("Confirmation email sent for email change to: " + email);
+                break;
+            case PASSWORD:
+                System.out.println("Confirmation email sent for password change to: " + email);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid change type.");
+        }
     }
 }
