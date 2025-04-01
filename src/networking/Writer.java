@@ -30,7 +30,7 @@ public class Writer {
                 String friendRequests = writeToCSV(friendRequestList);
 
                 // format the data row given the CSV header
-                filewriter.write(String.format("%s,%s,%d,%d,%d,%s,%s\n"));
+                filewriter.write(String.format("%s,%s,%d,%d,%d,%s,%s\n", username, email, connect4Rank, ticTacToeRank, checkersRank, friends, friendRequests));
             }
             System.out.println("Data successfully written to file path:" + FILE_NAME);
         } catch (IOException e) {
