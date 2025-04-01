@@ -1,5 +1,6 @@
 package authentication.ProfileManagerTest;
 
+import authentication.ChangeType;
 import authentication.ProfileManager;
 import authentication.UserDatabaseStub;
 import org.junit.jupiter.api.BeforeEach;
@@ -56,6 +57,26 @@ class ProfileManagerTest {
     }
 
     @Test
-    void sendConfirmationEmail() {
+    void changePassword_tooShort() {
+        assertThrows(IllegalArgumentException.class, () -> profileManager.changePassword(testUser, "123"),
+                "Password must be at least 6 characters long.");
+    }
+
+    @Test
+    void changePassword_sameAsOld() {
+        assertThrows(IllegalArgumentException.class, () -> profileManager.changePassword(testUser, "oldPassword"),
+                "New password cannot be the same as the current password.");
+    }
+
+    @Test
+    void sendConfirmationEmail_password() {
+        assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.PASSWORD));
+        assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.EMAIL));
+        assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.USERNAME));
+    }
+
+    @Test
+    void sendConfirmationEmail_invalidType() {
+        assertThrows(IllegalArgumentException.class, () -> profileManager.sendConfirmationEmail("test@example.com", null));
     }
 }
