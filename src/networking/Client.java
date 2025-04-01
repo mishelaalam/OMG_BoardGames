@@ -87,7 +87,7 @@ public class Client {
      * Create a TemporaryPlayerClass (from matchmaking team's code) for stub and make that player join the queue
      */
     public void joinQueue() {
-        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId); //error here should change temporaryPLayerClass from matchmaking to String
+        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId); // error here (it was an int to string error before but now matchmaking code is out of date (should update method to reflect changes depending on their final code)
         server.addPlayerToQueue(player); // call the servers adding player to queue method
     }
 
