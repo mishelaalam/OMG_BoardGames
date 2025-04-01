@@ -2,7 +2,6 @@ package authentication;
 
 import utilities.User;
 
-import static authentication.ChangeType.EMAIL;
 import static authentication.ChangeType.PASSWORD;
 
 public class ProfileManager {
@@ -99,7 +98,7 @@ public class ProfileManager {
      * @param changeType The type of change that triggered the confirmation email
      *                   (USERNAME, EMAIL, or PASSWORD).
      *
-     * @throws IllegalArgumentException if an invalid {@link ChangeType} is provided.
+     * @throws IllegalArgumentException if an invalid is provided.
      */
     public void sendConfirmationEmail(String email, ChangeType changeType) {
         if (changeType == null) {
