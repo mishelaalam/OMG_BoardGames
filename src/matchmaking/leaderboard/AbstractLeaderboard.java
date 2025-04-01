@@ -9,42 +9,42 @@ public abstract class AbstractLeaderboard {
     public AbstractLeaderboard() {
         playerData = new PlayerData();
     }
-    public abstract MultiTypeELORanking getPlayer(int playerID);
-    public enum RankingType {
-        PERMANENT, SEASONAL, WEEKLY
-    }
+    public abstract AbstractELORanking getPlayer(int playerID);
+    //public enum RankingType {
+        //PERMANENT, SEASONAL, WEEKLY
+    //}
 
-    public abstract int addPlayer(String gameName, String region);
+    public abstract int addPlayer(String gameName);
 
-    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie, RankingType type);
+    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie);
 
-    public Map<Integer, AbstractELORanking> getLeaderboard(String region, RankingType type) {
-        if (region == null || region.isEmpty()) {
-            region = "Global";
-        }
-            Map<Integer, MultiTypeELORanking> playerRegion = playerData.getPlayerRegion(region);
-            Map<Integer, AbstractELORanking> selectedType = new HashMap<>();
+    /*public Map<Integer, AbstractELORanking> getLeaderboard(String region, RankingType type) {
+        //if (region == null || region.isEmpty()) {
+            //region = "Global";
+        //}
+            //Map<Integer, MultiTypeELORanking> playerRegion = playerData.getPlayerRegion(region);
+            //Map<Integer, AbstractELORanking> selectedType = new HashMap<>();
 
-        for (Map.Entry<Integer, MultiTypeELORanking> entry : playerRegion.entrySet()) {
-            AbstractELORanking rank;
-            switch (type){
-                case PERMANENT:
-                    rank = entry.getValue().getPermanent();
-                    break;
-                case WEEKLY:
-                    rank = entry.getValue().getWeekly();
-                    break;
-                case SEASONAL:
-                    rank = entry.getValue().getSeasonal();
-                    break;
-                default:
-                    throw new IllegalStateException("Unknown ranking tier: " + type);
-            }
-            selectedType.put(entry.getKey(), rank);
-        }
+        //for (Map.Entry<Integer, MultiTypeELORanking> entry : playerRegion.entrySet()) {
+            //AbstractELORanking rank;
+            //switch (type){
+                //case PERMANENT:
+                    //rank = entry.getValue().getPermanent();
+                    //break;
+                //case WEEKLY:
+                    //rank = entry.getValue().getWeekly();
+                    //break;
+                //case SEASONAL:
+                    //rank = entry.getValue().getSeasonal();
+                    //break;
+                //default:
+                    //throw new IllegalStateException("Unknown ranking tier: " + type);
+            //}
+            //selectedType.put(entry.getKey(), rank);
+        //}
             //return ascendingSort(playerData.getPlayerRegion(region));
-            return ascendingSort(selectedType);
-        }
+            //return ascendingSort(selectedType);
+        }*/
 
 
     /**
@@ -72,5 +72,26 @@ public abstract class AbstractLeaderboard {
             sortedDatabase.put(entry.getKey(), entry.getValue());
         }
         return sortedDatabase; // Returns the sorted database
+    }
+
+    /**
+     * Arranges a database of players in descending order.
+     * @param database The database to sort
+     * @return A map of String and ELO Rankings for players in descending order based on player ELO rankings
+     */
+
+    private static Map<String, AbstractELORanking> descendingSort(Map<String, AbstractELORanking> database) {
+        // Convert map entries into a list for sorting
+        List<Map.Entry<String, AbstractELORanking>> mapEntriesList = new ArrayList<>(database.entrySet());
+
+        // Sort the list in descending order based on the ELO ranking values
+        mapEntriesList.sort(Map.Entry.<String, AbstractELORanking>comparingByValue().reversed());
+
+        // Create a LinkedHashMap to store sorted values (maintains insertion order)
+        Map<String, AbstractELORanking> sortedDatabaseDescending = new LinkedHashMap<>();
+
+        mapEntriesList.forEach(entry -> sortedDatabaseDescending.put(entry.getKey(), entry.getValue()));
+
+        return sortedDatabaseDescending; // Return the sorted map in descending order
     }
 }
