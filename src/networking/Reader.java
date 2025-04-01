@@ -30,12 +30,6 @@ public class Reader {
                 int ticTacToeRank = parseRank(values[3]);
                 int checkersRank = parseRank(values[4]);
 
-                // Default values for missing fields
-                String password = "default";
-                String profile = "default";
-                String serverIP = "localhost";
-                int port = 8080;
-
                 // get the elo ranking list to be added to user data
                 ArrayList<AbstractELORanking> rankingList = readAbstractELORankings(checkersRank, ticTacToeRank, connect4Rank);
 
