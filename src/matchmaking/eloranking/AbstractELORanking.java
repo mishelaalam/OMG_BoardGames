@@ -71,4 +71,8 @@ public abstract class AbstractELORanking implements Comparable<AbstractELORankin
     public int compareTo(AbstractELORanking other) {
         return Long.compare(this.rank, other.rank);
     }
+
+    public void reset(){
+        setRank(2500); // feel free to change the default score
+    }
 }

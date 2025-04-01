@@ -23,10 +23,10 @@ public class PlayerData {
             case "checkers":
                 newPlayer = new CheckersELORanking();
                 break;
-            case "connectfour":
+            case "connect_four":
                 newPlayer = new ConnectFourELORanking();
                 break;
-            case "tictactoe":
+            case "tic_tac_toe":
                 newPlayer = new TicTacToeELORanking();
                 break;
             default:
@@ -47,6 +47,10 @@ public class PlayerData {
         return players.get(playerID);
     }
 
+    public Map<Integer, AbstractELORanking> getAllPlayers() {
+        return players;
+    }
+
     //public String getRegion(int playerID) {
     //return regionSelect.get(playerID);
     //}
@@ -64,6 +68,12 @@ public class PlayerData {
         //}
         //}
         return players;
+    }
+
+    public void resetPlayersRank() {
+        for (AbstractELORanking player : players.values()) {
+            player.reset();
+        }
     }
 }
 

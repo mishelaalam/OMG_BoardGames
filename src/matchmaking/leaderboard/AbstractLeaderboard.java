@@ -73,4 +73,25 @@ public abstract class AbstractLeaderboard {
         }
         return sortedDatabase; // Returns the sorted database
     }
+
+    /**
+     * Arranges a database of players in descending order.
+     * @param database The database to sort
+     * @return A map of String and ELO Rankings for players in descending order based on player ELO rankings
+     */
+
+    private static Map<String, AbstractELORanking> descendingSort(Map<String, AbstractELORanking> database) {
+        // Convert map entries into a list for sorting
+        List<Map.Entry<String, AbstractELORanking>> mapEntriesList = new ArrayList<>(database.entrySet());
+
+        // Sort the list in descending order based on the ELO ranking values
+        mapEntriesList.sort(Map.Entry.<String, AbstractELORanking>comparingByValue().reversed());
+
+        // Create a LinkedHashMap to store sorted values (maintains insertion order)
+        Map<String, AbstractELORanking> sortedDatabaseDescending = new LinkedHashMap<>();
+
+        mapEntriesList.forEach(entry -> sortedDatabaseDescending.put(entry.getKey(), entry.getValue()));
+
+        return sortedDatabaseDescending; // Return the sorted map in descending order
+    }
 }

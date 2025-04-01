@@ -9,7 +9,7 @@ import matchmaking.eloranking.AbstractELORanking;
 public class TicTacToeLeaderboard extends AbstractLeaderboard{
     @Override
     public int addPlayer(String gameName) {
-        if (!gameName.equalsIgnoreCase("tictactoe")) {
+        if (!gameName.equalsIgnoreCase("tic_tac_toe")) {
             throw new IllegalArgumentException("Invalid game name");
         }
         return playerData.addPlayer(gameName);

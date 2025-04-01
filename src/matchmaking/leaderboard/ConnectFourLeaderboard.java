@@ -9,7 +9,7 @@ import matchmaking.eloranking.AbstractELORanking;
 public class ConnectFourLeaderboard extends AbstractLeaderboard{
     @Override
     public int addPlayer(String gameName) {
-        if (!gameName.equalsIgnoreCase("connectfour")) {
+        if (!gameName.equalsIgnoreCase("connect_four")) {
             throw new IllegalArgumentException("Invalid game name");
         }
         return playerData.addPlayer(gameName);
