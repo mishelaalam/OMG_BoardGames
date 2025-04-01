@@ -117,7 +117,8 @@ public class UserDatabaseStub {
         if (database.containsKey(username)) {
             database.get(username).set(1, newPassword);
             System.out.println("Password successfully set to " + newPassword);
-        }
+        } else
+            System.out.println("User " + username + " does not exist in the database");
     }
 
     /**
