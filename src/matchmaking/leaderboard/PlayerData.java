@@ -7,17 +7,17 @@ import matchmaking.eloranking.TicTacToeELORanking;
 
 import java.util.*;
 public class PlayerData {
-    //private final Map<Integer, MultiTypeELORanking> players;
-    private final Map<Integer, String> regionSelect;
+    private final Map<Integer, AbstractELORanking> players;
+    //private final Map<Integer, String> regionSelect;
     private int addPlayerID;
 
     public PlayerData() {
         this.players = new HashMap<>();
-        this.regionSelect = new HashMap<>();
+        //this.regionSelect = new HashMap<>();
         this.addPlayerID = 1;
     }
 
-    public int addPlayer(String gameName, String region) {
+    public int addPlayer(String gameName) {
         AbstractELORanking newPlayer;
         switch (gameName.toLowerCase()) {
             case "checkers":
@@ -33,37 +33,39 @@ public class PlayerData {
                 throw new IllegalArgumentException("Invalid game name");
         }
         //MultiTypeELORanking Player = new MultiTypeELORanking(newPlayer);
-        //int playerID = addPlayerID++;
-        //players.put(playerID, Player);
+        int playerID = addPlayerID++;
+        players.put(playerID, newPlayer);
         //if (region == null || region.isEmpty()) {
-            //region = "Global";
+        //region = "Global";
         //}
         //regionSelect.put(playerID, region);
-        //return playerID;
-    //}
-
-    //public MultiTypeELORanking getPlayer(int playerID) {
-
-        //return players.get(playerID);
-    //}
-
-    //public String getRegion(int playerID) {
-        //return regionSelect.get(playerID);
-    //}
-
-    //public void updatePlayer(int playerID, MultiTypeELORanking player) {
-        //players.put(playerID, player);
+        return playerID;
     }
 
-    //public Map<Integer, MultiTypeELORanking> getPlayerRegion(String region) {
+    public AbstractELORanking getPlayer(int playerID) {
+
+        return players.get(playerID);
+    }
+
+    //public String getRegion(int playerID) {
+    //return regionSelect.get(playerID);
+    //}
+
+    public void updatePlayer(int playerID, AbstractELORanking player) {
+        players.put(playerID, player);
+    }
+
+    public Map<Integer, AbstractELORanking> getPlayerRegion() {
         //Map<Integer, MultiTypeELORanking> playerRegion = new HashMap<>();
         //for (Integer playerID : regionSelect.keySet()) {
-            S//tring regionName = regionSelect.get(playerID);
-            //if (region.equals(regionName) || region.equals("Global")) {
-                //playerRegion.put(playerID, players.get(playerID));
-            //}
+        //String regionName = regionSelect.get(playerID);
+        //if (region.equals(regionName) || region.equals("Global")) {
+        //playerRegion.put(playerID, players.get(playerID));
         //}
-        //return playerRegion;
-    //}
+        //}
+        return players;
+    }
+}
+
 //
 

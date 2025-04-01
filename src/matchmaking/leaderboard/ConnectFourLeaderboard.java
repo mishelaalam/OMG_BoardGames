@@ -3,55 +3,57 @@ package matchmaking.leaderboard;
 import matchmaking.eloranking.AbstractELORanking;
 
 
+
+
 //my plan is we create three different leaderboard but use the same mode, for this one it's "Checkersleadarboard"
 public class ConnectFourLeaderboard extends AbstractLeaderboard{
     @Override
-    public int addPlayer(String gameName, String region) {
-        if (!gameName.equals("connectFour")) {
+    public int addPlayer(String gameName) {
+        if (!gameName.equalsIgnoreCase("connectfour")) {
             throw new IllegalArgumentException("Invalid game name");
         }
-        return playerData.addPlayer(gameName, region);
+        return playerData.addPlayer(gameName);
     }
 
     @Override
-    public MultiTypeELORanking getPlayer(int playerID) {
+    public AbstractELORanking getPlayer(int playerID) {
         return playerData.getPlayer(playerID);
     }
 
     @Override
-    public void updateRanking(int player1ID, int player2ID, boolean isTie, RankingType type) {
-        MultiTypeELORanking player1 = playerData.getPlayer(player1ID);
-        MultiTypeELORanking player2 = playerData.getPlayer(player2ID);
+    public void updateRanking(int player1ID, int player2ID, boolean isTie) {
+        AbstractELORanking player1 = playerData.getPlayer(player1ID);
+        AbstractELORanking player2 = playerData.getPlayer(player2ID);
 
-        AbstractELORanking playRank1, playRank2;
+        //AbstractELORanking playRank1, playRank2;
 
-        switch (type){
-            case PERMANENT:
-                playRank1 = player1.getPermanent();
-                playRank2 = player2.getPermanent();
-                break;
+        //switch (type){
+        //case PERMANENT:
+        //playRank1 = player1.getPermanent();
+        //playRank2 = player2.getPermanent();
+        //break;
 
-            case WEEKLY:
-                playRank1 = player1.getWeekly();
-                playRank2 = player2.getWeekly();
-                break;
+        //case WEEKLY:
+        //playRank1 = player1.getWeekly();
+        //playRank2 = player2.getWeekly();
+        //break;
 
-            case SEASONAL:
-                playRank1 = player1.getSeasonal();
-                playRank2 = player2.getSeasonal();
-                break;
+        //case SEASONAL:
+        //playRank1 = player1.getSeasonal();
+        //playRank2 = player2.getSeasonal();
+        //break;
 
-            default:
-                throw new IllegalArgumentException("Unknown Ranking type " + type);
-        }
+        //default:
+        //throw new IllegalArgumentException("Unknown Ranking type " + type);
+        //}
 
         if (isTie){
-            playRank1.playerTie(playRank2);
-            playRank2.playerTie(playRank1);
+            player1.playerTie(player2);
+            player2.playerTie(player1);
         }
         else{
-            playRank1.playerWin(playRank2);
-            playRank1.playerLose(playRank2);
+            player1.playerWin(player2);
+            player1.playerLose(player2);
         }
 
         playerData.updatePlayer(player1ID, player1);

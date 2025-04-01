@@ -9,19 +9,19 @@ public abstract class AbstractLeaderboard {
     public AbstractLeaderboard() {
         playerData = new PlayerData();
     }
-    //public abstract MultiTypeELORanking getPlayer(int playerID);
+    public abstract AbstractELORanking getPlayer(int playerID);
     //public enum RankingType {
         //PERMANENT, SEASONAL, WEEKLY
     //}
 
-    public abstract int addPlayer(String gameName, String region);
+    public abstract int addPlayer(String gameName);
 
-    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie, RankingType type);
+    public abstract void updateRanking(int player1ID, int player2ID, boolean isTie);
 
-    public Map<Integer, AbstractELORanking> getLeaderboard(String region, RankingType type) {
-        if (region == null || region.isEmpty()) {
-            region = "Global";
-        }
+    /*public Map<Integer, AbstractELORanking> getLeaderboard(String region, RankingType type) {
+        //if (region == null || region.isEmpty()) {
+            //region = "Global";
+        //}
             //Map<Integer, MultiTypeELORanking> playerRegion = playerData.getPlayerRegion(region);
             //Map<Integer, AbstractELORanking> selectedType = new HashMap<>();
 
@@ -44,7 +44,7 @@ public abstract class AbstractLeaderboard {
         //}
             //return ascendingSort(playerData.getPlayerRegion(region));
             //return ascendingSort(selectedType);
-        //}
+        }*/
 
 
     /**
