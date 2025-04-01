@@ -79,7 +79,7 @@ public abstract class Board {
     }
 
     // overloading method for checkers move specifically?
-    public void updateBoard(CheckersMove move) {
+    public void updateBoardCheckers(CheckersMove move) {
         // calls getPieceAt and setPieceAt
     }
 

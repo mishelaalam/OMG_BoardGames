@@ -24,7 +24,7 @@ public class CheckersBoard extends Board {
      * @param move move a CheckersMove containing the source and destination coordinates
      */
     @Override
-    public void updateBoard(CheckersMove move) {
+    public void updateBoardCheckers(CheckersMove move) {
         int fromRow = move.getFromRow();
         int fromCol = move.getFromColumn();
         int toRow = move.getToRow();
