@@ -9,13 +9,12 @@ public class Reader {
 
     public static Data readFromFile() {
         Data data = new Data();
-        ArrayList<String[]> lines = new ArrayList<>(); // Store lines for two-pass loading
+        ArrayList<String[]> lines = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
             String line;
             br.readLine(); // skip the header line
 
-            // First pass: Load all users into the database
             while ((line = br.readLine()) != null) {
                 String[] values = line.split(",", -1); // split all the fields from the file including ""
 
@@ -23,7 +22,8 @@ public class Reader {
                     continue;
                 }
 
-                lines.add(values); // load the string data from csv to a list
+                // load the string data from csv to a list
+                lines.add(values);
                 String username = values[0];
                 String email = values[1];
                 int connect4Rank = parseRank(values[2]);
