@@ -13,18 +13,49 @@ public class ProfileManager {
         this.database = database;
     }
 
-    public void changeUsername(User user, String username) {
-        //get username, check if blank
-        //check if username is already in database
-        //create method to find a specific username in database
+    /**
+     * Changes the username of a user.
+     *
+     * @param user      The user whose username is to be changed.
+     * @param username  The new username.
+     *
+     * @return true if the username was changed successfully, false if it already exists.
+     *
+     * @throws NullPointerException if username is null or empty.
+     */
+    public boolean changeUsername(User user, String username) {
+        boolean exists = database.checkExistingUsername(username); //throws null pointer exception if empty/null
+        if (!exists) {
+            user.setUsername(username);
+            database.setUsername(user.getUsername(), username);
+            return true;
+        } else {
+            System.out.println("Username already exists");
+            return false;
+        }
     }
 
-    public void changeEmail(User user, String email) {
-        //enter new email, check if blank
-        //check if email already exists in the database
-        //create method to find a specific username in database
-        //authenticate the new email
-        //update database user and database
+    /**
+     * Changes the email address associated with a user.
+     *
+     * @param user      The user whose email is to be changed.
+     * @param email     The new email address.
+     *
+     * @return true if the email was changed successfully, false if it already exists.
+     *
+     * @throws NullPointerException if email is null or empty.
+     */
+    public boolean changeEmail(User user, String email) {
+        boolean exists = database.checkExistingEmail(email); //throws null pointer exception if empty/null
+        if (!exists) {
+            //authenticate the new email
+            user.setEmail(email);
+            database.setUserEmail(user.getUsername(), email);
+            return true;
+        } else {
+            System.out.println("Email already exists");
+            return false;
+        }
     }
 
     /**
