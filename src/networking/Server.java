@@ -25,7 +25,7 @@ public class Server {
      */
     public void addPlayerToQueue(TemporaryPlayerClass player) {
         matchmakingSystem.addPlayer(player);
-        System.out.println(player.getPlayerID() + " added to matchmaking queue");
+        System.out.println(player.getPlayerID() + " added to matchmaking queue"); // this might have error since temporaryPlayerClass in matchmaking is out of date
         processMatchmaking();
     }
 
@@ -41,8 +41,8 @@ public class Server {
             boolean matchFound = matchmakingSystem.findMatch(player);
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
-                System.out.println(latestMatch.getPlayerOne().getPlayerID() +
-                        " vs " + latestMatch.getPlayerTwo().getPlayerID());
+                System.out.println(latestMatch.getPlayerOne().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
+                        " vs " + latestMatch.getPlayerTwo().getPlayerID()); // this might have error since temporaryPlayerClass in matchmaking is out of date
             }
         }
     }
