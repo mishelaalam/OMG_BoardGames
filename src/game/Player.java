@@ -1,5 +1,7 @@
 package game;
 
+import utilities.User;
+
 public class Player {
     private User user;
     private String username;
