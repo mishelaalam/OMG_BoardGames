@@ -224,4 +224,19 @@ public class User {
         return rankingList;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
+
+    public String getServerIP() {
+        return serverIP;
+    }
+
+
+    public int getPort() {
+        return port;
+    }
+
+
 }
