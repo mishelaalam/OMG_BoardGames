@@ -233,4 +233,19 @@ public class User {
     public void receiveMatchRequest(MatchRequest request) {
         getMatchRequests().put(request.getChallenger().getUsername(), request);
     }
+    public String getPassword() {
+        return password;
+    }
+
+
+    public String getServerIP() {
+        return serverIP;
+    }
+
+
+    public int getPort() {
+        return port;
+    }
+
+
 }
