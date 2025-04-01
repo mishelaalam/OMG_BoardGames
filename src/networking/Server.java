@@ -42,8 +42,8 @@ public class Server {
 
 
     public Boolean clientConnection(){
-        // returning True for now, will add more logic later
-        return true;
+        System.out.println("Checking client connection...");
+        return !clients.isEmpty();
     }
 
 
