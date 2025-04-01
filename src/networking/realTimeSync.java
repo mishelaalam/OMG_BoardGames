@@ -15,8 +15,7 @@ public class realTimeSync {
         return;
     }
     public Boolean isSynced() {
-        // returning True for now, will add more logic later
-        return true;
+        return conflict.isEmpty();          //If conflict is empty, data should be synced
     }
 
     public void startListening(){
