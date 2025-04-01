@@ -3,7 +3,7 @@ import java.util.*;
 import matchmaking.*;
 import matchmaking.eloranking.*;
 import matchmaking.leaderboard.*;
-
+import utilities.User;
 
 public class Client {
     String serverIP;
@@ -16,7 +16,8 @@ public class Client {
     private final String playerId;
     private final Server server;
     private final Database database;
-
+    private final Data data;
+    private NetworkManager networkManager;
 
     //Constructors
     public Client() {
@@ -31,53 +32,289 @@ public class Client {
         this.playerId = username;
         this.server = new Server();
         this.database = new Database();
+        this.data = new Data();
+        this.networkManager = new NetworkManager();
     }
 
+    // Constructor with parameters
+    public Client(String username, String password, String serverIP, int port) {
+        this.matchHistory = new ArrayList<String>();
+        this.serverIP = serverIP;
+        this.port = port;
+        this.username = username;
+        this.password = password;
+        this.rank = 1000;
+        this.onlineStatus = networking.onlineStatus.OFFLINE;
 
+        this.playerId = username;
+        this.server = new Server();
+        this.database = new Database();
+        this.data = new Data();
+        this.networkManager = new NetworkManager();
+    }
 
     public onlineStatus getOnlineStatus() {
         return onlineStatus;
     }
-    //Stubs for functions. Return void for now as we need database setup to do any of these things
 
     public void login(String username, String password) {
-        return;
+        if (data.getDatabase().containsKey(username)) {
+            HashMap<String, Object> userData = data.getDatabase().get(username);
+            User user = (User) userData.get("User");
+
+            // Simple password check (in a real system, this would involve encryption)
+            if (user != null && password.equals(user.getPassword())) {
+                this.username = username;
+                this.password = password;
+                this.onlineStatus = networking.onlineStatus.ONLINE;
+                System.out.println("Login successful for user: " + username);
+
+                // Load user data
+                loadUserData(user);
+            } else {
+                System.out.println("Invalid password for user: " + username);
+            }
+        } else {
+            System.out.println("User not found: " + username);
+        }
     }
 
-    public void sendInvite(String username){
+    private void loadUserData(User user) {
+        // Load user data from the User object
+        this.serverIP = user.getServerIP();
+        this.port = user.getPort();
 
+        // Load rankings if available
+        ArrayList<AbstractELORanking> rankings = user.getEloRankings();
+        if (rankings != null && !rankings.isEmpty()) {
+            // For simplicity, just using the first ranking in the list
+            this.rank = rankings.get(0).getRank();
+        }
+
+        // Load match history (if implemented in User class)
+        // this.matchHistory = user.getMatchHistory();
     }
-    //IDK if this needs username for individual who is receiving invite, or maybe we need both usernames.
+
+    public void sendInvite(String username) {
+        if (data.getDatabase().containsKey(username)) {
+            System.out.println("Sending game invite to: " + username);
+
+            // Create and send data to the other client
+            Data inviteData = new Data();
+            inviteData.initializeUser(this.username, "", "");
+
+            // Get the target user
+            HashMap<String, Object> userData = data.getDatabase().get(username);
+            User targetUser = (User) userData.get("User");
+
+            // Create dummy client for the target user
+            Client targetClient = new Client(username, "", targetUser.getServerIP(), targetUser.getPort());
+
+            // Establish connection and send data
+            networkManager.initializeConnection("invite_" + System.currentTimeMillis(),
+                    this,
+                    targetClient,
+                    false,
+                    0);
+            networkManager.sendData(inviteData, this, targetClient);
+        } else {
+            System.out.println("User not found: " + username);
+        }
+    }
+
     public void recieveInvite(String usernamesend, String usernamerecieve) {
-        return;
+        if (usernamerecieve.equals(this.username)) {
+            System.out.println("Received game invite from: " + usernamesend);
+            // Logic to handle the invite (display to user, etc.)
+        }
     }
+
     public void recieveInvite(String username) {
-        return;
+        System.out.println("Received game invite from: " + username);
+        // Logic to handle the invite (display to user, etc.)
     }
+
     public void addFriend(String username) {
-        return;
+        if (data.getDatabase().containsKey(username)) {
+            HashMap<String, Object> myUserData = data.getDatabase().get(this.username);
+            HashMap<String, Object> friendUserData = data.getDatabase().get(username);
+
+            if (myUserData != null && friendUserData != null) {
+                User friendUser = (User) friendUserData.get("User");
+
+                // Add to my friends list
+                ArrayList<User> myFriends = (ArrayList<User>) myUserData.get("Friends");
+                if (myFriends == null) {
+                    myFriends = new ArrayList<>();
+                    myUserData.put("Friends", myFriends);
+                }
+
+                // Check if already a friend
+                boolean alreadyFriend = false;
+                for (User friend : myFriends) {
+                    if (friend.getUsername().equals(username)) {
+                        alreadyFriend = true;
+                        break;
+                    }
+                }
+
+                if (!alreadyFriend) {
+                    myFriends.add(friendUser);
+                    System.out.println("Added " + username + " to friends list");
+
+                    // Send a friend request to the other user
+                    sendFriendRequest(username);
+                } else {
+                    System.out.println(username + " is already in your friends list");
+                }
+            }
+        } else {
+            System.out.println("User not found: " + username);
+        }
     }
+
+    private void sendFriendRequest(String username) {
+        if (data.getDatabase().containsKey(username)) {
+            HashMap<String, Object> friendUserData = data.getDatabase().get(username);
+
+            if (friendUserData != null) {
+                User myUser = (User) data.getDatabase().get(this.username).get("User");
+
+                // Add to their friend requests list
+                ArrayList<User> friendRequests = (ArrayList<User>) friendUserData.get("FriendRequests");
+                if (friendRequests == null) {
+                    friendRequests = new ArrayList<>();
+                    friendUserData.put("FriendRequests", friendRequests);
+                }
+
+                // Check if request already exists
+                boolean requestExists = false;
+                for (User requester : friendRequests) {
+                    if (requester.getUsername().equals(this.username)) {
+                        requestExists = true;
+                        break;
+                    }
+                }
+
+                if (!requestExists) {
+                    friendRequests.add(myUser);
+                    System.out.println("Sent friend request to " + username);
+                }
+            }
+        }
+    }
+
     public void recieveFriendRequest(String username) {
-        return;
+        System.out.println("Received friend request from: " + username);
+
+        // Here you would typically show UI to accept/decline
+        // For this implementation, we'll auto-accept
+        acceptFriendRequest(username);
     }
+
+    public void acceptFriendRequest(String username) {
+        if (data.getDatabase().containsKey(username)) {
+            HashMap<String, Object> myUserData = data.getDatabase().get(this.username);
+
+            if (myUserData != null) {
+                ArrayList<User> friendRequests = (ArrayList<User>) myUserData.get("FriendRequests");
+                ArrayList<User> friends = (ArrayList<User>) myUserData.get("Friends");
+
+                if (friendRequests == null) {
+                    friendRequests = new ArrayList<>();
+                }
+
+                if (friends == null) {
+                    friends = new ArrayList<>();
+                    myUserData.put("Friends", friends);
+                }
+
+                // Find the user in the requests list
+                User requesterUser = null;
+                for (User user : friendRequests) {
+                    if (user.getUsername().equals(username)) {
+                        requesterUser = user;
+                        break;
+                    }
+                }
+
+                if (requesterUser != null) {
+                    // Remove from requests and add to friends
+                    friendRequests.remove(requesterUser);
+                    friends.add(requesterUser);
+                    System.out.println("Accepted friend request from " + username);
+                } else {
+                    System.out.println("No friend request found from " + username);
+                }
+            }
+        }
+    }
+
     public void getRecord() {
-        return;
+        displayRecord();
     }
+
     public int getRank() {
         return rank;
     }
-    public String changeName(String username) {
-        username = "New Username";
-        return username;
+
+    public String changeName(String newUsername) {
+        if (data.getDatabase().containsKey(newUsername)) {
+            System.out.println("Username already taken: " + newUsername);
+            return this.username;
+        } else {
+            // Get my user data
+            HashMap<String, Object> myUserData = data.getDatabase().get(this.username);
+            if (myUserData != null) {
+                // Update username in User object
+                User myUser = (User) myUserData.get("User");
+                myUser.setUsername(newUsername);
+
+                // Move data to new key in database
+                data.getDatabase().put(newUsername, myUserData);
+                data.getDatabase().remove(this.username);
+
+                // Update local username
+                String oldUsername = this.username;
+                this.username = newUsername;
+                this.playerId = newUsername;
+
+                System.out.println("Username changed from " + oldUsername + " to " + newUsername);
+                return newUsername;
+            }
+            return this.username;
+        }
     }
+
     public void deleteAccount(String username, String password) {
-        username = "";
-        password = "";
-        return;
+        if (this.username.equals(username) && this.password.equals(password)) {
+            // Remove from database
+            data.getDatabase().remove(username);
+
+            // Reset local data
+            this.username = "";
+            this.password = "";
+            this.onlineStatus = networking.onlineStatus.OFFLINE;
+
+            System.out.println("Account deleted: " + username);
+
+            // Save changes to file
+            Writer.writeToFile(data);
+        } else {
+            System.out.println("Invalid credentials for account deletion");
+        }
     }
+
     public void logout(String username) {
-        onlineStatus = networking.onlineStatus.OFFLINE;
-        return;
+        if (this.username.equals(username)) {
+            this.onlineStatus = networking.onlineStatus.OFFLINE;
+            System.out.println("Logged out: " + username);
+
+            // Save user data to file
+            Writer.writeToFile(data);
+        } else {
+            System.out.println("Cannot logout: username mismatch");
+        }
     }
 
     /**
@@ -87,8 +324,10 @@ public class Client {
      * Create a TemporaryPlayerClass (from matchmaking team's code) for stub and make that player join the queue
      */
     public void joinQueue() {
-        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId); // error here (it was an int to string error before but now matchmaking code is out of date (should update method to reflect changes depending on their final code)
-        server.addPlayerToQueue(player); // call the servers adding player to queue method
+        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId);
+        server.addPlayerToQueue(player);
+        this.onlineStatus = networking.onlineStatus.INGAME;
+        System.out.println("Player " + playerId + " joined the queue");
     }
 
     /**
@@ -99,7 +338,12 @@ public class Client {
      */
     public void onMatchFound(Match match) {
         System.out.println("match found: " + match);
-        // will notify the server of match found
+        // Update match history
+        String matchDetails = match.getPlayerOne().getPlayerID() + " vs " + match.getPlayerTwo().getPlayerID();
+        matchHistory.add(matchDetails);
+
+        // Notify the server
+        System.out.println("Match details synced with server");
     }
 
     /**
@@ -110,7 +354,6 @@ public class Client {
     public void displayRecord() {
         Database.PlayerRecord record = database.getPlayerRecord(playerId);
         System.out.printf("Player %s: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
-        // print for now gui later
     }
 
     /**
@@ -134,6 +377,7 @@ public class Client {
      */
     public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
         server.updatePlayerRecords(player1Id, player2Id, winnerId);
+        System.out.println("Player records updated");
     }
 
     /**

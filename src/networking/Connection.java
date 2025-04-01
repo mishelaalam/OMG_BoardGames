@@ -16,21 +16,23 @@ public class Connection {
     }
 
     public String getConnectionID() {
-        return connectionID;
+        return this.connectionID;
     }
 
     public Client getStartPoint() {
-        return startPoint;
+        return this.startPoint;
     }
 
     public Client getEndPoint() {
-        return endPoint;
+        return this.endPoint;
     }
     public Boolean getLatency() {
-        return latency;
+        return this.latency;
     }
     public Integer getPing() {
-        return ping;
+        return this.ping;
     }
+
+
 
 }
