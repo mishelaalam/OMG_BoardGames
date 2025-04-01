@@ -1,6 +1,9 @@
 package networking;
-import matchmaking.eloranking.*;
 import java.util.*;
+import matchmaking.*;
+import matchmaking.eloranking.*;
+import matchmaking.leaderboard.*;
+
 
 public class Client {
     String serverIP;
@@ -10,6 +13,10 @@ public class Client {
     int rank;
     onlineStatus onlineStatus;
     ArrayList<String> matchHistory;
+    private final String playerId;
+    private final Server server;
+    private final Database database;
+
 
     //Constructors
     public Client() {
@@ -21,6 +28,13 @@ public class Client {
         this.rank = 1;
         this.onlineStatus = networking.onlineStatus.ONLINE;
     }
+
+    public Client(String playerId, Server server, Database database) {
+        this.playerId = playerId;
+        this.server = server;
+        this.database = database;
+    }
+
 
     public onlineStatus getOnlineStatus() {
         return onlineStatus;
