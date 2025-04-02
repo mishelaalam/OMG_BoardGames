@@ -46,9 +46,9 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
     @Override
     public boolean findMatch(User player, int threshold) {
         for (Match match : findingOpponentMatches) {
-            if (!match.isMatchFull() && match.getPlayerOne() != null
-                    && getDifference(player, match.getPlayerOne()) <= threshold) {
-                match.setPlayerTwo(player);
+            if (!match.isMatchFull() && match.getUser1() != null
+                    && getDifference(player, match.getUser1()) <= threshold) {
+                match.setUser2(player);
                 match.setMatchFull(true);
                 findingOpponentMatches.remove(match);
                 return true;
@@ -91,7 +91,7 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
 
     // TODO: Create a function that deletes the pending match "player" waits in while "player" searches for match again.
     public void searchAgain(User player, int threshold) {
-        findingOpponentMatches.removeIf(match -> match.getPlayerOne() == player);
+        findingOpponentMatches.removeIf(match -> match.getUser1() == player);
         boolean matchFound = findMatch(player, threshold);
         if (!matchFound && threshold < 200) {
             searchAgain(player, threshold + 10);
@@ -99,6 +99,6 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
     }
 
     public void removeMatchesWithNoPlayers() {
-        findingOpponentMatches.removeIf(match -> match.getPlayerOne() == null && match.getPlayerTwo() == null);
+        findingOpponentMatches.removeIf(match -> match.getUser1() == null && match.getUser2() == null);
     }
 }
