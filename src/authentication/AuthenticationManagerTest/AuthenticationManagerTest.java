@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class AuthenticationManagerTest {
 
@@ -28,6 +27,9 @@ class AuthenticationManagerTest {
         public void addUser(String username, List<String> userData) {
             super.addUser(username, userData);
         }
+
+        protected String getOnlineStatus(String username) { return super.getOnlineStatus(username);}
+
     }
 
     @BeforeEach
@@ -37,8 +39,8 @@ class AuthenticationManagerTest {
         failedAttempts = new HashMap<>();
 
         // Add test users
-        userDatabase.addUser("Alice", Arrays.asList("alice@email.com", "passwordAlice") );
-        userDatabase.addUser("Bob", Arrays.asList("bob@email.com", "passwordBob") );
+        userDatabase.addUser("Alice", Arrays.asList("alice@email.com", "passwordAlice", "offline") );
+        userDatabase.addUser("Bob", Arrays.asList("bob@email.com", "passwordBob", "offline") );
 
         authManager = new AuthenticationManager(userDatabase, failedAttempts);
     }
@@ -47,6 +49,7 @@ class AuthenticationManagerTest {
     void login_successful() {
         boolean result = authManager.login("Alice", "passwordAlice");
         assertTrue(result, "Login should succeed with correct credentials");
+        assertEquals("online", userDatabase.getOnlineStatus("Alice"), "User should be marked as online after login");
     }
 
     @Test
@@ -69,5 +72,17 @@ class AuthenticationManagerTest {
         authManager.login("Alice", "wrongPassword3");
 
         assertFalse(failedAttempts.containsKey("Alice"), "Failed attempts should reset after max attempts");
+    }
+
+    @Test
+    void logout_successful() {
+        authManager.login("Alice", "passwordAlice");
+        assertTrue(authManager.logout("Alice"), "Logout should succeed if user is online");
+        assertEquals("offline", userDatabase.getOnlineStatus("Alice"), "User should be marked as offline after logout");
+    }
+
+    @Test
+    void logout_failed_UserNotOnline() {
+        assertFalse(authManager.logout("Alice"), "Logout should fail if user is already offline");
     }
 }
