@@ -2,8 +2,7 @@ package authentication;
 
 import utilities.User;
 
-import static authentication.ChangeType.EMAIL;
-import static authentication.ChangeType.PASSWORD;
+import static authentication.ChangeType.*;
 
 public class ProfileManager {
 
@@ -51,11 +50,14 @@ public class ProfileManager {
         if (!exists) {
             user.setEmail(email);
             database.setUserEmail(user.getUsername(), email);
+            // Send confirmation email
+            sendConfirmationEmail(user.getUsername(), EMAIL);
             return true;
         } else {
             System.out.println("Email already exists");
             return false;
         }
+
     }
 
 
