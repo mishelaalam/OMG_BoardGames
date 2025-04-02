@@ -71,11 +71,11 @@ public class Reader {
      */
     private static ArrayList<AbstractELORanking> readAbstractELORankings(int checkersRank, int ticTacToeRank, int connect4Rank) {
         ArrayList<AbstractELORanking> rankingList = new ArrayList<>();
-        CheckersELORanking checkers = new CheckersELORanking();
+        CheckersELORanking checkers = new CheckersELORanking(); // for now this is how matchmaking stores it (probably changed by now)
         checkers.setRank(checkersRank);
-        TicTacToeELORanking ticTacToe = new TicTacToeELORanking();
+        TicTacToeELORanking ticTacToe = new TicTacToeELORanking(); // for now this is how matchmaking stores it (probably changed by now)
         ticTacToe.setRank(ticTacToeRank);
-        ConnectFourELORanking connect4 = new ConnectFourELORanking();
+        ConnectFourELORanking connect4 = new ConnectFourELORanking(); // for now this is how matchmaking stores it (probably changed by now)
         connect4.setRank(connect4Rank);
         rankingList.add(checkers);
         rankingList.add(ticTacToe);
