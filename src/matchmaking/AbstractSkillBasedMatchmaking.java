@@ -32,6 +32,10 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
         return gameType;
     }
 
+    public ArrayList<Match> getFindingOpponentMatches() {
+        return findingOpponentMatches;
+    }
+
     // The algorithm itself
 
     /**
