@@ -2,6 +2,7 @@ package game.checkers;
 
 import game.IGameLogic;
 
+import game.NullPiece;
 import game.Player;
 
 import game.Piece;
@@ -122,12 +123,13 @@ public class CheckersGameLogic implements IGameLogic {
      * @param col
      */
     public void capturePiece(int row, int col) {
-        CheckersPiece capturedPiece = (CheckersPiece) board.getPieceAt(row, col);
-        if (capturedPiece != null) {
+        Piece capturedPiece = board.getPieceAt(row, col);
+        if (!(capturedPiece instanceof NullPiece)) {
+            CheckersPiece capturedPiece1 = (CheckersPiece)capturedPiece;
             // Mark the piece as removed
-            capturedPiece.remove();
+            capturedPiece1.remove();
             // Remove from the board
-            board.setPieceAt(row, col, null);
+            board.setPieceAt(row, col, new NullPiece());
             // reset movesWithoutCapture counter
             movesWithoutCapture = 0;
         }
@@ -378,7 +380,7 @@ public class CheckersGameLogic implements IGameLogic {
         Piece jumpedPiece = board.getPieceAt(midRow, midCol);
 
         // If there is no piece in the middle, it is not a capture move.
-        if (jumpedPiece == null) {
+        if (jumpedPiece instanceof NullPiece) {
             return false;
         }
 
