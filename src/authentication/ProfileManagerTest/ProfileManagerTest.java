@@ -70,10 +70,37 @@ class ProfileManagerTest {
         assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.EMAIL));
         assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.USERNAME));
     }
-
+    
     @Test
     void sendConfirmationEmail_invalidType() {
         assertThrows(IllegalArgumentException.class, () -> profileManager.sendConfirmationEmail("test@example.com", null),
                 "Expected exception for null change type.");
+    }
+
+    @Test
+    void changeUsername_successful() {
+        assertTrue(profileManager.changeUsername(testUser, "newUsername"));
+        assertEquals("newUsername", testUser.getUsername());
+    }
+
+    @Test
+    void changeUsername_alreadyExists() {
+        database.addUser("existingUser", new ArrayList<>());
+        assertFalse(profileManager.changeUsername(testUser, "existingUser"));
+    }
+
+    @Test
+    void changeUsername_nullUsername_throwsException() {
+        assertThrows(NullPointerException.class, () -> profileManager.changeUsername(testUser, null));
+    }
+
+    @Test
+    void changeUsername_emptyUsername_throwsException() {
+        assertThrows(NullPointerException.class, () -> profileManager.changeUsername(testUser, ""));
+    }
+
+    @Test
+    void changeUsername_sameAsOldUsername() {
+        assertFalse(profileManager.changeUsername(testUser, "testUser"));
     }
 }
