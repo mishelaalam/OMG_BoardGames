@@ -12,12 +12,11 @@ package authentication;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class UserDatabaseStubTest {
     private UserDatabaseStub databaseStub;
@@ -78,5 +77,23 @@ public class UserDatabaseStubTest {
         assertEquals(expectedDatabaseStub.getDatabase(), databaseStub.getDatabase());
     }
 
+    @Test
+    void testGetUserEmailSuccess() {
+        databaseStub.addUser("test123", userData);
+        String expectedEmail = userData.getFirst();
+
+        // Assert that the expected email is equal to the actual email from the getUserEmail method
+        assertEquals(expectedEmail, databaseStub.getUserEmail("test123"));
+    }
+
+    @Test
+    void testGetUserEmailFail() {
+        databaseStub.addUser("test123", userData);
+
+        /* Assert that the email returned from the getUserEmail method is null when a non-existent username is
+        passed in as input
+         */
+        assertNull(databaseStub.getUserEmail("hello"));
+    }
 
 }
