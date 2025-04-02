@@ -103,4 +103,26 @@ class ProfileManagerTest {
     void changeUsername_sameAsOldUsername() {
         assertFalse(profileManager.changeUsername(testUser, "testUser"));
     }
+    @Test
+    void changeEmail_successful() {
+        assertTrue(profileManager.changeEmail(testUser, "newemail@example.com"));
+        assertEquals("newemail@example.com", testUser.getEmail());
+    }
+
+    @Test
+    void changeEmail_alreadyExists() {
+        database.addUser("anotherUser", Arrays.asList("existing@example.com", "password"));
+        assertFalse(profileManager.changeEmail(testUser, "existing@example.com"));
+    }
+
+    @Test
+    void changeEmail_nullOrEmpty() {
+        assertThrows(NullPointerException.class, () -> profileManager.changeEmail(testUser, null));
+        assertThrows(NullPointerException.class, () -> profileManager.changeEmail(testUser, ""));
+    }
+
+    @Test
+    void changeEmail_sameAsOldEmail() {
+        assertFalse(profileManager.changeEmail(testUser, "test@example.com"));
+    }
 }
