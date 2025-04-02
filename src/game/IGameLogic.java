@@ -8,9 +8,7 @@ public interface IGameLogic {
 
     public boolean checkDraw();
     void updateBoard();
-    void updateBoardCheckers(CheckersMove move);    // special case for checkers
-
 
     public boolean isValidMove(int row, int column);
-    boolean isValidMoveCheckers(CheckersMove move); // special case for checkers
+
 }
