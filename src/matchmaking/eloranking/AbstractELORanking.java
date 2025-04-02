@@ -15,6 +15,12 @@ public abstract class AbstractELORanking {
 
     }
 
+    /**
+     * This function will use the ELO expected score and
+     * ELO update equations to chagne the ranking of both a player and their opponent
+     * @param opponent - opponent who this player went against
+     * @param result - a win, loss, or a tie (1.0, 0.0, 0.5 respectively)
+     */
     public void newRanking(AbstractELORanking opponent, double result) {
         // elo system
         double expectedScore = 1/(1 + Math.pow(10, (opponent.getRank() - getRank())/400.0)); // Expected Score
@@ -58,5 +64,9 @@ public abstract class AbstractELORanking {
 
     public void playerTie(AbstractELORanking opponent) {
         newRanking(opponent, TIE);
+    }
+
+    public long rankDifference(AbstractELORanking opponent) {
+        return Math.abs(getRank() - opponent.getRank());
     }
 }
