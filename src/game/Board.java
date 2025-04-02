@@ -67,21 +67,14 @@ public abstract class Board {
      * given the row and column for insert, updates board as long as valid (done in other classes)
      *
      */
-    public void updateBoard(int row, int col, Player player) {
-        return;
-        /**
-         * Actual code here, cant do because no player user exists
-         *Piece piece = player.getPiece;
-         * setPieceAt(row, col, piece);
-         */
-        //idk how this calls getPieceAt
+    public void updateBoard(int row, int col) {
 
     }
 
     // overloading method for checkers move specifically?
-    public void updateBoardCheckers(CheckersMove move) {
+    //public void updateBoardCheckers(CheckersMove move) {
         // calls getPieceAt and setPieceAt
-    }
+    //}
 
     public Piece getPieceAt(int row, int column) {
         return this.grid[row][column];
