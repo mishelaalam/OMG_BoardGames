@@ -92,4 +92,12 @@ public class SkillBasedMatchmakingTest {
         assertEquals(2, ticTacToeSkillBasedMatchmaking.getFindingOpponentMatches().size());
     }
 
+    @Test
+    public void testRemovalOfEmptyMatches() {
+        TicTacToeSkillBasedMatchmaking ticTacToeSkillBasedMatchmaking = new TicTacToeSkillBasedMatchmaking(new LinkedList<>(), new ArrayList<>());
+        ticTacToeSkillBasedMatchmaking.addPlayer(null);
+        assertFalse(ticTacToeSkillBasedMatchmaking.findMatch(ticTacToeSkillBasedMatchmaking.getPlayerQueue().poll(), 100));
+        ticTacToeSkillBasedMatchmaking.removeMatchesWithNoPlayers();
+        assertEquals(0, ticTacToeSkillBasedMatchmaking.getFindingOpponentMatches().size());
+    }
 }
