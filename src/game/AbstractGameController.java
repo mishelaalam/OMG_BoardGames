@@ -25,12 +25,12 @@ public abstract class AbstractGameController {
      *
      * @param user1 First user that takes part in the game
      * @param user2 Second user that takes part in the game
-     * @param gameNo The number corresponding to the game selected
+     * @param gameType The game enum corresponding to the game selected
      * @param rows Number of rows for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
      * @param columns Number of columns for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
      */
 
-    public AbstractGameController(User user1, User user2, int gameNo, int rows, int columns) {
+    public AbstractGameController(User user1, User user2, Game gameType, int rows, int columns) {
 
         // Link the users received to two player instances
         // Randomly assign playerNum to each player
@@ -42,22 +42,22 @@ public abstract class AbstractGameController {
             this.player2 = new Player(user1, 2);
         }
 
-        initializeGame(gameNo, rows, columns);
+        initializeGame(gameType, rows, columns);
     }
 
     /**
      * Helper method to generate the gameLogic and Board instances of the game
-     * @param gameNo The game number of the selected game (Tic Tac Toe = 0, Connect4 = 1, Checkers = 2)
+     * @param gameType The game enum of the selected game (Tic Tac Toe = TICTACTOE, Connect4 = CONNECT4, Checkers = CHECKERS)
      * @param rows Number of rows for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
      * @param columns Number of columns for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
      */
 
     // TODO: CREATE THE GUI FOR THE GENERATED GAME AFTER THE CONSTRUCTOR IS CALLED (INSIDE OF THE GUI FILE)
-    private void initializeGame(int gameNo, int rows, int columns) {
-        if (gameNo == 0) {
+    private void initializeGame(Game gameType, int rows, int columns) {
+        if (gameType == Game.TICTACTOE) {
             this.board = new TicTacToeBoard(3, 3);
             this.gameLogic = new TicTacToeGameLogic((TicTacToeBoard) board);
-        } else if (gameNo == 1) {
+        } else if (gameType == Game.CONNECT4) {
             this.board = new Connect4Board(rows, columns);
             this.gameLogic = new Connect4GameLogic((Connect4Board) board);
         } else {
