@@ -224,7 +224,4 @@ public class User {
         return rankingList;
     }
 
-    public String getPassword() {
-        return password;
-    }
 }

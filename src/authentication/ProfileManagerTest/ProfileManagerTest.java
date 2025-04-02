@@ -42,7 +42,7 @@ class ProfileManagerTest {
         testUser = new User("testUser", "test@example.com", "oldPassword", "", "", -1, new ArrayList<>());
 
         // Add user before setting password to prevent NullPointerException
-        database.addUser(testUser.getUsername(), Arrays.asList(testUser.getEmail(), testUser.getPassword()));
+        database.addUser(testUser.getUsername(),Arrays.asList(testUser.getEmail(), "oldPassword" ));
         profileManager = new ProfileManager(database);
     }
 
