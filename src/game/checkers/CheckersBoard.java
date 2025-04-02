@@ -1,4 +1,9 @@
 package game.checkers;
 
-public class CheckersBoard {
+import game.Board;
+
+public class CheckersBoard extends Board {
+    public CheckersBoard(int rows, int columns) {
+        super(rows, columns);
+    }
 }

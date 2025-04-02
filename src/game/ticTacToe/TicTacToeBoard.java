@@ -1,4 +1,9 @@
 package game.ticTacToe;
 
-public class TicTacToeBoard {
+import game.Board;
+
+public class TicTacToeBoard extends Board {
+    public TicTacToeBoard(int rows, int columns) {
+        super(rows, columns);
+    }
 }
