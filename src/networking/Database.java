@@ -19,9 +19,9 @@ public class Database {
 
     // initialize the constructor for match result details
     public static class MatchResult {
-        public final String player1Id;
-        public final String player2Id;
-        public final String winnerId;
+        public final String player1Id; // will be username
+        public final String player2Id; // will be username
+        public final String winnerId; // will be username
         public final long timestamp;
 
         public MatchResult(String player1Id, String player2Id, String winnerId) {
