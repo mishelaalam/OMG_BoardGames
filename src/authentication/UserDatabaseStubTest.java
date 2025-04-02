@@ -31,6 +31,7 @@ public class UserDatabaseStubTest {
         // Add an email and password to the user data
         userData.add("hello@email.com");
         userData.add("myPassword");
+        databaseStub.addUser("test123", userData); // Use the addUser method to add a user to the database
     }
 
     @Test
@@ -43,7 +44,6 @@ public class UserDatabaseStubTest {
     void testAddUser() {
         // Manually put the user data into the database
         expectedDatabaseStub.getDatabase().put("test123", userData);
-        databaseStub.addUser("test123", userData); // Use the addUser method to add a user to the database
 
         // Assert that the expected database is equal to the actual database
         assertEquals(expectedDatabaseStub.getDatabase(), databaseStub.getDatabase());
@@ -51,13 +51,6 @@ public class UserDatabaseStubTest {
 
     @Test
     void testRemoveUserSuccess() {
-        UserDatabaseStub expectedDatabaseStub = new UserDatabaseStub(); // Create the expected database stub
-        List<String> userData = new ArrayList<>(); // Create the array of user data to add to the database
-        // Add an email and password to the user data
-        userData.add("hello@email.com");
-        userData.add("myPassword");
-        // Manually put the user data into the database
-        databaseStub.getDatabase().put("test123", userData);
         // Remove the user from the database
         databaseStub.removeUser("test123");
 
@@ -67,9 +60,9 @@ public class UserDatabaseStubTest {
 
     @Test
     void testRemoveUserFail() {
-        // Manually put the user data into the database
+        // Use the addUser method to add a user to the expected database
         expectedDatabaseStub.addUser("test123", userData);
-        databaseStub.addUser("test123", userData);
+
         // Attempt to remove a user that doesn't exist from the database
         databaseStub.removeUser("hello");
 
@@ -79,8 +72,7 @@ public class UserDatabaseStubTest {
 
     @Test
     void testGetUserEmailSuccess() {
-        databaseStub.addUser("test123", userData);
-        String expectedEmail = userData.getFirst();
+        String expectedEmail = userData.getFirst(); // Retrieve the expected email
 
         // Assert that the expected email is equal to the actual email from the getUserEmail method
         assertEquals(expectedEmail, databaseStub.getUserEmail("test123"));
@@ -88,9 +80,7 @@ public class UserDatabaseStubTest {
 
     @Test
     void testGetUserEmailFail() {
-        databaseStub.addUser("test123", userData);
-
-        /* Assert that the email returned from the getUserEmail method is null when a non-existent username is
+        /* Assert that the email returned from the getUserEmail method is null when a nonexistent username is
         passed in as input
          */
         assertNull(databaseStub.getUserEmail("hello"));
@@ -98,8 +88,7 @@ public class UserDatabaseStubTest {
 
     @Test
     void testGetUserPasswordSuccess() {
-        databaseStub.addUser("test123", userData);
-        String expectedPassword = userData.get(1);
+        String expectedPassword = userData.get(1); // Retrieve the expected password
 
         // Assert that the expected password is equal to the actual password from the getUserPassword method
         assertEquals(expectedPassword, databaseStub.getUserPassword("test123"));
@@ -107,12 +96,48 @@ public class UserDatabaseStubTest {
 
     @Test
     void testGetUserPasswordFail() {
-        databaseStub.addUser("test123", userData);
-
-        /* Assert that the password returned from the getUserPassword method is null when a non-existent username is
+        /* Assert that the password returned from the getUserPassword method is null when a nonexistent username is
         passed in as input
          */
         assertNull(databaseStub.getUserPassword("hello"));
+    }
+
+    @Test
+    void testSetUsernameSuccess() {
+        // Use the addUser method to add a user to the expected database
+        List<String> billyUserData = new ArrayList<>();
+        // Add an email and password to the user data
+        billyUserData.add("billy@email.com");
+        billyUserData.add("billyPassword");
+
+        expectedDatabaseStub.addUser("hello", userData); // Represents the expected change in username
+        databaseStub.addUser("Billy", billyUserData); // Add another entry in the test database
+        expectedDatabaseStub.addUser("Billy", billyUserData); // Add another entry in the expected database
+
+        databaseStub.setUsername("test123", "hello"); // Apply the setUsername method
+
+        // Assert that the expected and actual databases are equal after a username change was performed
+        assertEquals(expectedDatabaseStub.getDatabase(), databaseStub.getDatabase());
+    }
+
+    @Test
+    void setUsernameFail() {
+        // Use the addUser method to add a user to the expected database
+        List<String> billyUserData = new ArrayList<>();
+        // Add an email and password to the user data
+        billyUserData.add("billy@email.com");
+        billyUserData.add("billyPassword");
+
+        // Use the addUser method to add a user to the expected database
+        expectedDatabaseStub.addUser("test123", userData);
+        databaseStub.addUser("Billy", billyUserData); // Add another entry in the test database
+        expectedDatabaseStub.addUser("Billy", billyUserData); // Add another entry in the expected database
+
+        // Apply the setUsername method with a nonexistent username
+        databaseStub.setUsername("johnny", "hello");
+
+        // Assert that the expected and actual databases are equal after a username change was unsuccessful
+        assertEquals(expectedDatabaseStub.getDatabase(), databaseStub.getDatabase());
     }
 
 }
