@@ -38,7 +38,7 @@ public class EmailServiceStub {
      * @return True if the email is valid, false otherwise
      */
     protected static boolean checkValidEmail(String email) {
-        return email.contains("@");
+        return email.contains("@") && email.indexOf("@") == email.lastIndexOf("@");
     }
 
     /**
