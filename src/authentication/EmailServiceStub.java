@@ -2,22 +2,12 @@ package authentication;
 import java.util.*;
 
 public class EmailServiceStub {
-    private final Map<String, UserProfile> database;
 
-    public EmailServiceStub(Map<String, UserProfile> database) {
-        this.database = database;
-    }
+    public boolean sendEmailViaOTP(EmailOTP otp, String subject, String message) {
 
-    public boolean sendEmailUsername(String username, String subject, String message) {
 
-        // Check if their user or email exist in the database
-        UserProfile user = database.get(username);
-        if (user == null) {
-            System.out.println("User " + username + " not found");
-            return false;
-        }
+        String email = otp.getEmail();
 
-        String email = user.getEmail();
         if (email == null || email.isEmpty()) {
             System.out.println("No email address found");
             return false;

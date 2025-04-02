@@ -10,13 +10,21 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class EmailServiceStubTest {
     private EmailServiceStub emailServiceStub;
-    private Map<String, UserProfile> database;
 
     @BeforeEach
     void setUp() {
-        database = new HashMap<>();
-        database.put("Eberly", new UserProfile("Ops", "nooooooooonooooooo",
-                "aadadasadad@gmail.com"));
+        emailServiceStub = new EmailServiceStub();
+    }
+
+    @Test
+    void sendEmailViaOTPCheck(){
+        EmailServiceStub emailServiceStub = new EmailServiceStub();
+        EmailOTP otp = new EmailOTP("NOOOOOOO@ooooo.com", "Code: 114514");
+
+        String subject = "OTP Check, verify your identity";
+        String body = "Enter your OTP to continue: " + otp.getCode();
+
+        assertTrue(emailServiceStub.sendEmailViaOTP(otp, subject, body));
     }
 
     @Test
