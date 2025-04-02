@@ -66,7 +66,13 @@ public class UserDatabaseStub {
     protected boolean checkExistingEmail(String email) {
         if (email == null || email.isEmpty()) {
             throw new NullPointerException("Email cannot be null or empty.");
-        } else return database.containsValue(email); //really inefficient, consider another approach if you would like!
+        }
+        for (List<String> userData : database.values()) {
+            if (!userData.isEmpty() && userData.get(0).equals(email)) {
+                return true; // Email exists
+            }
+        }
+        return false; // Email does not exist
     }
 
     /**

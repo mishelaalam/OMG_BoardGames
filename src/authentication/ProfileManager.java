@@ -37,6 +37,7 @@ public class ProfileManager {
 
     /**
      * Changes the email address associated with a user.
+     * Assume that the user is already authenticated.
      *
      * @param user      The user whose email is to be changed.
      * @param email     The new email address.
@@ -48,7 +49,6 @@ public class ProfileManager {
     public boolean changeEmail(User user, String email) {
         boolean exists = database.checkExistingEmail(email); //throws null pointer exception if empty/null
         if (!exists) {
-            //authenticate the new email
             user.setEmail(email);
             database.setUserEmail(user.getUsername(), email);
             return true;
@@ -58,14 +58,15 @@ public class ProfileManager {
         }
     }
 
-    /**
-     * Changes the password of the specified user after authentication and validation.
-     * @param user        The user whose password is being changed.
-     * @param newPassword The new password to be set.
-     *
-     * @throws IllegalArgumentException if the user does not exist, the password is invalid,
-     *                                  or the new password is the same as the current password.
-     */
+
+            /**
+             * Changes the password of the specified user after authentication and validation.
+             * @param user        The user whose password is being changed.
+             * @param newPassword The new password to be set.
+             *
+             * @throws IllegalArgumentException if the user does not exist, the password is invalid,
+             *                                  or the new password is the same as the current password.
+             */
     public void changePassword(User user, String newPassword) {
         // Authenticate user
         String currentPw = database.getUserPassword(user.getUsername());
