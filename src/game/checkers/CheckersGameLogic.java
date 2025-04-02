@@ -273,8 +273,8 @@ public class CheckersGameLogic implements IGameLogic {
         int goalCol = move.getToColumn();
 
 
-        // first checking if destination is a white square
-        if (checkWhite(goalRow, goalCol)) {
+        // first checking if destination is a red square
+        if (checkRed(goalRow, goalCol)) {
             return false;
         }
 
@@ -282,7 +282,7 @@ public class CheckersGameLogic implements IGameLogic {
         if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
             if (board.getPieceAt(goalRow, goalCol) == null) {
                 return true;
-            } else if (board.getPieceAt(goalRow, goalCol).getOwner() == player) { // could you switch this logic to check piece colour instead of owner?
+            } else if (board.getPieceAt(goalRow, goalCol).getPlayerNum() == board.getPieceAt(originRow, originCol).getPlayerNum()) { // could you switch this logic to check piece colour instead of owner?
                 // player tries to move piece onto a position occupied by their own piece
                 return false;
             } else { // reached when goal position occupied by enemy piece
@@ -301,13 +301,13 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
     /**
-     * Helper method to check if a square on the checkerboard is white (pieces cannot be on white squares)
+     * Helper method to check if a square on the checkerboard is red (pieces cannot be on red squares)
      *
      * @param row the row of a particular square on the Checkers Board
      * @param col the col of a particular square on the Checkers Board
-     * @return True or False depending on whether the square is white or not
+     * @return True or False depending on whether the square is red or not
      */
-    public boolean checkWhite(int row, int col) {
+    public boolean checkRed(int row, int col) {
         // checking for even row, even column
         if (row % 2 == 0 && col % 2 == 0) {
             return false;
@@ -316,7 +316,7 @@ public class CheckersGameLogic implements IGameLogic {
         if (row % 2 != 0 && col % 2 != 0) {
             return false;
         }
-        // if neither, square is white
+        // if neither, square is red
         return true;
 
     }
