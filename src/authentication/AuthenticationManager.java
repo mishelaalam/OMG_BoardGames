@@ -1,5 +1,7 @@
 package authentication;
 
+import authentication.OTPGeneratorFiles.OTPGenerator;
+
 import java.util.Map;
 
 public class AuthenticationManager {
@@ -63,7 +65,8 @@ public class AuthenticationManager {
     }
 
     public void sendFailedLoginNotification(String email){
-
+        OTPGenerator generator = OTPGenerator.createInstance();
+        generator.sendOTP(email);
     }
 
 
