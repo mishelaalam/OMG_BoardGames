@@ -76,4 +76,20 @@ public class SkillBasedMatchmakingTest {
         assertEquals(0, ticTacToeSkillBasedMatchmaking.getFindingOpponentMatches().size());
     }
 
+    @Test
+    public void unsuccessfulSearchAgain() {
+        User kyler = new User("kyle", "kyle@gmail.com", "password123",
+                "kyleProfile", "server", 404, new ArrayList<>(), null);
+        User markstrom = new User("mark", "mark@gmail.com", "kayfabe", "markProfile",
+                "169.254.0.0", 153, new ArrayList<>(), null);
+        markstrom.getTicTacToeRanking().setRank(1680);
+        TicTacToeSkillBasedMatchmaking ticTacToeSkillBasedMatchmaking = new TicTacToeSkillBasedMatchmaking(new LinkedList<>(), new ArrayList<>());
+        ticTacToeSkillBasedMatchmaking.addPlayer(markstrom);
+        ticTacToeSkillBasedMatchmaking.addPlayer(kyler);
+        assertFalse(ticTacToeSkillBasedMatchmaking.findMatch(ticTacToeSkillBasedMatchmaking.getPlayerQueue().poll(), 100));
+        assertFalse(ticTacToeSkillBasedMatchmaking.findMatch(ticTacToeSkillBasedMatchmaking.getPlayerQueue().poll(), 100));
+        ticTacToeSkillBasedMatchmaking.searchAgainBaseCase(kyler);
+        assertEquals(2, ticTacToeSkillBasedMatchmaking.getFindingOpponentMatches().size());
+    }
+
 }
