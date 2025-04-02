@@ -70,7 +70,7 @@ class ProfileManagerTest {
         assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.EMAIL));
         assertDoesNotThrow(() -> profileManager.sendConfirmationEmail("test@example.com", ChangeType.USERNAME));
     }
-
+    
     @Test
     void sendConfirmationEmail_invalidType() {
         assertThrows(IllegalArgumentException.class, () -> profileManager.sendConfirmationEmail("test@example.com", null),
