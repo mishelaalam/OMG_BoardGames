@@ -1,5 +1,4 @@
 package game;
-import utilities.GameTimer;
 import utilities.User;
 
 public class OnlineGameController extends AbstractGameController {
@@ -11,7 +10,7 @@ public class OnlineGameController extends AbstractGameController {
      * @param rows The row count for the game board (customizable for connect4) 3 for tictactoe, 8 for checkers
      * @param columns The column count for the game board (customizable for connect4) 3 for tictactoe, 8 for checkers
      */
-    public OnlineGameController(User user1, User user2, Game gameType, int rows, int columns ) {
+    public OnlineGameController(User user1, User user2, GameType gameType, int rows, int columns ) {
         super(user1, user2, gameType, rows, columns);
     }
 

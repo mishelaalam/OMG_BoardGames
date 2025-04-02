@@ -30,7 +30,7 @@ public abstract class AbstractGameController {
      * @param columns Number of columns for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
      */
 
-    public AbstractGameController(User user1, User user2, Game gameType, int rows, int columns) {
+    public AbstractGameController(User user1, User user2, GameType gameType, int rows, int columns) {
 
         // Link the users received to two player instances
         // Randomly assign playerNum to each player
@@ -53,11 +53,11 @@ public abstract class AbstractGameController {
      */
 
     // TODO: CREATE THE GUI FOR THE GENERATED GAME AFTER THE CONSTRUCTOR IS CALLED (INSIDE OF THE GUI FILE)
-    private void initializeGame(Game gameType, int rows, int columns) {
-        if (gameType == Game.TICTACTOE) {
+    private void initializeGame(GameType gameType, int rows, int columns) {
+        if (gameType == GameType.TICTACTOE) {
             this.board = new TicTacToeBoard(3, 3);
             this.gameLogic = new TicTacToeGameLogic((TicTacToeBoard) board);
-        } else if (gameType == Game.CONNECT4) {
+        } else if (gameType == GameType.CONNECT4) {
             this.board = new Connect4Board(rows, columns);
             this.gameLogic = new Connect4GameLogic((Connect4Board) board);
         } else {
@@ -71,13 +71,13 @@ public abstract class AbstractGameController {
      * Returns the game that is in progress
      * @return The Game enum value equivalent to the current game
      */
-    private Game getGameInProgress() {
+    private GameType getGameInProgress() {
         if (this.gameLogic instanceof CheckersGameLogic) {
-            return Game.CHECKERS;
+            return GameType.CHECKERS;
         } else if (this.gameLogic instanceof Connect4GameLogic) {
-            return Game.CONNECT4;
+            return GameType.CONNECT4;
         }
-        return  Game.TICTACTOE;
+        return  GameType.TICTACTOE;
     }
 
     /**

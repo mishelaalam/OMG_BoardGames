@@ -11,7 +11,7 @@ public class LocalGameController extends AbstractGameController{
      * @param rows The row count for the game board (customizable for connect4) 3 for tictactoe, 8 for checkers
      * @param columns The column count for the game board (customizable for connect4) 3 for tictactoe, 8 for checkers
      */
-    public LocalGameController(User user, Game gameType, int rows, int columns) {
+    public LocalGameController(User user, GameType gameType, int rows, int columns) {
         super(user, user, gameType, rows, columns); // Links 2 players to the same user
     }
 
