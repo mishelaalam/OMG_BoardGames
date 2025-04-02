@@ -1,14 +1,11 @@
-import matchmaking.CheckersSkillBasedMatchmaking;
-import matchmaking.ConnectFourSkillBasedMatchmaking;
-import matchmaking.TicTacToeSkillBasedMatchmaking;
-import org.junit.jupiter.api.Assertions;
+package matchmaking;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import utilities.User;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.Queue;
 
 public class SkillBasedMatchmakingTest {
     @Test

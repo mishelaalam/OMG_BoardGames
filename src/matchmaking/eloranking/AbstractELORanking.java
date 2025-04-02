@@ -29,7 +29,7 @@ public abstract class AbstractELORanking {
         double opponentResult = 1 - result;
 
         double opponentES = 1/(1 + Math.pow(10, (getRank() - opponent.getRank())/400.0)); // Opponent Expected Score
-        long opponentCR = Math.round(getRank() + this.kValue * (opponentResult - opponentES));
+        long opponentCR = Math.round(opponent.getRank() + this.kValue * (opponentResult - opponentES));
 
         setChangedRanking(changedRank);
         opponent.setChangedRanking(opponentCR);
