@@ -16,15 +16,12 @@ class AuthenticationManagerTest {
     private TestUserDatabaseStub userDatabase;
 
     // Inner subclass to access protected methods
-    /* This is a bit messy, as all tests won't be in the same package as Database. I feel like there might be a
-       better way to handle this. I'll update once I come up with a cleaner way.
-     */
     static class TestUserDatabaseStub extends UserDatabaseStub {
-        public TestUserDatabaseStub() {
+        protected TestUserDatabaseStub() {
             super();
         }
 
-        public void addUser(String username, List<String> userData) {
+        protected void addUser(String username, List<String> userData) {
             super.addUser(username, userData);
         }
 
