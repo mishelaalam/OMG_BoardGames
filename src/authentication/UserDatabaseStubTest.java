@@ -96,4 +96,23 @@ public class UserDatabaseStubTest {
         assertNull(databaseStub.getUserEmail("hello"));
     }
 
+    @Test
+    void testGetUserPasswordSuccess() {
+        databaseStub.addUser("test123", userData);
+        String expectedPassword = userData.get(1);
+
+        // Assert that the expected password is equal to the actual password from the getUserPassword method
+        assertEquals(expectedPassword, databaseStub.getUserPassword("test123"));
+    }
+
+    @Test
+    void testGetUserPasswordFail() {
+        databaseStub.addUser("test123", userData);
+
+        /* Assert that the password returned from the getUserPassword method is null when a non-existent username is
+        passed in as input
+         */
+        assertNull(databaseStub.getUserPassword("hello"));
+    }
+
 }
