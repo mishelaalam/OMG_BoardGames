@@ -1,26 +1,32 @@
 package authentication;
 
+import java.util.List;
+import java.util.Map;
+
 public class UserProfile {
-    private String username;
-    private String password;
-    private String email;
 
-    public UserProfile(String username, String password, String email) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
+    /**
+     * Checks the database against the user inputted email for matching strings
+     * @param email
+     * @param database
+     * @return true if the email is already associated with another account, false if otherwise
+     */
+    private boolean checkExistingEmail(String email, Map<String, List<String>> database) {
+        if (email == null || email.isEmpty()) {
+            throw new NullPointerException("Email cannot be null or empty.");
+        } else return database.containsKey(email);
     }
 
-    public String getUsername() {
-        return username;
+    /**
+     * Checks the database against user inputted username for matching strings
+     * @param username
+     * @param database
+     * @return true if username is already being used by another account, false if otherwise
+     */
+    private boolean checkExistingUsername(String username, Map<String, List<String>> database) {
+        if (username == null || username.isEmpty()) {
+            throw new NullPointerException("Username cannot be null or empty.");
+        } else return database.containsKey(username);
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
 }
-
