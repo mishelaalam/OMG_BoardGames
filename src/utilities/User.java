@@ -28,7 +28,6 @@ public class User {
     int playerID;
 
 
-
     // Constructor
     public User(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList) {
         this.username = username;
@@ -91,9 +90,8 @@ public class User {
      * Sets the password for the player.
      *
      * @param password The new password to be set for the player.
-     *
      * @throws IllegalArgumentException if the password is less than
-     *         {@link #MAX_PASSWORD_LENGTH} characters long.
+     *                                  {@link #MAX_PASSWORD_LENGTH} characters long.
      */
     public void setPassword(String password) {
         if (password.length() >= MAX_PASSWORD_LENGTH) {
@@ -104,8 +102,11 @@ public class User {
     }
 
 
+    //authetncation UserDatabaseStub implemented this
+
     /**
      * Deletes the player's account.
+     *
      * @return true if the account was deleted, false if it failed.
      */
     public boolean deleteAccount() {
@@ -114,8 +115,8 @@ public class User {
     }
 
     // Multiplayer
-
-    /**
+//implemented log in and log out in authentication manager
+    /*    *
      * Logs the player in with the given username and password.
      *
      * @param username The username to log in with.
@@ -132,6 +133,9 @@ public class User {
             System.out.println("Login failed.");
         }
     }
+
+
+//implemented log in and log out in authentication manager
 
     /**
      * Logs the player out, disconnecting them from the server.
@@ -159,6 +163,7 @@ public class User {
 
     /**
      * Sends a friend request to the specified player.
+     *
      * @param username The username of the player to whom the friend request is sent.
      */
     public void addFriend(String username) {
