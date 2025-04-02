@@ -42,6 +42,7 @@ public class AuthenticationManager {
         String storedPassword = database.getUserPassword(username);
         if (storedPassword.equals(password)) {
             System.out.println("Login successful!");
+            database.setOnlineStatus(username, "online");
             return true;
 
         } else {
@@ -60,6 +61,14 @@ public class AuthenticationManager {
             System.out.println("Login failed!");
             return false;
         }
+    }
+
+    public boolean logout(String username) {
+        if (database.getOnlineStatus(username).equals("online")) {
+            database.setOnlineStatus(username, "offline");
+            return true;
+        }
+        return false; // user is not logged in
     }
 
     public void sendFailedLoginNotification(String email){
