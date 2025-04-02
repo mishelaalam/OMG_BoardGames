@@ -2,6 +2,7 @@ package game.checkers;
 
 import game.IGameLogic;
 
+import game.NullPiece;
 import game.Player;
 
 import game.Piece;
@@ -16,7 +17,7 @@ import java.util.ArrayList;
  */
 public class CheckersGameLogic implements IGameLogic {
 
-    CheckersBoard board = new CheckersBoard(8, 8);
+    CheckersBoard board;
 
     ArrayList<CheckersMove> Moves; // used to store move object
 
@@ -120,12 +121,12 @@ public class CheckersGameLogic implements IGameLogic {
      * @param col
      */
     public void capturePiece(int row, int col) {
-        CheckersPiece capturedPiece = (CheckersPiece) board.getPieceAt(row, col);
-        if (capturedPiece != null) {
+        Piece piece = board.getPieceAt(row, col);
+        if (piece instanceof CheckersPiece capturedPiece) {
             // Mark the piece as removed
             capturedPiece.remove();
             // Remove from the board
-            board.setPieceAt(row, col, null);
+            board.updateBoard(row, col);
             // reset movesWithoutCapture counter
             movesWithoutCapture = 0;
         }
@@ -149,7 +150,7 @@ public class CheckersGameLogic implements IGameLogic {
             for (int j = 0; j < board.getCols(); j++) {
                 Piece piece = board.getPieceAt(i, j);   // construct piece --> getPieceAt may need to call updateBoard() instead to find positions
                 // check if piece is not null and has a valid move
-                if (piece != null) {
+                if (!(piece instanceof NullPiece)) {
                     // check if piece is player 1 or player 2
                     if (piece.toString().equals("1")) {
                         player1++; // increment p1 piece count
@@ -186,7 +187,7 @@ public class CheckersGameLogic implements IGameLogic {
         CheckersMove lastMove = Moves.get(Moves.size() - 1);
 
         // check if repeatedMoves() returns true
-        if (repeatedMoves(lastMove, recentMoves) == true) { // <-- idk where lastMove should come from
+        if (repeatedMoves(lastMove, recentMoves)) { // <-- idk where lastMove should come from
             return true;
         }
 
@@ -195,9 +196,9 @@ public class CheckersGameLogic implements IGameLogic {
         for (int i = 0; i < board.getRows(); i++) {
             for (int j = 0; j < board.getCols(); j++) {
                 // if piece is not null
-                if (board.getPieceAt(i, j) != null) {
+                if (!(board.getPieceAt(i, j) instanceof NullPiece)) {
                     // if the piece is not a king
-                    if (((((CheckersPiece)board.getPieceAt(i, j)).isKing())) == false){
+                    if (!((((CheckersPiece) board.getPieceAt(i, j)).isKing()))){
                         // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
                         CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
                         CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
@@ -222,14 +223,10 @@ public class CheckersGameLogic implements IGameLogic {
         return true;   // return true if no valid move exists
     }
 
-    /**
-     * inherit from IGameLogic
-     * Method for updating the state of the board based on the most recent move
-     * NOT used for checkers
-     */
+
     @Override
     public void updateBoard() {
-
+        throw new UnsupportedOperationException("updateBoard is not used in this game.");
     }
 
 
@@ -240,7 +237,6 @@ public class CheckersGameLogic implements IGameLogic {
      * @param move the CheckersMove object containing the source and destination coordinates
      *             NOTE: isValid checking should be handled outside this method
      */
-    @Override
     public void updateBoardCheckers(CheckersMove move) {
         // call the updateBoardCheckers method in the CheckersBoard class
         board.updateBoardCheckers(move);
@@ -255,8 +251,7 @@ public class CheckersGameLogic implements IGameLogic {
      */
     @Override
     public boolean isValidMove(int row, int column){
-
-        return false;
+        throw new UnsupportedOperationException("isValidMove(int, int) is not used in this game.");
     }
     /**
      * method to check whether the moving player's chosen move is legal
@@ -264,7 +259,6 @@ public class CheckersGameLogic implements IGameLogic {
      * @return True or False depending on the legality of the move
      *          NOTE: this method is specifically for checkers other games cannot use
      */
-    @Override
     public boolean isValidMoveCheckers(CheckersMove move) {
         // init clean variables
         int originRow = move.getFromRow();
@@ -280,7 +274,7 @@ public class CheckersGameLogic implements IGameLogic {
 
         // case for valid non-capturing move to an empty spot one row ahead + one col to left or right (kings are exceptions not accounted for yet)
         if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
-            if (board.getPieceAt(goalRow, goalCol) == null) {
+            if (board.getPieceAt(goalRow, goalCol) instanceof NullPiece) {
                 return true;
             } else if (board.getPieceAt(goalRow, goalCol).getOwner() == player) { // could you switch this logic to check piece colour instead of owner?
                 // player tries to move piece onto a position occupied by their own piece
@@ -372,7 +366,7 @@ public class CheckersGameLogic implements IGameLogic {
         Piece jumpedPiece = board.getPieceAt(midRow, midCol);
 
         // If there is no piece in the middle, it is not a capture move.
-        if (jumpedPiece == null) {
+        if (jumpedPiece instanceof NullPiece) {
             return false;
         }
 
