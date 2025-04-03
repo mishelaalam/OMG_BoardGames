@@ -2,6 +2,8 @@ package game.ticTacToe;
 
 import game.IGameLogic;
 import game.Player;
+import game.*;
+
 
 public class TicTacToeGameLogic implements IGameLogic {
 
@@ -13,9 +15,9 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     @Override
     public boolean checkWin(Player player) {
-        return hasVerticalWin(player)
-        hasHorizontalWin(player)
-        hasLeftDiagonalWin(player) ||
+        return hasVerticalWin(player) ||
+                hasHorizontalWin(player) ||
+                hasLeftDiagonalWin(player) ||
                 hasRightDiagonalWin(player);
     }
 
@@ -37,7 +39,7 @@ public class TicTacToeGameLogic implements IGameLogic {
     }
 
     private boolean hasHorizontalWin(Player player) {
-        int size = board.getColumns();
+        int size = board.getCols();
         int playerNum = player.getPlayerNum();
 
         for (int row = 0; row < size; row++) {
@@ -79,7 +81,7 @@ public class TicTacToeGameLogic implements IGameLogic {
     @Override
     public boolean checkDraw() {
         int rows = board.getRows();
-        int cols = board.getColumns();
+        int cols = board.getCols();
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
@@ -98,7 +100,7 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     @Override
     public boolean isValidMove(int row, int column) {
-        if (row < 0  row >= board.getRows()  column < 0 || column >= board.getColumns()) {
+        if (row < 0 || row >= board.getRows() || column < 0 || column >= board.getCols()) {
             return false;
         }
         return board.getPiece(row, column) instanceof NullPiece;
