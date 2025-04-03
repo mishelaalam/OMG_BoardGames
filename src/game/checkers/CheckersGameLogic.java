@@ -14,7 +14,7 @@ import game.Piece;
  * It implements the IGameLogic interface.
  */
 public class CheckersGameLogic implements IGameLogic {
-    CheckersBoard board = new CheckersBoard(8, 8);
+    CheckersBoard board;
 
     /**
      * Constructs a CheckersGameLogic object with the specified board.
