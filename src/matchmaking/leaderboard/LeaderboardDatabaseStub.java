@@ -18,4 +18,12 @@ public class LeaderboardDatabaseStub {
     public AbstractELORanking getPlayerData(int playerID){
         return database.get(playerID);
     }
+
+    /**
+     * Retrieves the leaderboard database
+     * @return The database of the leaderboard
+     */
+    public Map<Integer, AbstractELORanking> getDatabase() {
+        return this.database;
+    }
 }

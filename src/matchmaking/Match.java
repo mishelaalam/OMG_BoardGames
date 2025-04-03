@@ -2,33 +2,33 @@ package matchmaking;
 import utilities.User;
 
 public class Match {
-    User playerOne;
-    User playerTwo;
+    User user1;
+    User user2;
     boolean matchFull;
     GameType gameType;
 
-    public Match(User playerOne, User playerTwo, boolean matchFull,GameType gameType) {
-        this.playerOne = playerOne;
-        this.playerTwo = playerTwo;
+    public Match(User user1, User user2, boolean matchFull, GameType gameType) {
+        this.user1 = user1;
+        this.user2 = user2;
         this.matchFull = matchFull;
         this.gameType = gameType;
     }
 
-    public User getPlayerOne() {
-        return playerOne;
+    public User getUser1() {
+        return user1;
     }
 
-    public void setPlayerOne(User playerOne) {
-        this.playerOne = playerOne;
+    public void setUser1(User user1) {
+        this.user1 = user1;
         checkAndSetFullCondition();
     }
 
-    public User getPlayerTwo() {
-        return playerTwo;
+    public User getUser2() {
+        return user2;
     }
 
-    public void setPlayerTwo(User playerTwo) {
-        this.playerTwo = playerTwo;
+    public void setUser2(User user2) {
+        this.user2 = user2;
         checkAndSetFullCondition();
     }
 
@@ -40,17 +40,17 @@ public class Match {
         this.matchFull = matchFull;
     }
 
-    public void removePlayerTwo() {
-        setPlayerTwo(null);
+    public void removeUser2() {
+        setUser2(null);
         checkAndSetFullCondition();
     }
 
-    public void removePlayerOne() {
-        setPlayerOne(null);
+    public void removeUser1() {
+        setUser1(null);
         checkAndSetFullCondition();
     }
 
     public void checkAndSetFullCondition() {
-        setMatchFull(getPlayerOne() != null && getPlayerTwo() != null);
+        setMatchFull(getUser1() != null && getUser2() != null);
     }
 }

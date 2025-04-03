@@ -1,4 +1,6 @@
 package authentication.OTPGeneratorFiles;
+import authentication.EmailServiceStub;
+
 import java.util.*;
 import java.security.SecureRandom;
 
@@ -9,11 +11,15 @@ public class OTPGenerator {
     }
 
     /**
-     * Generates a 6-digit one-time password for 2FA
+     * Generates a 5-digit one-time password for 2FA
      * @return A string representing the one time password
      */
+    public static OTPGenerator createInstance(){
+        return new OTPGenerator();
+    }
+
     protected String generateOTP() {
-        int otpLength = 6; // Defines the length of the OTP
+        int otpLength = 5; // Defines the length of the OTP
 
         // Defines the characters that can be used to generate the OTP
         String validCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -43,10 +49,11 @@ public class OTPGenerator {
         // Create email subject and body
         String subject = "Online Multiplayer Board Game Verification Code";
         String body = "Enter the following one-time password in your browser: " + otp;
-        if (!email.contains("@")) // TODO: Temporary adjustment, will be implemented by email service stub
+        if (!email.contains("@"))
+            // TODO: Temporary adjustment, will be implemented by email service stub
             return false;
         // Send the generate one-time password to the user. True if the one-time password is successfully sent, false otherwise
-        return true; //EmailServiceStub.sendEmail(email, subject, body); -> Implemented by email service stub
+        return EmailServiceStub.sendEmail(email, subject, body);
     }
 
     /**
@@ -58,3 +65,5 @@ public class OTPGenerator {
         return (Objects.equals(userInput, otp.toString()));
     }
 }
+
+

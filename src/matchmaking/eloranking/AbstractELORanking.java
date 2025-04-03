@@ -1,6 +1,7 @@
 package matchmaking.eloranking;
+import java.lang.*;
 
-public abstract class AbstractELORanking {
+public abstract class AbstractELORanking implements Comparable<AbstractELORanking> {
     private long rank;
 
     static final double WIN = 1;    // For ELO ranking calculations, use 1 for "result" argument
@@ -15,12 +16,6 @@ public abstract class AbstractELORanking {
 
     }
 
-    /**
-     * This function will use the ELO expected score and
-     * ELO update equations to chagne the ranking of both a player and their opponent
-     * @param opponent - opponent who this player went against
-     * @param result - a win, loss, or a tie (1.0, 0.0, 0.5 respectively)
-     */
     public void newRanking(AbstractELORanking opponent, double result) {
         // elo system
         double expectedScore = 1/(1 + Math.pow(10, (opponent.getRank() - getRank())/400.0)); // Expected Score
@@ -66,7 +61,18 @@ public abstract class AbstractELORanking {
         newRanking(opponent, TIE);
     }
 
-    public long rankDifference(AbstractELORanking opponent) {
-        return Math.abs(getRank() - opponent.getRank());
+    /**
+     * Compares the rank of two AbstractELORankings
+     * @param other The ELO ranking to be compared.
+     * @return 0 if ELO rankings are equal, a value less than 0 if other.rank > this.rank, and a value
+     * greater than 0 if other.rank < this.rank
+     */
+    @Override
+    public int compareTo(AbstractELORanking other) {
+        return Long.compare(this.rank, other.rank);
+    }
+
+    public void reset(){
+        setRank(1000); // feel free to change the default score
     }
 }
