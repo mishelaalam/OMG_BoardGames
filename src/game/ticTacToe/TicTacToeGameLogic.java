@@ -133,22 +133,25 @@ public class TicTacToeGameLogic implements IGameLogic {
     }
 
     /**
-     * Updates the board state. This method is optional and could be used to
-     * trigger UI refreshes if needed.
+     * Updates the board state after a move is made
+     * @param move The move that has just been made
+     * @param player The player that made the move
      */
     @Override
-    public void updateBoard() {
-        board.updateBoard();
+    public void updateBoard(Move move, Player player) {
+        TicTacToePiece piece = new TicTacToePiece(player, player.getPlayerNum());
+        board.updateBoard(move,piece);
     }
 
     /**
      * Checks if a move is valid (i.e., within bounds and on an empty cell).
-     * @param row The row index of the move.
-     * @param column The column index of the move.
+     * @param move The move made to be checked
      * @return true if the move is valid, false otherwise.
      */
     @Override
-    public boolean isValidMove(int row, int column) {
+    public boolean isValidMove(Move move) {
+        int row = move.getToRow();;
+        int column = move.getToColumn();;
         if (row < 0 || row >= board.getRows() || column < 0 || column >= board.getCols()) {
             return false; // Move is out of bounds
         }
