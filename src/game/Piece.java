@@ -18,4 +18,8 @@ public abstract class Piece {
 
         return "2";
     }
+
+    public int getPlayerNum() {
+        return 0;
+    }
 }
