@@ -10,10 +10,9 @@ public class Client {
     int port;
     String username;
     String password;
-    int rank;
+    long rank;
     onlineStatus onlineStatus;
     ArrayList<String> matchHistory;
-    private final String playerId;
     private final Server server;
     private final Database database;
     private final Data data;
@@ -29,7 +28,6 @@ public class Client {
         this.rank = 1000;
         this.onlineStatus = networking.onlineStatus.ONLINE;
 
-        this.playerId = username;
         this.server = new Server();
         this.database = new Database();
         this.data = new Data();
@@ -46,7 +44,6 @@ public class Client {
         this.rank = 1000;
         this.onlineStatus = networking.onlineStatus.OFFLINE;
 
-        this.playerId = username;
         this.server = new Server();
         this.database = new Database();
         this.data = new Data();
@@ -85,7 +82,7 @@ public class Client {
         this.port = user.getPort();
 
         // Load rankings if available
-        ArrayList<AbstractELORanking> rankings = user.getEloRankings();
+        ArrayList<AbstractELORanking> rankings = user.getRankingList();
         if (rankings != null && !rankings.isEmpty()) {
             // For simplicity, just using the first ranking in the list
             this.rank = rankings.get(0).getRank();
@@ -129,10 +126,6 @@ public class Client {
         }
     }
 
-    public void recieveInvite(String username) {
-        System.out.println("Received game invite from: " + username);
-        // Logic to handle the invite (display to user, etc.)
-    }
 
     public void addFriend(String username) {
         if (data.getDatabase().containsKey(username)) {
@@ -174,6 +167,7 @@ public class Client {
     }
 
     private void sendFriendRequest(String username) {
+        //This might only be working locally and not storing the values into the local version and not updating the database
         if (data.getDatabase().containsKey(username)) {
             HashMap<String, Object> friendUserData = data.getDatabase().get(username);
 
@@ -220,15 +214,6 @@ public class Client {
                 ArrayList<User> friendRequests = (ArrayList<User>) myUserData.get("FriendRequests");
                 ArrayList<User> friends = (ArrayList<User>) myUserData.get("Friends");
 
-                if (friendRequests == null) {
-                    friendRequests = new ArrayList<>();
-                }
-
-                if (friends == null) {
-                    friends = new ArrayList<>();
-                    myUserData.put("Friends", friends);
-                }
-
                 // Find the user in the requests list
                 User requesterUser = null;
                 for (User user : friendRequests) {
@@ -254,7 +239,7 @@ public class Client {
         displayRecord();
     }
 
-    public int getRank() {
+    public long getRank() {
         return rank;
     }
 
@@ -277,7 +262,6 @@ public class Client {
                 // Update local username
                 String oldUsername = this.username;
                 this.username = newUsername;
-                this.playerId = newUsername;
 
                 System.out.println("Username changed from " + oldUsername + " to " + newUsername);
                 return newUsername;
@@ -324,10 +308,10 @@ public class Client {
      * Create a TemporaryPlayerClass (from matchmaking team's code) for stub and make that player join the queue
      */
     public void joinQueue() {
-        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>(), playerId);
+        TemporaryPlayerClass player = new TemporaryPlayerClass(new ArrayList<>());
         server.addPlayerToQueue(player);
         this.onlineStatus = networking.onlineStatus.INGAME;
-        System.out.println("Player " + playerId + " joined the queue");
+        System.out.println("Player " + username + " joined the queue");
     }
 
     /**
@@ -339,7 +323,7 @@ public class Client {
     public void onMatchFound(Match match) {
         System.out.println("match found: " + match);
         // Update match history
-        String matchDetails = match.getPlayerOne().getPlayerID() + " vs " + match.getPlayerTwo().getPlayerID();
+        String matchDetails = match.getPlayerOne() + " vs " + match.getPlayerTwo();
         matchHistory.add(matchDetails);
 
         // Notify the server
@@ -352,8 +336,8 @@ public class Client {
      *
      */
     public void displayRecord() {
-        Database.PlayerRecord record = database.getPlayerRecord(playerId);
-        System.out.printf("Player %s: %d wins, %d losses, %d ties%n", playerId, record.wins, record.losses, record.ties);
+        Database.PlayerRecord record = database.getPlayerRecord(username);
+        System.out.printf("Player %s: %d wins, %d losses, %d ties%n", username, record.wins, record.losses, record.ties);
     }
 
     /**

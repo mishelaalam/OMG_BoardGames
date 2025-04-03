@@ -112,7 +112,7 @@ public class NetworkManager {
         HashMap<String, HashMap<String, Object>> database = data.getDatabase();
         for (String sender : database.keySet()) {
             // Handle game invite
-            endPoint.recieveInvite(sender);
+            //endPoint.recieveInvite(sender); Commented this out because idk what this does and it is erroring currently
 
             // Handle friend request
             // Assuming the data structure contains info about the type of message

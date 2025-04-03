@@ -135,12 +135,12 @@ public class Database {
     }
 
     /**
-     * @param playerId
+     * @param username
      *
      * getter for player ranking
      */
-    public AbstractELORanking getPlayerRanking(String playerId) {
-        AbstractELORanking ranking = playerData.getPlayer(playerId); // playerID is string not int but matchmaking code for now still uses int: will cause errors
+    public AbstractELORanking getPlayerRanking(String username) {
+        AbstractELORanking ranking = playerData.getPlayer(username); // playerID is string not int but matchmaking code for now still uses int: will cause errors
         System.out.print(ranking); // for testing
         return ranking;
     }
