@@ -126,7 +126,7 @@ public class CheckersGameLogic implements IGameLogic {
         Piece piece = board.getPieceAt(row, col);
         if (piece instanceof CheckersPiece capturedPiece) {
             // Mark the piece as removed
-            capturedPiece1.remove();
+            capturedPiece.remove();
             // Remove from the board
             board.updateBoard(row, col);
             // reset movesWithoutCapture counter
