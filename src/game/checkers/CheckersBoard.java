@@ -1,38 +1,42 @@
 package game.checkers;
 
 import game.Board;
+import game.NullPiece;
 import game.Piece;
+import game.Player;
+import utilities.User;
+
+import java.util.ArrayList;
 
 /**
  * Represents a specific board for a checkers game.
  */
 public class CheckersBoard extends Board {
 
-
-    private String type;
-
-
     // Constructor for CheckersBoard
     public CheckersBoard(int rows, int columns) {
         super(rows, columns);
-        this.type = "Checkers";
     }
 
 
+    @Override
+    public void updateBoard(int row, int column) {
+        setPieceAt(row, column, new NullPiece());
+    }
     /**
      * Updates the board based on a specific checkers move.
      * @param move move a CheckersMove containing the source and destination coordinates
      */
-    @Override
-    public void updateBoard(CheckersMove move) {
+    public void updateBoardCheckers(CheckersMove move) {
         int fromRow = move.getFromRow();
         int fromCol = move.getFromColumn();
         int toRow = move.getToRow();
         int toCol = move.getToColumn();
 
         Piece movingPiece = getPieceAt(fromRow, fromCol);
-        setPieceAt(fromRow, fromCol, null); // delete original
         setPieceAt(toRow, toCol, movingPiece);
+
+        updateBoard(fromRow, fromCol);
     }
 
     @Override
@@ -53,5 +57,8 @@ public class CheckersBoard extends Board {
 
 
 
-
+    // Stub for currentlyMoving at the moment
+    public Player currentlyMoving() {
+        return new Player(new User("asad", "afdda", "3234", "234", "24234", 342, new ArrayList<>()));
+    }
 }
