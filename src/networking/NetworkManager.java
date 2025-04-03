@@ -34,7 +34,7 @@ public class NetworkManager {
 
     public void sendData(Data data, Client startPoint, Client endPoint){
         if (isConnected(startPoint, endPoint)){
-            System.out.println("Sending data from " + startPoint.username + " to " + endPoint.username);
+            System.out.println("Sending data from " + startPoint.user + " to " + endPoint.user);
 
             // Find the connection
             Connection connection = null;
@@ -106,7 +106,6 @@ public class NetworkManager {
 
     private void processData(Data data, Client endPoint) {
         // Process the received data
-        System.out.println("Processing data for client: " + endPoint.username);
 
         // Check if this is an invite message
         HashMap<String, HashMap<String, Object>> database = data.getDatabase();

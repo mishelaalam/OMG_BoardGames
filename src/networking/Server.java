@@ -3,14 +3,15 @@ import java.util.*;
 import matchmaking.*;
 import matchmaking.eloranking.*;
 import matchmaking.leaderboard.*;
+import utilities.User;
 
 import javax.xml.crypto.Data;
 
 public class Server {
     private AbstractSkillBasedMatchmaking matchmakingSystem;
-    private Queue<TemporaryPlayerClass> playerQueue;
+    private Queue<User> playerQueue;
     private ArrayList<Match> activeMatches;
-    private Database database;
+    private networking.Data data;
     String ip;
     int port;
     ArrayList<String> clients;
@@ -24,6 +25,14 @@ public class Server {
         this.AllGames = new HashMap<>();
         this.playerQueue = new LinkedList<>();
         this.activeMatches = new ArrayList<>();
+    }
+    public void initializeUsers(){
+        int port = 1;
+        String newip = "testIP";
+        HashMap<String, HashMap<String, Object>> database = data.getDatabase();
+        for(String username: database.keySet()){
+            User user = new User(username, (String) database.get(username).get("Email"), (String) database.get(username).get("Password"), newip, port, (ArrayList<AbstractELORanking>) database.get(username).get("Elo"), new HashMap<String, MatchRequest>());
+        }
     }
 
     public void initServer(int port){
@@ -55,7 +64,7 @@ public class Server {
      *
      * this function is for adding the player to the queue using addPlayer method
      */
-    public void addPlayerToQueue(TemporaryPlayerClass player) {
+    public void addPlayerToQueue(User player) {
         matchmakingSystem.addPlayer(player);
         System.out.println(player.getPlayerID() + " added to matchmaking queue"); // this might have error since temporaryPlayerClass in matchmaking is out of date
         processMatchmaking();
@@ -69,7 +78,7 @@ public class Server {
      */
     private void processMatchmaking() {
         while (!playerQueue.isEmpty()) {
-            TemporaryPlayerClass player = matchmakingSystem.removePlayer();
+            User player = matchmakingSystem.removePlayer();
             boolean matchFound = matchmakingSystem.findMatch(player);
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
@@ -98,7 +107,7 @@ public class Server {
      * function to update the player record from database
      */
     public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
-        database.updatePlayerRecords(player1Id, player2Id, winnerId);
+        data.updatePlayerRecords(player1Id, player2Id, winnerId);
     }
 
     /**
@@ -117,7 +126,7 @@ public class Server {
      *
      * function to get the player record from database to be used by client
      */
-    public Database.PlayerRecord getPlayerRecord(String playerId) {
+    public networking.Data.PlayerRecord getPlayerRecord(String playerId) {
         return database.getPlayerRecord(playerId);
     }
 }
