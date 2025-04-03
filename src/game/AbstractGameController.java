@@ -2,6 +2,7 @@ package game;
 
 import game.checkers.CheckersBoard;
 import game.checkers.CheckersGameLogic;
+import game.checkers.CheckersMove;
 import game.connect4.Connect4Board;
 import game.connect4.Connect4GameLogic;
 import game.ticTacToe.TicTacToeBoard;
@@ -114,11 +115,27 @@ public abstract class AbstractGameController {
             int row = move[0];
             int column = move[1];
 
-            while (!gameLogic.isValidMove(row, column)) {
-                displayMessage("Invalid move. Try again!"); // Feedback for invalid move
-                move = getMoveFromGUI();
-                row = move[0];
-                column = move[1];
+            if (!(gameLogic instanceof CheckersGameLogic checkersGameLogic)) {
+                while (!gameLogic.isValidMove(row, column)) {
+                    displayMessage("Invalid move. Try again!"); // Feedback for invalid move
+                    move = getMoveFromGUI();
+                    row = move[0];
+                    column = move[1];
+                }
+            } else {
+                int fromRow = move[0];
+                int fromColumn = move[1];
+                int toRow = move[2];
+                int toColumn = move[3];
+                CheckersMove checkersMove= new CheckersMove(fromRow, fromColumn, toRow, toColumn);
+                while (!checkersGameLogic.isValidMove(checkersMove)) {
+                    displayMessage("Invalid move. Try again!");
+                    move = getMoveFromGUI();
+                    fromRow = move[0];
+                    fromColumn = move[1];
+                    toRow = move[2];
+                    toColumn = move[3];
+                }
             }
 
             // Make the move and update the actual board instance
