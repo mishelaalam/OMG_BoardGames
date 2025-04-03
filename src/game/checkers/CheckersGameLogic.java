@@ -194,6 +194,11 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
 
+    /**
+     * Reflects the change in position of a piece on the board after a move is made
+     * @param move The move made and is to be reflected on the board
+     * @param player The player who made the move
+     */
     public void updateBoard(Move move, Player player) {
         CheckersMove checkersMove = (CheckersMove) move;
 
