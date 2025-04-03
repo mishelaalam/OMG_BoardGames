@@ -4,14 +4,13 @@ import game.IGameLogic; // Importing interface for game logic
 import game.Player; // Importing Player class
 import game.*; // Importing all classes from the game package
 import game.Move;
-import game.Player;
 
 /**
  * TicTacToeGameLogic handles the game rules and win conditions for Tic-Tac-Toe.
  */
 public class TicTacToeGameLogic implements IGameLogic {
 
-    private TicTacToeBoard board; // The game board used to track moves
+    private final TicTacToeBoard board; // The game board used to track moves
 
     /**
      * Constructor initializes the game logic with a given board.
@@ -47,7 +46,7 @@ public class TicTacToeGameLogic implements IGameLogic {
         for (int col = 0; col < size; col++) { // Iterate over columns
             boolean win = true;
             for (int row = 0; row < size; row++) { // Check all rows in the column
-                if (board.getPiece(row, col).getPlayerNum() != playerNum) {
+                if (board.getPieceAt(row, col).getPlayerNum() != playerNum) {
                     win = false; // If any cell is not the player's, no win
                     break;
                 }
@@ -69,7 +68,7 @@ public class TicTacToeGameLogic implements IGameLogic {
         for (int row = 0; row < size; row++) { // Iterate over rows
             boolean win = true;
             for (int col = 0; col < size; col++) { // Check all columns in the row
-                if (board.getPiece(row, col).getPlayerNum() != playerNum) {
+                if (board.getPieceAt(row, col).getPlayerNum() != playerNum) {
                     win = false; // If any cell is not the player's, no win
                     break;
                 }
@@ -89,7 +88,7 @@ public class TicTacToeGameLogic implements IGameLogic {
         int playerNum = player.getPlayerNum();
 
         for (int i = 0; i < size; i++) { // Iterate diagonally from top-left to bottom-right
-            if (board.getPiece(i, i).getPlayerNum() != playerNum) {
+            if (board.getPieceAt(i, i).getPlayerNum() != playerNum) {
                 return false; // If any cell doesn't match, no win
             }
         }
@@ -106,7 +105,7 @@ public class TicTacToeGameLogic implements IGameLogic {
         int playerNum = player.getPlayerNum();
 
         for (int i = 0; i < size; i++) { // Iterate diagonally from top-right to bottom-left
-            if (board.getPiece(i, size - i - 1).getPlayerNum() != playerNum) {
+            if (board.getPieceAt(i, size - i - 1).getPlayerNum() != playerNum) {
                 return false; // If any cell doesn't match, no win
             }
         }
@@ -124,7 +123,7 @@ public class TicTacToeGameLogic implements IGameLogic {
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                if (board.getPiece(i, j) instanceof NullPiece) { // If any cell is empty, not a draw
+                if (board.getPieceAt(i, j) instanceof NullPiece) { // If any cell is empty, not a draw
                     return false;
                 }
             }
@@ -150,11 +149,11 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     @Override
     public boolean isValidMove(Move move) {
-        int row = move.getToRow();;
-        int column = move.getToColumn();;
+        int row = move.getToRow();
+        int column = move.getToColumn();
         if (row < 0 || row >= board.getRows() || column < 0 || column >= board.getCols()) {
             return false; // Move is out of bounds
         }
-        return board.getPiece(row, column) instanceof NullPiece; // Move is valid if cell is empty
+        return board.getPieceAt(row, column) instanceof NullPiece; // Move is valid if cell is empty
     }
 }

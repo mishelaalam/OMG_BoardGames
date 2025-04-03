@@ -15,18 +15,6 @@ public class TicTacToeBoard extends Board {
         this.type = "TicTacToe";
     }
 
-    public Piece getPiece(int row, int column) {
-        return getPieceAt(row, column); // calls protected method from Board
-    }
-
-    public void setPiece(int row, int column, Piece piece) {
-        setPieceAt(row, column, piece); // calls protected method from Board
-    }
-
-    public String getType() {
-        return this.type;
-    }
-
 
 
 }
