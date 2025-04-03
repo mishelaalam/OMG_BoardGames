@@ -107,39 +107,20 @@ public abstract class AbstractGameController {
             startTimerForCurrentPlayer(currentPlayer);
 
             // Get input from GUI get row, and column?
-            int[] move = getMoveFromGUI();
+            Move move = getMoveFromGUI();
             while (move == null) {
                 move = getMoveFromGUI(); // If no move is provided, wait for input
             }
 
-            int row = move[0];
-            int column = move[1];
 
-            if (!(gameLogic instanceof CheckersGameLogic checkersGameLogic)) {
-                while (!gameLogic.isValidMove(row, column)) {
-                    displayMessage("Invalid move. Try again!"); // Feedback for invalid move
-                    move = getMoveFromGUI();
-                    row = move[0];
-                    column = move[1];
-                }
-            } else {
-                int fromRow = move[0];
-                int fromColumn = move[1];
-                int toRow = move[2];
-                int toColumn = move[3];
-                CheckersMove checkersMove= new CheckersMove(fromRow, fromColumn, toRow, toColumn);
-                while (!checkersGameLogic.isValidMove(checkersMove)) {
-                    displayMessage("Invalid move. Try again!");
-                    move = getMoveFromGUI();
-                    fromRow = move[0];
-                    fromColumn = move[1];
-                    toRow = move[2];
-                    toColumn = move[3];
-                }
+            while (!gameLogic.isValidMove(move)) {
+                displayMessage("Invalid move. Try again!"); // Feedback for invalid move
+                move = getMoveFromGUI();
             }
 
+
             // Make the move and update the actual board instance
-            gameLogic.updateBoard();
+            gameLogic.updateBoard(move, currentPlayer);
 
             // Update the board on the GUI
             updateGameGUI();
@@ -188,8 +169,8 @@ public abstract class AbstractGameController {
      * Helper method to get new move from GUI PLACEHOLDER FOR NOW
      * @return The coordinates of the new move
      */
-    public int[] getMoveFromGUI() {
-        return new int[]{0,0}; // placeholder
+    public Move getMoveFromGUI() {
+        return new Move(2,2);// placeholder
         // TODO: implement how to reject inputs from the wrong player?
     }
 
