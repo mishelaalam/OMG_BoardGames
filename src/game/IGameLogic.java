@@ -6,8 +6,8 @@ public interface IGameLogic {
 
     public boolean checkDraw();
 
-    public void updateBoard();
+    public void updateBoard(Move move, Player player);
 
-    public boolean isValidMove(int row, int column);
+    public boolean isValidMove(Move move);
 
 }
