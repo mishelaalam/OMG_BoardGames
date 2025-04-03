@@ -163,23 +163,23 @@ public class Connect4GameLogic implements IGameLogic {
     }
 
     @Override
-    public void updateBoard() {
-
+    public void updateBoard(Move move, Player player) {
+        board.updateBoard(move, new Connect4Piece(player, player.getPlayerNum()));
     }
 
-    /**
-     * Creates a new piece in the column selected by the user
-     * And then calls updateBoard
-     *
-     * @param column
-     * @param Connect4Piece
-     */
-    public void placePiece(int rowIndex, int column, Piece Connect4Piece, Piece[][] board) {
-        if (isValidMove(rowIndex, column) && findFirstEmptySpace(board, column) > -1) {
-            board[rowIndex][column] = Connect4Piece;
-            updateBoard();
-        }
-    }
+//    /**
+//     * Creates a new piece in the column selected by the user
+//     * And then calls updateBoard
+//     *
+//     * @param column
+//     * @param Connect4Piece
+//     */
+//    public void placePiece(int rowIndex, int column, Piece Connect4Piece, Piece[][] board) {
+//        if (isValidMove(rowIndex, column) && findFirstEmptySpace(board, column) > -1) {
+//            board[rowIndex][column] = Connect4Piece;
+//            updateBoard();
+//        }
+//    }
 
     /**
      * Searches the column the user has selected to find the null value at the bottom-most index
@@ -204,12 +204,14 @@ public class Connect4GameLogic implements IGameLogic {
 
     /**
      * Check if the desired tile is an empty spot by checking if the piece at that coordinates is a NullPiece
-     * @param row The row of the desired move
-     * @param column The column of the desired move
+     * @param move The move made by the user
      * @return True if it is a valid move, False otherwise
      */
     @Override
-    public boolean isValidMove(int row, int column) {
+    public boolean isValidMove(Move move) {
+        int row = move.getToRow();
+        int column = move.getToColumn();
+
         Piece piece = board.getPieceAt(row, column);
         return piece instanceof NullPiece;
     }
