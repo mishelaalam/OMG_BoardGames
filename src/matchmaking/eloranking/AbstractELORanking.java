@@ -61,6 +61,10 @@ public abstract class AbstractELORanking implements Comparable<AbstractELORankin
         newRanking(opponent, TIE);
     }
 
+    public long rankDifference(AbstractELORanking opponent) {
+        return Math.abs(getRank() - opponent.getRank());
+    }
+
     /**
      * Compares the rank of two AbstractELORankings
      * @param other The ELO ranking to be compared.

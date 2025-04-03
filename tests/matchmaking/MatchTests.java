@@ -14,9 +14,9 @@ public class MatchTests {
                 "kyleProfile", "server", 404, new ArrayList<>(), null);
         User rick = new User("rick", "rickroll@gmail.com", "nevergonnagiveyouup",
                 "rickProfile", "server2", 242, new ArrayList<>(), null);
-        match.setPlayerOne(kyle);
+        match.setUser1(kyle);
         assertFalse(match.isMatchFull());
-        match.setPlayerTwo(rick);
+        match.setUser2(rick);
         assertTrue(match.isMatchFull());
     }
 }
