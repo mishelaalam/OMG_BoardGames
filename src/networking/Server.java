@@ -77,9 +77,11 @@ public class Server {
      * function to process the queue (based heavily from abstract matchmaking class)
      */
     private void processMatchmaking() {
+        int threshold = 100; // can be changed (just thought 100 is a good starting point)
         while (!playerQueue.isEmpty()) {
             User player = matchmakingSystem.removePlayer();
-            boolean matchFound = matchmakingSystem.findMatch(player);
+            boolean matchFound = matchmakingSystem.findMatch(player, threshold);
+
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
                 System.out.println(latestMatch.getUser1().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
