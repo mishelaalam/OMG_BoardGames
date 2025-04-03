@@ -136,7 +136,7 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     @Override
     public void updateBoard() {
-        // Optional implementation for UI updates
+        board.updateBoard();
     }
 
     /**
