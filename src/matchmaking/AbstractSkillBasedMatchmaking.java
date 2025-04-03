@@ -53,7 +53,6 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
             if (!match.isMatchFull() && match.getPlayerOne() != null
                     && getDifference(player, match.getPlayerOne()) <= threshold) {
                 match.setPlayerTwo(player);
-                match.setMatchFull(true);
                 findingOpponentMatches.remove(match);
                 return true;
             }

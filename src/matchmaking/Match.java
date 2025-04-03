@@ -20,6 +20,7 @@ public class Match {
 
     public void setPlayerOne(User playerOne) {
         this.playerOne = playerOne;
+        checkAndSetFullCondition();
     }
 
     public User getPlayerTwo() {
@@ -28,6 +29,7 @@ public class Match {
 
     public void setPlayerTwo(User playerTwo) {
         this.playerTwo = playerTwo;
+        checkAndSetFullCondition();
     }
 
     public boolean isMatchFull() {
@@ -40,13 +42,15 @@ public class Match {
 
     public void removePlayerTwo() {
         setPlayerTwo(null);
+        checkAndSetFullCondition();
     }
 
     public void removePlayerOne() {
         setPlayerOne(null);
+        checkAndSetFullCondition();
     }
 
-    public void checkIfFull() {
+    public void checkAndSetFullCondition() {
         setMatchFull(getPlayerOne() != null && getPlayerTwo() != null);
     }
 }
