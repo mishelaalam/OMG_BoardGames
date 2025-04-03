@@ -13,7 +13,7 @@ public class OTPGenerator {
      * @return A string representing the one time password
      */
     protected String generateOTP() {
-        int otpLength = 6; // Defines the length of the OTP
+        int otpLength = 5; // Defines the length of the OTP
 
         // Defines the characters that can be used to generate the OTP
         String validCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
