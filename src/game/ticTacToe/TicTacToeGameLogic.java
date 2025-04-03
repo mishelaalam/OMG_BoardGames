@@ -22,9 +22,14 @@ public class TicTacToeGameLogic implements IGameLogic {
         return false;
     }
 
+    /**
+     * Reflects the change in the board after a piece is placed on the GUI board
+     * @param move The move made and is to be reflected on the board
+     * @param player The player who made the move
+     */
     @Override
     public void updateBoard(Move move, Player player) {
-
+        board.updateBoard(move, new TicTacToePiece(player, player.getPlayerNum()));
     }
 
     @Override
