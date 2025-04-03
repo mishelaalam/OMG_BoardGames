@@ -21,8 +21,8 @@ public class LocalGameController extends AbstractGameController{
     }
 
     @Override
-    public int[] getMoveFromGUI() {
-        return new int[]{1, 1};
+    public Move getMoveFromGUI() {
+        return new Move(3,43);
     }
 
     @Override
