@@ -82,8 +82,8 @@ public class Server {
             boolean matchFound = matchmakingSystem.findMatch(player);
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
-                System.out.println(latestMatch.getPlayerOne().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
-                        " vs " + latestMatch.getPlayerTwo().getPlayerID()); // this might have error since temporaryPlayerClass in matchmaking is out of date
+                System.out.println(latestMatch.getUser1().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
+                        " vs " + latestMatch.getUser2().getPlayerID()); // this might have error since temporaryPlayerClass in matchmaking is out of date
             }
         }
     }
@@ -95,7 +95,7 @@ public class Server {
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
     public List<String> getTopPlayers(String gameType) {
-        return database.getTopPlayers(gameType);
+        return data.getTopPlayers(gameType); // do we need this we think?
     }
 
     /**
