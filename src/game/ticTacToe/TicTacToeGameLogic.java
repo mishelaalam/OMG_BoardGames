@@ -5,106 +5,102 @@ import game.Player;
 
 public class TicTacToeGameLogic implements IGameLogic {
 
-    TicTacToeBoard board = new TicTacToeBoard;
+    private TicTacToeBoard board;
 
     public TicTacToeGameLogic(TicTacToeBoard board) {
-
+        this.board = board;
     }
+
     @Override
-    private static boolean CheckWin(Player player) {
-        // Check for horizontal wins
-        for (int i = 0; i < 3; i++) {
-            if (isRowWin(i)) {
-                return true;
+    public boolean checkWin(Player player) {
+        return hasVerticalWin(player)
+        hasHorizontalWin(player)
+        hasLeftDiagonalWin(player) ||
+                hasRightDiagonalWin(player);
+    }
+
+    private boolean hasVerticalWin(Player player) {
+        int size = board.getRows();
+        int playerNum = player.getPlayerNum();
+
+        for (int col = 0; col < size; col++) {
+            boolean win = true;
+            for (int row = 0; row < size; row++) {
+                if (board.getPiece(row, col).getPlayerNum() != playerNum) {
+                    win = false;
+                    break;
+                }
             }
+            if (win) return true;
         }
-
-        // Checking for any vertical wins
-        for (int i = 0; i < 3; i++) {
-            if (isColWin(i)) {
-                return true;
-            }
-        }
-
-        // Checking for any diagonal wins
-        if (isDiag1Win() || isDiag2Win()) {
-            return true;
-        }
-
-        // If none of the above checks passed, there is no winner
         return false;
     }
 
-    // Check if the given row has a winning combination
-    private static boolean isRowWin(int row) {
-    if (board[row][0] == ' ') {
-        return false; // If the first cell of the row is empty, no win is possible IN THE ROW
-    }
-    
-    for (int col = 1; col < board[row].length; col++) {
-        if (board[row][col] != board[row][col - 1]) {
-            return false; // If any element in the row is different, return false
+    private boolean hasHorizontalWin(Player player) {
+        int size = board.getColumns();
+        int playerNum = player.getPlayerNum();
+
+        for (int row = 0; row < size; row++) {
+            boolean win = true;
+            for (int col = 0; col < size; col++) {
+                if (board.getPiece(row, col).getPlayerNum() != playerNum) {
+                    win = false;
+                    break;
+                }
+            }
+            if (win) return true;
         }
+        return false;
     }
-    return true; // All elements in the row are the same
-    }
+    private boolean hasLeftDiagonalWin(Player player) {
+        int size = board.getRows();
+        int playerNum = player.getPlayerNum();
 
-    // Check if the given column has a winning combination
-    private static boolean isColWin(int col) {
-    char first = board[0][col];
-    if (first = '') return false;
-
-    for (int row = 1; row < board.length; row++) {
-        if (board[row][col] != first) {
-            return false;
+        for (int i = 0; i < size; i++) {
+            if (board.getPiece(i, i).getPlayerNum() != playerNum) {
+                return false;
+            }
         }
+        return true;
     }
-    return true;
 
+    private boolean hasRightDiagonalWin(Player player) {
+        int size = board.getRows();
+        int playerNum = player.getPlayerNum();
 
-    // Check if the first diagonal has a winning combination
-    private static boolean isDiag1Win() {
-    char first = board[0][0];
-    if (first == ' ') return false;
-
-    for (int i = 1; i < board.length; i++) {
-        if (board[i][i] != first) {
-            return false;
+        for (int i = 0; i < size; i++) {
+            if (board.getPiece(i, size - i - 1).getPlayerNum() != playerNum) {
+                return false;
+            }
         }
+        return true;
     }
-    return true;
-}
-
-    // Check if the second diagonal has a winning combination
-    private static boolean isDiag2Win() {
-    int n = board.length;
-    char first = board[0][n - 1];
-    if (first == ' ') return false;
-
-    for (int i = 1; i < n; i++) {
-        if (board[i][n - 1 - i] != first) {
-            return false;
-        }
-    }
-    return true;
-}
 
     @Override
     public boolean checkDraw() {
-        for (int i = 0; i < SIZE; i++) {
-            for (int j = 0; j < SIZE; j++) {
-                if (board[i][j] == ' ') {
+        int rows = board.getRows();
+        int cols = board.getColumns();
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (board.getPiece(i, j) instanceof NullPiece) {
                     return false;
                 }
             }
         }
         return true;
-    Override
-    public void updateBoard();
+    }
+
+    @Override
+    public void updateBoard() {
+        // Optional implementation if you need to trigger visuals or refresh logic
+    }
 
     @Override
     public boolean isValidMove(int row, int column) {
-        return row >= 0 && row < SIZE && column >= 0 && column < SIZE && board[row][column] == ' ';
+        if (row < 0  row >= board.getRows()  column < 0 || column >= board.getColumns()) {
+            return false;
+        }
+        return board.getPiece(row, column) instanceof NullPiece;
     }
-
 }
