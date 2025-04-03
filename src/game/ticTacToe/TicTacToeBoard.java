@@ -2,44 +2,31 @@ package game.ticTacToe;
 
 import game.Board;
 import game.Piece;
+import game.Player;
 import game.NullPiece;
 
 
 public class TicTacToeBoard extends Board {
 
-    private String type;
+    private final String type;
 
     public TicTacToeBoard(int rows, int columns) {
-        super(rows, columns);
+        super(rows, columns); // super handles NullPiece population
         this.type = "TicTacToe";
     }
 
+    public Piece getPiece(int row, int column) {
+        return getPieceAt(row, column); // calls protected method from Board
+    }
+
+    public void setPiece(int row, int column, Piece piece) {
+        setPieceAt(row, column, piece); // calls protected method from Board
+    }
+
     public String getType() {
-        return type;
+        return this.type;
     }
 
-    public void updateBoard(int row, int column, Piece piece) {
-//maybe?
-        if (!(getPieceAt(row, column) instanceof NullPiece)) {
-            throw new IllegalStateException("Cell is already occupied.");
-        }
-        setPieceAt(row, column, piece);
-    }
-
-    @Override
-    public int getRows(){
-        return super.getRows();
-    }
-
-    @Override
-    public int getCols(){
-        return super.getCols();
-    }
-
-    @Override
-    public String toString() {
-        return super.toString();
-    }
 
 
 }
