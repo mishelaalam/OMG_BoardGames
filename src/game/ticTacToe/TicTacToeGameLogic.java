@@ -1,18 +1,30 @@
-package game.ticTacToe;
+package game.ticTacToe; // Package declaration for Tic-Tac-Toe game logic
 
-import game.IGameLogic;
-import game.Player;
-import game.*;
+import game.IGameLogic; // Importing interface for game logic
+import game.Player; // Importing Player class
+import game.*; // Importing all classes from the game package
 
-
+/**
+ * TicTacToeGameLogic handles the game rules and win conditions for Tic-Tac-Toe.
+ */
 public class TicTacToeGameLogic implements IGameLogic {
 
-    private TicTacToeBoard board;
+    private TicTacToeBoard board; // The game board used to track moves
 
+    /**
+     * Constructor initializes the game logic with a given board.
+     * @param board The Tic-Tac-Toe board.
+     */
     public TicTacToeGameLogic(TicTacToeBoard board) {
         this.board = board;
     }
 
+    /**
+     * Checks if a given player has won the game.
+     * A win occurs if the player has a full row, column, or diagonal.
+     * @param player The player to check.
+     * @return true if the player has won, false otherwise.
+     */
     @Override
     public boolean checkWin(Player player) {
         return hasVerticalWin(player) ||
@@ -21,63 +33,88 @@ public class TicTacToeGameLogic implements IGameLogic {
                 hasRightDiagonalWin(player);
     }
 
+    /**
+     * Checks if the player has won by completing a vertical column.
+     * @param player The player to check.
+     * @return true if the player has a vertical win, false otherwise.
+     */
     private boolean hasVerticalWin(Player player) {
-        int size = board.getRows();
+        int size = board.getRows(); // Board size (assumed square board)
         int playerNum = player.getPlayerNum();
 
-        for (int col = 0; col < size; col++) {
+        for (int col = 0; col < size; col++) { // Iterate over columns
             boolean win = true;
-            for (int row = 0; row < size; row++) {
+            for (int row = 0; row < size; row++) { // Check all rows in the column
                 if (board.getPiece(row, col).getPlayerNum() != playerNum) {
-                    win = false;
+                    win = false; // If any cell is not the player's, no win
                     break;
                 }
             }
-            if (win) return true;
+            if (win) return true; // If a full column matches, return true
         }
-        return false;
+        return false; // No vertical win found
     }
 
+    /**
+     * Checks if the player has won by completing a horizontal row.
+     * @param player The player to check.
+     * @return true if the player has a horizontal win, false otherwise.
+     */
     private boolean hasHorizontalWin(Player player) {
-        int size = board.getCols();
+        int size = board.getCols(); // Board size
         int playerNum = player.getPlayerNum();
 
-        for (int row = 0; row < size; row++) {
+        for (int row = 0; row < size; row++) { // Iterate over rows
             boolean win = true;
-            for (int col = 0; col < size; col++) {
+            for (int col = 0; col < size; col++) { // Check all columns in the row
                 if (board.getPiece(row, col).getPlayerNum() != playerNum) {
-                    win = false;
+                    win = false; // If any cell is not the player's, no win
                     break;
                 }
             }
-            if (win) return true;
+            if (win) return true; // If a full row matches, return true
         }
-        return false;
+        return false; // No horizontal win found
     }
+
+    /**
+     * Checks if the player has won by completing the left diagonal (\ direction).
+     * @param player The player to check.
+     * @return true if the player has a left diagonal win, false otherwise.
+     */
     private boolean hasLeftDiagonalWin(Player player) {
-        int size = board.getRows();
+        int size = board.getRows(); // Board size
         int playerNum = player.getPlayerNum();
 
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) { // Iterate diagonally from top-left to bottom-right
             if (board.getPiece(i, i).getPlayerNum() != playerNum) {
-                return false;
+                return false; // If any cell doesn't match, no win
             }
         }
-        return true;
+        return true; // If all diagonal cells match, return true
     }
 
+    /**
+     * Checks if the player has won by completing the right diagonal (/ direction).
+     * @param player The player to check.
+     * @return true if the player has a right diagonal win, false otherwise.
+     */
     private boolean hasRightDiagonalWin(Player player) {
-        int size = board.getRows();
+        int size = board.getRows(); // Board size
         int playerNum = player.getPlayerNum();
 
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) { // Iterate diagonally from top-right to bottom-left
             if (board.getPiece(i, size - i - 1).getPlayerNum() != playerNum) {
-                return false;
+                return false; // If any cell doesn't match, no win
             }
         }
-        return true;
+        return true; // If all diagonal cells match, return true
     }
 
+    /**
+     * Checks if the game is a draw (i.e., no empty cells and no winner).
+     * @return true if the game is a draw, false otherwise.
+     */
     @Override
     public boolean checkDraw() {
         int rows = board.getRows();
@@ -85,24 +122,34 @@ public class TicTacToeGameLogic implements IGameLogic {
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                if (board.getPiece(i, j) instanceof NullPiece) {
+                if (board.getPiece(i, j) instanceof NullPiece) { // If any cell is empty, not a draw
                     return false;
                 }
             }
         }
-        return true;
+        return true; // If no empty cells are found, it's a draw
     }
 
+    /**
+     * Updates the board state. This method is optional and could be used to
+     * trigger UI refreshes if needed.
+     */
     @Override
     public void updateBoard() {
-        // Optional implementation if you need to trigger visuals or refresh logic
+        // Optional implementation for UI updates
     }
 
+    /**
+     * Checks if a move is valid (i.e., within bounds and on an empty cell).
+     * @param row The row index of the move.
+     * @param column The column index of the move.
+     * @return true if the move is valid, false otherwise.
+     */
     @Override
     public boolean isValidMove(int row, int column) {
         if (row < 0 || row >= board.getRows() || column < 0 || column >= board.getCols()) {
-            return false;
+            return false; // Move is out of bounds
         }
-        return board.getPiece(row, column) instanceof NullPiece;
+        return board.getPiece(row, column) instanceof NullPiece; // Move is valid if cell is empty
     }
 }
