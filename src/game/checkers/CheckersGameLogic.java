@@ -6,6 +6,8 @@ import game.NullPiece;
 import game.Player;
 
 import game.Piece;
+import matchmaking.eloranking.AbstractELORanking;
+import utilities.User;
 
 import java.util.ArrayList;
 
@@ -124,7 +126,7 @@ public class CheckersGameLogic implements IGameLogic {
         Piece piece = board.getPieceAt(row, col);
         if (piece instanceof CheckersPiece capturedPiece) {
             // Mark the piece as removed
-            capturedPiece.remove();
+            capturedPiece1.remove();
             // Remove from the board
             board.updateBoard(row, col);
             // reset movesWithoutCapture counter
@@ -284,7 +286,13 @@ public class CheckersGameLogic implements IGameLogic {
                 CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
                 if (isValidMoveCheckers(potentialMove1) || isValidMoveCheckers(potentialMove2)) {
                     // if a capture is valid, player is forced to move to a valid position after moving their piece onto the captured one.
-                    board.currentlyMoving().setTurn(true); //placeholder name for getting currently moving player: currentlyMoving() returns the player who is currently moving
+                    if(board.getPieceAt(originRow,originCol).getPlayerNum() == 1){
+                        player1.setTurn(true);
+                        player2.setTurn(false);
+                    }else if(board.getPieceAt(originRow,originCol).getPlayerNum() == 2){
+                        player2.setTurn(true);
+                        player1.setTurn(false);
+                    }
                 } else {
                     // no successive valid moves available, capture is impossible
                     return false;
