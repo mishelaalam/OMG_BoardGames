@@ -49,8 +49,9 @@ public class CheckersGameLogic implements IGameLogic {
 
     /**
      * makeMove method
-     *      to make a move
-     * @param move object instance of move being made
+     * to make a move
+     *
+     * @param move   object instance of move being made
      * @param player object instance of player making the move
      */
     public void makeMove(CheckersMove move, Player player) {
@@ -64,7 +65,7 @@ public class CheckersGameLogic implements IGameLogic {
             capturePiece(move.getToRow(), move.getToColumn());
         }
         // check if the move will promote a piece to a king
-            // if the move will promote then call CheckersPiece.promote()
+        // if the move will promote then call CheckersPiece.promote()
         if (move.getToRow() == 0 || move.getToRow() == 7) {
             // get the piece at the destination
             CheckersPiece piece = (CheckersPiece) board.getPieceAt(move.getToRow(), move.getToColumn());
@@ -90,7 +91,7 @@ public class CheckersGameLogic implements IGameLogic {
         if (checkCaptureIsAvailable(move)) {
             // make capture
             capturePiece(move.getToRow(), move.getToColumn());
-        }else{
+        } else {
             // increment the movesWithoutCapture counter
             movesWithoutCapture++;
         }
@@ -103,9 +104,9 @@ public class CheckersGameLogic implements IGameLogic {
 
     /**
      * endGame method
-     *       to end the game
-     *  when called, sets the endGame flag to true
-     *  prints "Game Over" <-- print message can be removed if its being handled in Controller
+     * to end the game
+     * when called, sets the endGame flag to true
+     * prints "Game Over" <-- print message can be removed if its being handled in Controller
      */
     private void endGame() {
         // end the game
@@ -124,8 +125,11 @@ public class CheckersGameLogic implements IGameLogic {
         if (piece instanceof CheckersPiece capturedPiece) {
             // Mark the piece as removed
             capturedPiece.remove();
+
             // Remove from the board
-            board.updateBoard(row, col);
+            CheckersMove checkersMove = new CheckersMove(row, col, row, col);
+            board.updateBoard(checkersMove, new NullPiece());
+
             // reset movesWithoutCapture counter
             movesWithoutCapture = 0;
         }
@@ -197,7 +201,7 @@ public class CheckersGameLogic implements IGameLogic {
                 // if piece is not null
                 if (!(board.getPieceAt(i, j) instanceof NullPiece)) {
                     // if the piece is not a king
-                    if (!((((CheckersPiece) board.getPieceAt(i, j)).isKing()))){
+                    if (!((((CheckersPiece) board.getPieceAt(i, j)).isKing()))) {
                         // construct every possible move for that piece (checkers only move diagonally forward, kings move diagonally in all directions)
                         CheckersMove moveForwardRight = new CheckersMove(i, j, i + 1, j + 1);
                         CheckersMove moveForwardLeft = new CheckersMove(i, j, i + 1, j - 1);
@@ -212,7 +216,7 @@ public class CheckersGameLogic implements IGameLogic {
                         CheckersMove moveBackwardRight = new CheckersMove(i, j, i - 1, j + 1);
                         CheckersMove moveBackwardLeft = new CheckersMove(i, j, i - 1, j - 1);
                         // check if move is valid
-                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight) || isValidMoveCheckers(moveBackwardLeft) || isValidMoveCheckers(moveBackwardRight)) {
+                        if (isValidMove(moveForwardLeft) || isValidMove(moveForwardRight) || isValidMove(moveBackwardLeft) || isValidMove(moveBackwardRight)) {
                             return false;
                         }
                     }
@@ -231,10 +235,10 @@ public class CheckersGameLogic implements IGameLogic {
         int goalRow = move.getToRow();
         int goalCol = move.getToColumn();
 
-        }
+    }
 
 
-        @Override
+    @Override
     public boolean isValidMove(Move move) {
         CheckersMove checkersMove = (CheckersMove) move;
         int originRow = checkersMove.getFromRow();
@@ -260,10 +264,10 @@ public class CheckersGameLogic implements IGameLogic {
                 CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
                 if (isValidMove(potentialMove1) || isValidMove(potentialMove2)) {
                     // if a capture is valid, player is forced to move to a valid position after moving their piece onto the captured one.
-                    if(board.getPieceAt(originRow,originCol).getPlayerNum() == 1){
+                    if (board.getPieceAt(originRow, originCol).getPlayerNum() == 1) {
                         player1.setTurn(true);
                         player2.setTurn(false);
-                    }else if(board.getPieceAt(originRow,originCol).getPlayerNum() == 2){
+                    } else if (board.getPieceAt(originRow, originCol).getPlayerNum() == 2) {
                         player2.setTurn(true);
                         player1.setTurn(false);
                     }
@@ -279,7 +283,8 @@ public class CheckersGameLogic implements IGameLogic {
 
     /**
      * Reflects the change in position of a piece on the board after a move is made
-     * @param move The move made and is to be reflected on the board
+     *
+     * @param move   The move made and is to be reflected on the board
      * @param player The player who made the move
      */
     public void updateBoard(Move move, Player player) {
@@ -316,7 +321,6 @@ public class CheckersGameLogic implements IGameLogic {
     }
 
 
-
     /**
      * repeatedMoves
      * a method to check if the same board position has occured 3 times
@@ -345,6 +349,7 @@ public class CheckersGameLogic implements IGameLogic {
 
     /**
      * Checks if the given move is a valid capture move.
+     *
      * @param move the CheckersMove to check for capture availability.
      * @return true if the move results in a capture; false otherwise.
      */
