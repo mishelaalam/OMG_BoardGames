@@ -1,6 +1,5 @@
 package game;
 
-import game.checkers.CheckersMove;
 
 public abstract class Board {
     private final int rows; // Number of rows for the board
@@ -44,9 +43,6 @@ public abstract class Board {
      * set grid
      *
      */
-    public void setGrid(Piece[][] grid1){
-        grid = grid1;
-    }
 
     @Override
     /**
@@ -67,14 +63,10 @@ public abstract class Board {
      * given the row and column for insert, updates board as long as valid (done in other classes)
      *
      */
-    public void updateBoard(int row, int col, Piece piece) {
-         setPieceAt(row, col, piece);
+    public void updateBoard(Move move, Piece piece) {
+        setPieceAt(move.getToRow(), move.getToColumn(), piece);
     }
 
-    // overloading method for checkers move specifically?
-    public void updateBoard(CheckersMove move) {
-        // calls getPieceAt and setPieceAt
-    }
 
     public Piece getPieceAt(int row, int column) {
         return this.grid[row][column];
