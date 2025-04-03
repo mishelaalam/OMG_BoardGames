@@ -9,7 +9,7 @@ public class OTPGenerator {
     }
 
     /**
-     * Generates a 6-digit one-time password for 2FA
+     * Generates a 5-digit one-time password for 2FA
      * @return A string representing the one time password
      */
     protected String generateOTP() {
