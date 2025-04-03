@@ -1,6 +1,8 @@
 package game.checkers;
 
-public class CheckersMove {
+import game.Move;
+
+public class CheckersMove extends Move {
     /***
      * Represents a move in a Checkers game.
      * Stores the starting position, destination position, and whether the move is a capture.
@@ -10,10 +12,7 @@ public class CheckersMove {
     private final int fromRow;
     // The column where the move starts
     private final int fromColumn;
-    // The row where the move ends
-    private final int toRow;
-    // The column where the move ends
-    private final int toColumn;
+
 
     public boolean isCapture() {
         return isCapture;
@@ -32,10 +31,9 @@ public class CheckersMove {
      * @param toColumn the destination column
      */
     public CheckersMove(int fromRow, int fromColumn, int toRow, int toColumn) {
+        super(toRow, toColumn);
         this.fromRow = fromRow;
         this.fromColumn = fromColumn;
-        this.toRow = toRow;
-        this.toColumn = toColumn;
     }
 
     public int getFromRow() {
@@ -46,13 +44,7 @@ public class CheckersMove {
         return fromColumn;
     }
 
-    public int getToRow() {
-        return toRow;
-    }
 
-    public int getToColumn() {
-        return toColumn;
-    }
 
     /**
      * Returns a string representation of this move.
@@ -60,6 +52,6 @@ public class CheckersMove {
      */
     @Override
     public String toString() {
-        return "Move from (" + fromRow + ", " + fromColumn + ") to (" + toRow + ", " + toColumn + ")";
+        return "Move from (" + fromRow + ", " + fromColumn + ") to (" + getToRow() + ", " + getToColumn() + ")";
     }
 }
