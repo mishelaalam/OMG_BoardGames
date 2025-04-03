@@ -26,8 +26,8 @@ public class CheckersBoard extends Board {
 
         int fromRow = checkersMove.getFromRow();
         int fromCol = checkersMove.getFromColumn();
-        int toRow = checkersMove.getToRow();
-        int toCol = checkersMove.getToColumn();
+        int toRow = checkersMove.getGoalRow();
+        int toCol = checkersMove.getGoalColumn();
 
         setPieceAt(fromRow, fromCol, new NullPiece()); // delete original
         setPieceAt(toRow, toCol, piece);

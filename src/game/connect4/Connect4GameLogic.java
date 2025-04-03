@@ -227,8 +227,8 @@ public class Connect4GameLogic implements IGameLogic {
      */
     @Override
     public boolean isValidMove(Move move) {
-        int row = move.getToRow();
-        int column = move.getToColumn();
+        int row = move.getGoalRow();
+        int column = move.getGoalColumn();
 
         Piece piece = board.getPieceAt(row, column);
         return piece instanceof NullPiece;

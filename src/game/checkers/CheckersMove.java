@@ -9,9 +9,9 @@ public class CheckersMove extends Move {
      */
 
     // The row where the move starts
-    private final int fromRow;
+    private final int originRow;
     // The column where the move starts
-    private final int fromColumn;
+    private final int originColumn;
 
 
     public boolean isCapture() {
@@ -32,16 +32,16 @@ public class CheckersMove extends Move {
      */
     public CheckersMove(int fromRow, int fromColumn, int toRow, int toColumn) {
         super(toRow, toColumn);
-        this.fromRow = fromRow;
-        this.fromColumn = fromColumn;
+        this.originRow = fromRow;
+        this.originColumn = fromColumn;
     }
 
     public int getFromRow() {
-        return fromRow;
+        return originRow;
     }
 
     public int getFromColumn() {
-        return fromColumn;
+        return originColumn;
     }
 
 
@@ -52,6 +52,6 @@ public class CheckersMove extends Move {
      */
     @Override
     public String toString() {
-        return "Move from (" + fromRow + ", " + fromColumn + ") to (" + getToRow() + ", " + getToColumn() + ")";
+        return "Move from (" + originRow + ", " + originColumn + ") to (" + getGoalRow() + ", " + getGoalColumn() + ")";
     }
 }

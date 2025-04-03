@@ -112,12 +112,10 @@ public abstract class AbstractGameController {
                 move = getMoveFromGUI(); // If no move is provided, wait for input
             }
 
-
             while (!gameLogic.isValidMove(move)) {
                 displayMessage("Invalid move. Try again!"); // Feedback for invalid move
                 move = getMoveFromGUI();
             }
-
 
             // Make the move and update the actual board instance
             gameLogic.updateBoard(move, currentPlayer);

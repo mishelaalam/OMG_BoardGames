@@ -2,18 +2,18 @@ package game;
 
 public class Move {
 
-    private final int toRow;
-    private final int toColumn;
-    public Move (int toRow, int toColumn) {
-        this.toRow = toRow;
-        this.toColumn = toColumn;
+    private final int goalRow;
+    private final int goalColumn;
+    public Move (int goalRow, int goalColumn) {
+        this.goalRow = goalRow;
+        this.goalColumn = goalColumn;
     }
 
-    public int getToRow() {
-        return toRow;
+    public int getGoalRow() {
+        return goalRow;
     }
 
-    public int getToColumn() {
-        return toColumn;
+    public int getGoalColumn() {
+        return goalColumn;
     }
 }
