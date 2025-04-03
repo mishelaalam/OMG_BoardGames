@@ -44,10 +44,6 @@ public abstract class Board {
      *
      */
 
-    /**
-     *
-     * @return
-     */
     @Override
     public String toString() {
         String output = "";
@@ -69,6 +65,10 @@ public abstract class Board {
         setPieceAt(move.getToRow(), move.getToColumn(), piece);
     }
 
+    // overloading method for checkers move specifically?
+    //public void updateBoardCheckers(CheckersMove move) {
+        // calls getPieceAt and setPieceAt
+    //}
 
     /**
      * Retrieves the piece at a given coordinate

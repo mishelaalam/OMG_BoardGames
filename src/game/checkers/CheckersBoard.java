@@ -1,6 +1,8 @@
 package game.checkers;
 
 import game.*;
+import utilities.User;
+
 
 /**
  * Represents a specific board for a checkers game.
@@ -45,7 +47,8 @@ public class CheckersBoard extends Board {
         return super.toString();
     }
 
-
-
-
+    // Stub for currentlyMoving at the moment
+    public Player currentlyMoving() {
+        return new Player(new User("asad", "afdda", "3234", "234", "24234", 342, new ArrayList<>()));
+    }
 }
