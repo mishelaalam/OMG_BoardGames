@@ -1,38 +1,36 @@
 package game.checkers;
 
-import game.Board;
-import game.Piece;
+import game.*;
+import utilities.User;
+
+import java.util.ArrayList;
+
 
 /**
  * Represents a specific board for a checkers game.
  */
 public class CheckersBoard extends Board {
 
-
-    private String type;
-
-
     // Constructor for CheckersBoard
     public CheckersBoard(int rows, int columns) {
         super(rows, columns);
-        this.type = "Checkers";
     }
-
 
     /**
      * Updates the board based on a specific checkers move.
      * @param move move a CheckersMove containing the source and destination coordinates
      */
     @Override
-    public void updateBoard(CheckersMove move) {
-        int fromRow = move.getFromRow();
-        int fromCol = move.getFromColumn();
-        int toRow = move.getToRow();
-        int toCol = move.getToColumn();
+    public void updateBoard(Move move, Piece piece) {
+        CheckersMove checkersMove = (CheckersMove) move;
 
-        Piece movingPiece = getPieceAt(fromRow, fromCol);
-        setPieceAt(fromRow, fromCol, null); // delete original
-        setPieceAt(toRow, toCol, movingPiece);
+        int originRow = checkersMove.getOriginRow();
+        int originCol = checkersMove.getOriginColumn();
+        int goalRow = checkersMove.getGoalRow();
+        int goalCol = checkersMove.getGoalColumn();
+
+        setPieceAt(originRow, originCol, new NullPiece()); // delete original
+        setPieceAt(goalRow, goalCol, piece);
     }
 
     @Override
@@ -46,12 +44,13 @@ public class CheckersBoard extends Board {
     }
 
 
-    @Override
-    public String toString() {
-        return super.toString();
+//    @Override
+//    public String toString() {
+//        return super.toString();
+//    }
+//
+    // Stub for currentlyMoving at the moment
+    public Player currentlyMoving() {
+        return new Player(new User("asad", "afdda", "3234", "234", "24234", 342, new ArrayList<>()), 1);
     }
-
-
-
-
 }
