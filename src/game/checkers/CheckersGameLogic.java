@@ -267,7 +267,7 @@ public class CheckersGameLogic implements IGameLogic {
             } else if (rowDiff == -2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
                 return true;
             }
-        } else if (activePiece.getPlayerNum() == 2) {   // if the moving piece is red (starting at top of checkerboard)
+        } else if (activePiece.getPlayerNum() == 2) {   // if the moving piece is red (starting at bottom of checkerboard)
             if(rowDiff == -1 && (colDiff == 1 || colDiff == -1)){ // valid move one row forward + one column to the left or right
                 return true;
             } else if (rowDiff == -2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both red kings and non-kings
