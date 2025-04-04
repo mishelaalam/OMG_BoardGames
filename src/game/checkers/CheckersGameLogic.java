@@ -47,70 +47,13 @@ public class CheckersGameLogic implements IGameLogic {
      */
     private boolean endGame = false; // init endGame flag
 
-//    /**
-//     * makeMove method
-//     * to make a move
-//     *
-//     * @param move   object instance of move being made
-//     * @param player object instance of player making the move
-//     */
-//    public void makeMove(CheckersMove move, Player player) {
-//        // update the board
-//        updateBoard(move);
-//        // add the move to the moves array
-//        Moves.add(move);
-//        // check if the move is a capture
-//        if (checkCaptureIsAvailable(move)) {
-//            // capture the piece
-//            capturePiece(move.getGoalRow(), move.getGoalColumn());
-//        }
-//        // check if the move will promote a piece to a king
-//        // if the move will promote then call CheckersPiece.promote()
-//        if (move.getGoalRow() == 0 || move.getGoalRow() == 7) {
-//            // get the piece at the destination
-//            CheckersPiece piece = (CheckersPiece) board.getPieceAt(move.getGoalRow(), move.getGoalColumn());
-//            // promote the piece
-//            piece.promote();
-//        }
-//
-//        // HANDLED IN GAMECONTROLLER
-////         check if the move is a valid move
-//        if (isValidMove(move)) {
-//            // update the board
-//            updateBoard(move);
-//        }
-//        // check if the move is a win
-//        if (checkWin(player)) {
-//            // end the game
-//            endGame();
-//        }
-//        // check if the game is a draw
-//        if (checkDraw()) {
-//            // end the game
-//            endGame();
-//        }
-//        // check if the move is a capture
-//        if (checkCaptureIsAvailable(move)) {
-//            // make capture
-//            capturePiece(move.getGoalRow(), move.getGoalColumn());
-//        } else {
-//            // increment the movesWithoutCapture counter
-//            movesWithoutCapture++;
-//        }
-//        // check if the move is a draw
-//        if (checkDraw()) {
-//            // end the game
-//            endGame();
-//        }
-//    }
-
     /**
      * endGame method
      * to end the game
      * when called, sets the endGame flag to true
      * prints "Game Over" <-- print message can be removed if its being handled in Controller
      */
-    private void endGame() {
+    public void endGame() {
         // end the game
         endGame = true;
         System.out.println("Game Over");
@@ -192,7 +135,7 @@ public class CheckersGameLogic implements IGameLogic {
         CheckersMove lastMove = Moves.get(Moves.size() - 1);
 
         // check if repeatedMoves() returns true
-        if (repeatedMoves(lastMove, recentMoves)) { // <-- idk where lastMove should come from
+        if (repeatedMoves(lastMove, recentMoves)) { // may need to clarify how recentMoves is handled in Controller
             return true;
         }
 
