@@ -231,32 +231,51 @@ public class CheckersGameLogic implements IGameLogic {
 
     @Override
     public boolean isValidMove(Move move) {
+        Player activePlayer = board.currentlyMoving();
         CheckersMove checkersMove = (CheckersMove) move;
+
         int originRow = checkersMove.getOriginRow();
         int originCol = checkersMove.getOriginColumn();
         int goalRow = checkersMove.getGoalRow();
         int goalCol = checkersMove.getGoalColumn();
 
-        // first checking if destination is a red square
-        if (checkRed(goalRow, goalCol)) {
+        CheckersPiece activePiece = (CheckersPiece)(board.getPieceAt(originRow,originCol));
+
+        if(checkRed(goalRow, goalCol)){ // pieces can never be on red squares
+            return false;
+        } else if ((goalRow <= originRow) && !activePiece.isKing()) {   // non-king pieces can never move backwards or along the same row
+            return false;
+        } else if (!checkCaptureIsAvailable((CheckersMove)move)) {
+            return false;
+        } else if (activePiece.getOwner() != activePlayer) {    // piece cannot be moved if the player doesn't own it in the first place
+            return false;
+        }else if(goalCol > 7 || goalRow > 7){   // board is an 8x8 grid
             return false;
         }
 
-        // case for valid non-capturing move to an empty spot one row ahead + one col to left or right (kings are exceptions not accounted for yet)
-        if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
-            if (board.getPieceAt(goalRow, goalCol) instanceof NullPiece) {
-                return true;
-            } else if (board.getPieceAt(goalRow, goalCol).getPlayerNum() == board.getPieceAt(originRow, originCol).getPlayerNum()) { // could you switch this logic to check piece colour instead of owner?
-                // player tries to move piece onto a position occupied by their own piece
-                return false;
-            } else { // reached when goal position occupied by enemy piece
-                CheckersMove potentialMove1 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol + 1);
-                CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
-                // no successive valid moves available, capture is impossible
-                return isValidMove(potentialMove1) || isValidMove(potentialMove2);
-            }
-        }
-        return false;
+
+//
+//
+//        // first checking if destination is a red square
+//        if (checkRed(goalRow, goalCol)) {
+//            return false;
+//        }
+//
+//        // case for valid non-capturing move to an empty spot one row ahead + one col to left or right (kings are exceptions not accounted for yet)
+//        if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
+//            if (board.getPieceAt(goalRow, goalCol) instanceof NullPiece) {
+//                return true;
+//            } else if (board.getPieceAt(goalRow, goalCol).getPlayerNum() == board.getPieceAt(originRow, originCol).getPlayerNum()) { // could you switch this logic to check piece colour instead of owner?
+//                // player tries to move piece onto a position occupied by their own piece
+//                return false;
+//            } else { // reached when goal position occupied by enemy piece
+//                CheckersMove potentialMove1 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol + 1);
+//                CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
+//                // no successive valid moves available, capture is impossible
+//                return isValidMove(potentialMove1) || isValidMove(potentialMove2);
+//            }
+//        }
+//        return false;
     }
 
 
