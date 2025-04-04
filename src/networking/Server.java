@@ -3,40 +3,47 @@ import java.util.*;
 import matchmaking.*;
 import matchmaking.eloranking.*;
 import matchmaking.leaderboard.*;
-
-import javax.xml.crypto.Data;
+import utilities.User;
 
 public class Server {
     private AbstractSkillBasedMatchmaking matchmakingSystem;
-    private Queue<TemporaryPlayerClass> playerQueue;
+    private Queue<User> playerQueue;
     private ArrayList<Match> activeMatches;
-    private Database database;
+    private networking.Data data;
     String ip;
     int port;
-    ArrayList<String> clients;
+    ArrayList<Client> clients;
     HashMap<String,String> AllGames;
 
     // initialize match and player queue constructor (here or database?)
     public Server() {
         this.ip = "testIP";
         this.port = 1;
-        this.clients = new ArrayList<String>();
+        this.clients = new ArrayList<Client>();
         this.AllGames = new HashMap<>();
         this.playerQueue = new LinkedList<>();
         this.activeMatches = new ArrayList<>();
     }
+    public void initializeUsers(){
+        int port = 1;
+        String newip = "testIP";
+        HashMap<String, HashMap<String, Object>> database = data.getDatabase();
+        for(String username: database.keySet()){
+            User user = new User(username, (String) database.get(username).get("Email"), (String) database.get(username).get("Password"), newip, port, (ArrayList<AbstractELORanking>) database.get(username).get("Elo"), new HashMap<String, MatchRequest>());
+        }
+    }
 
     public void initServer(int port){
         this.port = port;
-        System.out.println("Server initialized on port " + port);
     }
 
     public void sendClient(Data packet){
-        System.out.println("Sending data to client");
+        Client client = clients.getFirst();
+        client.setData(packet);
     }
 
-    public Data receiveClient(){
-        Data packet = null;
+    public networking.Data receiveClient(){
+        networking.Data packet = data;
         return packet;
     }
 
@@ -55,9 +62,8 @@ public class Server {
      *
      * this function is for adding the player to the queue using addPlayer method
      */
-    public void addPlayerToQueue(TemporaryPlayerClass player) {
+    public void addPlayerToQueue(User player) {
         matchmakingSystem.addPlayer(player);
-        System.out.println(player.getPlayerID() + " added to matchmaking queue"); // this might have error since temporaryPlayerClass in matchmaking is out of date
         processMatchmaking();
     }
 
@@ -68,13 +74,15 @@ public class Server {
      * function to process the queue (based heavily from abstract matchmaking class)
      */
     private void processMatchmaking() {
+        int threshold = 100; // can be changed (just thought 100 is a good starting point)
         while (!playerQueue.isEmpty()) {
-            TemporaryPlayerClass player = matchmakingSystem.removePlayer();
-            boolean matchFound = matchmakingSystem.findMatch(player);
+            User player = matchmakingSystem.removePlayer();
+            boolean matchFound = matchmakingSystem.findMatch(player, threshold);
+
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
-                System.out.println(latestMatch.getPlayerOne().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
-                        " vs " + latestMatch.getPlayerTwo().getPlayerID()); // this might have error since temporaryPlayerClass in matchmaking is out of date
+                System.out.println(latestMatch.getUser1().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
+                        " vs " + latestMatch.getUser2().getPlayerID()); // this might have error since temporaryPlayerClass in matchmaking is out of date
             }
         }
     }
@@ -86,7 +94,7 @@ public class Server {
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
     public List<String> getTopPlayers(String gameType) {
-        return database.getTopPlayers(gameType);
+        return data.getTopPlayers(gameType); // do we need this we think?
     }
 
     /**
@@ -98,7 +106,7 @@ public class Server {
      * function to update the player record from database
      */
     public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
-        database.updatePlayerRecords(player1Id, player2Id, winnerId);
+        updatePlayerRecords(player1Id, player2Id, winnerId);
     }
 
     /**
@@ -108,7 +116,7 @@ public class Server {
      * function to get the player ranking from database to be used by client
      */
     public AbstractELORanking getPlayerRanking(String playerId) {
-        return database.getPlayerRanking(playerId);
+        return data.getPlayerRanking(playerId);
     }
 
     /**
@@ -117,7 +125,8 @@ public class Server {
      *
      * function to get the player record from database to be used by client
      */
-    public Database.PlayerRecord getPlayerRecord(String playerId) {
-        return database.getPlayerRecord(playerId);
+    public networking.Data.PlayerRecord getPlayerRecord(String playerId) {
+        Client client = clients.getFirst();
+       return client.displayRecord();
     }
 }

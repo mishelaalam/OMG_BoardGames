@@ -1,4 +1,5 @@
 package networking;
+import matchmaking.MatchRequest;
 import matchmaking.eloranking.*;
 import utilities.*;
 import java.io.*;
@@ -10,6 +11,7 @@ public class Reader {
     public static Data readFromFile() {
         Data data = new Data();
         ArrayList<String[]> lines = new ArrayList<>();
+        HashMap<String, MatchRequest> matchRequest = new HashMap<>(); // made a match request hashmap here since loading player from data shouldn't include match request? unless im understanding it wrong
 
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
             String line;
@@ -33,14 +35,14 @@ public class Reader {
                 // set the default values for missing params
                 String password = "testPassword";
                 String profile = "testUserName";
-                String serverIP = "ServerIP";
+                String serverIP = "127.0.0.1";
                 int port = 1234;
 
                 // get the elo ranking list to be added to user data
                 ArrayList<AbstractELORanking> rankingList = readAbstractELORankings(checkersRank, ticTacToeRank, connect4Rank);
 
                 // create the user with data loaded from the file
-                User user = new User(username, email, password, profile, serverIP, port, rankingList);
+                User user = new User(username, email, password, serverIP, port   , rankingList, matchRequest);
 
                 // put the friend and friend requests data as usernames before making them an object
                 HashMap<String, Object> tempUserData = new HashMap<>();
@@ -71,11 +73,11 @@ public class Reader {
      */
     private static ArrayList<AbstractELORanking> readAbstractELORankings(int checkersRank, int ticTacToeRank, int connect4Rank) {
         ArrayList<AbstractELORanking> rankingList = new ArrayList<>();
-        CheckersELORanking checkers = new CheckersELORanking();
+        CheckersELORanking checkers = new CheckersELORanking(); // for now this is how matchmaking stores it (probably changed by now)
         checkers.setRank(checkersRank);
-        TicTacToeELORanking ticTacToe = new TicTacToeELORanking();
+        TicTacToeELORanking ticTacToe = new TicTacToeELORanking(); // for now this is how matchmaking stores it (probably changed by now)
         ticTacToe.setRank(ticTacToeRank);
-        ConnectFourELORanking connect4 = new ConnectFourELORanking();
+        ConnectFourELORanking connect4 = new ConnectFourELORanking(); // for now this is how matchmaking stores it (probably changed by now)
         connect4.setRank(connect4Rank);
         rankingList.add(checkers);
         rankingList.add(ticTacToe);

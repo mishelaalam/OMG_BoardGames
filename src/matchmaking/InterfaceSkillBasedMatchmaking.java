@@ -1,6 +1,8 @@
 package matchmaking;
 
+import utilities.User;
+
 public interface InterfaceSkillBasedMatchmaking {
-    long getDifference(TemporaryPlayerClass playerOne, TemporaryPlayerClass playerTwo);
-    boolean findMatch(TemporaryPlayerClass player);
+    long getDifference(User playerOne, User playerTwo);
+    boolean findMatch(User player, int threshold);
 }

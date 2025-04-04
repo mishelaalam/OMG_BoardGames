@@ -1,30 +1,33 @@
 package matchmaking;
+import utilities.User;
 
 public class Match {
-    TemporaryPlayerClass playerOne;
-    TemporaryPlayerClass playerTwo;
+    User user1;
+    User user2;
     boolean matchFull;
+    GameType gameType;
 
-    public Match(TemporaryPlayerClass playerOne, TemporaryPlayerClass playerTwo, boolean matchFull) {
-        this.playerOne = playerOne;
-        this.playerTwo = playerTwo;
+    public Match(User user1, User user2, boolean matchFull, GameType gameType) {
+        this.user1 = user1;
+        this.user2 = user2;
         this.matchFull = matchFull;
+        this.gameType = gameType;
     }
 
-    public TemporaryPlayerClass getPlayerOne() {
-        return playerOne;
+    public User getUser1() {
+        return user1;
     }
 
-    public void setPlayerOne(TemporaryPlayerClass playerOne) {
-        this.playerOne = playerOne;
+    public void setUser1(User user1) {
+        this.user1 = user1;
     }
 
-    public TemporaryPlayerClass getPlayerTwo() {
-        return playerTwo;
+    public User getUser2() {
+        return user2;
     }
 
-    public void setPlayerTwo(TemporaryPlayerClass playerTwo) {
-        this.playerTwo = playerTwo;
+    public void setUser2(User user2) {
+        this.user2 = user2;
     }
 
     public boolean isMatchFull() {
@@ -33,5 +36,17 @@ public class Match {
 
     public void setMatchFull(boolean matchFull) {
         this.matchFull = matchFull;
+    }
+
+    public void removeUser2() {
+        setUser2(null);
+    }
+
+    public void removeUser1() {
+        setUser1(null);
+    }
+
+    public void checkIfFull() {
+        setMatchFull(getUser1() != null && getUser2() != null);
     }
 }

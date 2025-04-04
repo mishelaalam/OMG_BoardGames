@@ -2,15 +2,16 @@ package matchmaking;
 
 import java.util.ArrayList;
 import java.util.Queue;
+import utilities.User;
 
 public class ConnectFourSkillBasedMatchmaking extends AbstractSkillBasedMatchmaking {
 
-    protected ConnectFourSkillBasedMatchmaking(Queue<TemporaryPlayerClass> playerQueue, ArrayList<Match> findingOpponentMatches) {
-        super(playerQueue, findingOpponentMatches);
+    protected ConnectFourSkillBasedMatchmaking(Queue<User> playerQueue, ArrayList<Match> findingOpponentMatches) {
+        super(playerQueue, findingOpponentMatches, GameType.CONNECT_FOUR);
     }
 
     @Override
-    public long getDifference(TemporaryPlayerClass playerOne, TemporaryPlayerClass playerTwo) {
+    public long getDifference(User playerOne, User playerTwo) {
         return playerOne.getConnectFourRanking().rankDifference(playerTwo.getConnectFourRanking());
     }
 }
