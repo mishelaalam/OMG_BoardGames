@@ -56,4 +56,5 @@ public class CheckersPiece extends Piece {
         return isKing;
     }
 
+
 }

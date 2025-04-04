@@ -1,28 +1,23 @@
 package game;
-import utilities.GameTimer;
 import utilities.User;
 
 public class OnlineGameController extends AbstractGameController {
-    public OnlineGameController(User user1, User user2, int gameNo, int rows, int columns ) {
-        super(user1, user2, gameNo, rows, columns);
-    }
-
-
     /**
-     * Starts a countdown timer for the current player's turn.
+     * Constructor for a game controller of an online game that involves 2 users
+     * @param user1 The first user in the match
+     * @param user2 The second user in the match
+     * @param gameType The game enum equivalent for the game chosen (tictactoe = TICTACTOE, connect4 = CONNECT4, checkers = CHECKERS)
+     * @param rows The row count for the game board (customizable for connect4) 3 for tictactoe, 8 for checkers
+     * @param columns The column count for the game board (customizable for connect4) 3 for tictactoe, 8 for checkers
      */
-    public void startTimerForCurrentPlayer() {
-        // Create a new GameTimer for 60 seconds
-        GameTimer timer = new GameTimer(60, false);
-
-        // Start the timer. When time runs out, the lambda will execute.
-        timer.start(() -> {
-            switchPlayerTurn(); // Call method to switch player turn
-        });
+    public OnlineGameController(User user1, User user2, GameType gameType, int rows, int columns ) {
+        super(user1, user2, gameType, rows, columns);
     }
 
-    private void switchPlayerTurn() {
-    }
-
+    // changing to
+    //public OnlineGameController(Match match, int rows, int columns) {
+    //  Game gameType = match.getGame;
+    //  super(match.getUser1(), match.getUser2(), gameType, rows, columns);
+    //}
 
 }

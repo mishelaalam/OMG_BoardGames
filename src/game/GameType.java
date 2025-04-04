@@ -1,6 +1,6 @@
 package game;
 
-public enum Game {
+public enum GameType {
     TICTACTOE,
     CONNECT4,
     CHECKERS
