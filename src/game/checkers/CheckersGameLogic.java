@@ -231,51 +231,45 @@ public class CheckersGameLogic implements IGameLogic {
 
     @Override
     public boolean isValidMove(Move move) {
-        Player activePlayer = board.currentlyMoving();
-        CheckersMove checkersMove = (CheckersMove) move;
 
+        CheckersMove checkersMove = (CheckersMove) move;
+        Player activePlayer = board.currentlyMoving();      // the player executing checkersMove
+
+        // variables for readability
         int originRow = checkersMove.getOriginRow();
         int originCol = checkersMove.getOriginColumn();
         int goalRow = checkersMove.getGoalRow();
         int goalCol = checkersMove.getGoalColumn();
+        int rowDiff = goalRow - originRow;
+        int colDiff = goalCol - originCol;
 
         CheckersPiece activePiece = (CheckersPiece)(board.getPieceAt(originRow,originCol));
 
+        // explicit denial conditions
         if(checkRed(goalRow, goalCol)){ // pieces can never be on red squares
             return false;
-        } else if ((goalRow <= originRow) && !activePiece.isKing()) {   // non-king pieces can never move backwards or along the same row
+        } else if ((goalRow < originRow) && !activePiece.isKing()) {   // non-king pieces can never move backwards
             return false;
-        } else if (!checkCaptureIsAvailable((CheckersMove)move)) {
+        } else if (activePiece.getOwner() != activePlayer) {    // pieces not belonging to the player cannot be moved by said player
             return false;
-        } else if (activePiece.getOwner() != activePlayer) {    // piece cannot be moved if the player doesn't own it in the first place
+        }else if(goalCol > 7 || goalRow > 7 || goalCol < 0 || goalRow < 0 ){   // board is an 8x8 grid
             return false;
-        }else if(goalCol > 7 || goalRow > 7){   // board is an 8x8 grid
+        }else if (originRow == goalRow) {   //  pieces can never be moved purely horizontally in a move
+            return false;
+        }else if(rowDiff > 2 || colDiff > 2){   // pieces can NEVER move more than two spaces diagonally or horizontally in one move
             return false;
         }
 
+        // explicitly valid conditions
 
-//
-//
-//        // first checking if destination is a red square
-//        if (checkRed(goalRow, goalCol)) {
-//            return false;
-//        }
-//
-//        // case for valid non-capturing move to an empty spot one row ahead + one col to left or right (kings are exceptions not accounted for yet)
-//        if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
-//            if (board.getPieceAt(goalRow, goalCol) instanceof NullPiece) {
-//                return true;
-//            } else if (board.getPieceAt(goalRow, goalCol).getPlayerNum() == board.getPieceAt(originRow, originCol).getPlayerNum()) { // could you switch this logic to check piece colour instead of owner?
-//                // player tries to move piece onto a position occupied by their own piece
-//                return false;
-//            } else { // reached when goal position occupied by enemy piece
-//                CheckersMove potentialMove1 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol + 1);
-//                CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
-//                // no successive valid moves available, capture is impossible
-//                return isValidMove(potentialMove1) || isValidMove(potentialMove2);
-//            }
-//        }
-//        return false;
+        if(rowDiff == 1 && colDiff == 1){
+            if(!activePiece.isKing() && goalRow < originRow)
+        }
+
+        return false;   // explicit valid and invalid cases handled, everything else is invalid
+
+
+
     }
 
 
