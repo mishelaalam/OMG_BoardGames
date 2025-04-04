@@ -29,6 +29,7 @@ public class ProfileManager {
         if (!exists) {
             user.setUsername(username);
             database.setUsername(user.getUsername(), username);
+            sendConfirmationEmail(user.getEmail(), USERNAME);
             return true;
         } else {
             System.out.println("Username already exists");
@@ -53,7 +54,7 @@ public class ProfileManager {
             user.setEmail(email);
             database.setUserEmail(user.getUsername(), email);
             // Send confirmation email
-            sendConfirmationEmail(user.getUsername(), EMAIL);
+            sendConfirmationEmail(user.getEmail(), EMAIL);
             return true;
         } else {
             System.out.println("Email already exists");
@@ -92,7 +93,7 @@ public class ProfileManager {
         database.setUserPassword(user.getUsername(), newPassword);
 
         // Send confirmation email
-        sendConfirmationEmail(user.getUsername(), PASSWORD);
+        sendConfirmationEmail(user.getEmail(), PASSWORD);
     }
 
     /**
