@@ -112,7 +112,7 @@ public abstract class AbstractGameController {
                 move = getMoveFromGUI(); // If no move is provided, wait for input
             }
 
-            while (!gameLogic.isValidMove(move)) {
+            while (!gameLogic.isValidMove(move, currentPlayer)) {
                 displayMessage("Invalid move. Try again!"); // Feedback for invalid move
                 move = getMoveFromGUI();
             }
