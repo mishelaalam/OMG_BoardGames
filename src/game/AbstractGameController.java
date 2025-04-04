@@ -136,6 +136,22 @@ public abstract class AbstractGameController {
                 break;
             }
 
+            // Handle Checkers' capturing and promotion rules
+            if (gameLogic instanceof CheckersGameLogic checkersGameLogic) {
+                CheckersMove checkersMove = (CheckersMove) move;
+
+                // Check if the move resulted in a promotion
+                if (checkersMove.getGoalRow() == 0 || checkersMove.getGoalRow() == 7) {
+                    switchTurn(); // Forced switch if promotion happens
+                    continue;
+                }
+
+                // Allow another move if additional capture is available
+                if (checkersGameLogic.checkCaptureIsAvailable(checkersMove)) {
+                    continue;
+                }
+            }
+
             // Switch turn and continue game
             switchTurn();
         }
