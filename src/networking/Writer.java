@@ -14,8 +14,17 @@ public class Writer {
             // Initialize csv header
             filewriter.write("Username,Email,Connect4Rank,TicTacToeRank,CheckersRank,Friends,FriendRequests\n");
 
+            /**
             for (String username : data.database.keySet()) {
                 HashMap<String, Object> userData = data.database.get(username);
+                String email = (String) userData.get("Email");
+                int connect4Rank = (int) userData.get("Connect4Rank");
+                int ticTacToeRank = (int) userData.get("TicTacToeRank");
+                int checkersRank = (int) userData.get("CheckersRank");
+            **/
+
+            for (String username : data.getDatabase().keySet()) {
+                HashMap<String, Object> userData = data.getDatabase().get(username);
                 String email = (String) userData.get("Email");
                 int connect4Rank = (int) userData.get("Connect4Rank");
                 int ticTacToeRank = (int) userData.get("TicTacToeRank");
