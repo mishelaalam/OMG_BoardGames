@@ -8,6 +8,7 @@ import matchmaking.eloranking.CheckersELORanking;
 import matchmaking.eloranking.ConnectFourELORanking;
 import matchmaking.eloranking.TicTacToeELORanking;
 import matchmaking.MatchRequest;
+import networking.onlineStatus;
 
 
 public class User {
@@ -15,15 +16,13 @@ public class User {
     private String username;
     private String email;
     private String password;
-    private String profile; //again for auth, what dos profile entail
     private final int MAX_PASSWORD_LENGTH = 6; // read-only
 
     //multiplayer class diagram attributes
     private String serverIP;
     private int port;
     private int rank;
-    private String onlineStatus;
-    //private List<String, Object> matchHistory; //for multiplayer, what kinda of match history data type do you want
+    private onlineStatus onlineStatus;
 
     //matchmaking variables
     private ArrayList<AbstractELORanking> rankingList;
@@ -32,14 +31,12 @@ public class User {
 
 
     // Constructor
-    public User(String username, String email, String password, String profile, String serverIP, int port, ArrayList<AbstractELORanking> rankingList, HashMap<String, MatchRequest> matchRequests) {
+    public User(String username, String email, String password, String serverIP, int port, ArrayList<AbstractELORanking> rankingList, HashMap<String, MatchRequest> matchRequests) {
         this.username = username;
         this.email = email;
         this.password = password;
-        this.profile = profile; //for auth, what does this specifically mean?
         this.serverIP = serverIP;
         this.port = port;
-        //this.matchHistory = new List<String, Object>();//what is the match history data type?
 
         this.rankingList = rankingList;
         CheckersELORanking checkersELORanking = new CheckersELORanking();
@@ -52,6 +49,8 @@ public class User {
         this.matchRequests = matchRequests;
 
     }
+
+
 
     // Common Methods / Authentication
 
@@ -128,7 +127,7 @@ public class User {
      */
     public void login(String username, String password) {
         if (this.username.equals(username) && this.password.equals(password)) {
-            this.onlineStatus = "Online";
+            this.onlineStatus = networking.onlineStatus.ONLINE;
             System.out.println("Login successful.");
         } else {
             System.out.println("Login failed.");
@@ -139,7 +138,7 @@ public class User {
      * Logs the player out, disconnecting them from the server.
      */
     public void logout() {
-        this.onlineStatus = "Offline";
+        this.onlineStatus = networking.onlineStatus.OFFLINE;
         System.out.println("Logged out.");
     }
 
@@ -182,12 +181,15 @@ public class User {
     }
 
     /**
-     * @param username The username of the player whose online status
+     *
      *                 is to be retrieved.
      * @return The online status of the player.
      */
-    public String getOnlineStatus(String username) {
+    public onlineStatus getOnlineStatus() {
         return this.onlineStatus; //why do we pass in username? is this a function that the user has or is used to find user? maybe database of users?
+    }
+    public void setOnlinestatus(onlineStatus status){
+        onlineStatus = status;
     }
 
     /**
@@ -233,4 +235,19 @@ public class User {
     public void receiveMatchRequest(MatchRequest request) {
         getMatchRequests().put(request.getChallenger().getUsername(), request);
     }
+    public String getPassword() {
+        return password;
+    }
+
+
+    public String getServerIP() {
+        return serverIP;
+    }
+
+
+    public int getPort() {
+        return port;
+    }
+
+
 }
