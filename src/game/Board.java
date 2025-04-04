@@ -38,7 +38,7 @@ public abstract class Board {
      * get grid
      *
      */
-    public Piece[][] getGrid() {return this.grid;}
+//    public Piece[][] getGrid() {return this.grid;}
     /**
      * set grid
      *
@@ -62,7 +62,7 @@ public abstract class Board {
      * @param piece The piece we want to move
      */
     public void updateBoard(Move move, Piece piece) {
-        setPieceAt(move.getToRow(), move.getToColumn(), piece);
+        setPieceAt(move.getGoalRow(), move.getGoalColumn(), piece);
     }
 
     // overloading method for checkers move specifically?
