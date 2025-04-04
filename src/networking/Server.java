@@ -37,9 +37,12 @@ public class Server {
         this.port = port;
     }
 
-    public void sendClient(Data packet){
-        Client client = clients.getFirst();
-        client.setData(packet);
+    public void sendClient(Client client, Data packet) {
+        if (clients.contains(client)) {
+            client.setData(packet);
+        } else {
+            //display error message
+        }
     }
 
     public networking.Data receiveClient(){
