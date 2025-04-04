@@ -5,8 +5,6 @@ import matchmaking.eloranking.*;
 import matchmaking.leaderboard.*;
 import utilities.User;
 
-import javax.xml.crypto.Data;
-
 public class Server {
     private AbstractSkillBasedMatchmaking matchmakingSystem;
     private Queue<User> playerQueue;
@@ -14,14 +12,14 @@ public class Server {
     private networking.Data data;
     String ip;
     int port;
-    ArrayList<String> clients;
+    ArrayList<Client> clients;
     HashMap<String,String> AllGames;
 
     // initialize match and player queue constructor (here or database?)
     public Server() {
         this.ip = "testIP";
         this.port = 1;
-        this.clients = new ArrayList<String>();
+        this.clients = new ArrayList<Client>();
         this.AllGames = new HashMap<>();
         this.playerQueue = new LinkedList<>();
         this.activeMatches = new ArrayList<>();
@@ -37,15 +35,15 @@ public class Server {
 
     public void initServer(int port){
         this.port = port;
-        System.out.println("Server initialized on port " + port);
     }
 
     public void sendClient(Data packet){
-        System.out.println("Sending data to client");
+        Client client = clients.getFirst();
+        client.setData(packet);
     }
 
-    public Data receiveClient(){
-        Data packet = null;
+    public networking.Data receiveClient(){
+        networking.Data packet = data;
         return packet;
     }
 
@@ -66,7 +64,6 @@ public class Server {
      */
     public void addPlayerToQueue(User player) {
         matchmakingSystem.addPlayer(player);
-        System.out.println(player.getPlayerID() + " added to matchmaking queue"); // this might have error since temporaryPlayerClass in matchmaking is out of date
         processMatchmaking();
     }
 
@@ -109,7 +106,7 @@ public class Server {
      * function to update the player record from database
      */
     public void updatePlayerRecords(String player1Id, String player2Id, String winnerId) {
-        data.updatePlayerRecords(player1Id, player2Id, winnerId);
+        updatePlayerRecords(player1Id, player2Id, winnerId);
     }
 
     /**
@@ -129,6 +126,7 @@ public class Server {
      * function to get the player record from database to be used by client
      */
     public networking.Data.PlayerRecord getPlayerRecord(String playerId) {
-        return data.getPlayerRecord(playerId);
+        Client client = clients.getFirst();
+       return client.displayRecord();
     }
 }

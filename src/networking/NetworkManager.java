@@ -116,7 +116,7 @@ public class NetworkManager {
             // Handle friend request
             // Assuming the data structure contains info about the type of message
             if (database.get(sender).containsKey("FriendRequest")) {
-                endPoint.recieveFriendRequest(sender);
+                endPoint.recieveFriendRequest(endPoint.user);
             }
         }
     }

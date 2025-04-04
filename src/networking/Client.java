@@ -33,6 +33,10 @@ public class Client {
         this.networkManager = new NetworkManager();
     }
 
+    public void setData(Data data) {
+        this.data = data;
+    }
+
     public void setPort(int port) {
         this.port = port;
     }
