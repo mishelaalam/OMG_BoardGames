@@ -119,7 +119,7 @@ public class Server {
      * function to get the player ranking from database to be used by client
      */
     public AbstractELORanking getPlayerRanking(String playerId) {
-        return database.getPlayerRanking(playerId);
+        return data.getPlayerRanking(playerId);
     }
 
     /**
@@ -129,6 +129,6 @@ public class Server {
      * function to get the player record from database to be used by client
      */
     public networking.Data.PlayerRecord getPlayerRecord(String playerId) {
-        return database.getPlayerRecord(playerId);
+        return data.getPlayerRecord(playerId);
     }
 }
