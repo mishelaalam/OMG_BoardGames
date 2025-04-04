@@ -7,9 +7,11 @@ import static authentication.ChangeType.*;
 public class ProfileManager {
 
     private final UserDatabaseStub database;
+    private final EmailServiceStub emailService;
 
-    public ProfileManager(UserDatabaseStub database) {
+    public ProfileManager(UserDatabaseStub database, EmailServiceStub emailService) {
         this.database = database;
+        this.emailService = emailService;
     }
 
     /**
@@ -109,18 +111,25 @@ public class ProfileManager {
             throw new IllegalArgumentException("Change type cannot be null.");
         }
 
+        String subject, body;
+
         switch (changeType) {
             case USERNAME:
-                System.out.println("Confirmation email sent for username change to: " + email);
+                subject = "Username Change Confirmation";
+                body = "Your new username has been successfully changed.";
                 break;
             case EMAIL:
-                System.out.println("Confirmation email sent for email change to: " + email);
+                subject = "Email Change Confirmation";
+                body = "Your email address has been successfully changed.";
                 break;
             case PASSWORD:
-                System.out.println("Confirmation email sent for password change to: " + email);
+                subject = "Password Change Confirmation";
+                body = "Your password has been successfully changed.";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid change type.");
         }
+
+        emailService.sendEmail(email, subject, body);
     }
 }

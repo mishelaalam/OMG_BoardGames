@@ -1,6 +1,7 @@
 package authentication.ProfileManagerTest;
 
 import authentication.ChangeType;
+import authentication.EmailServiceStub;
 import authentication.ProfileManager;
 import authentication.UserDatabaseStub;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,6 +10,7 @@ import utilities.User;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,22 +18,23 @@ import static org.junit.jupiter.api.Assertions.*;
 class ProfileManagerTest {
     private ProfileManager profileManager;
     private TestUserDatabaseStub database;
+    private EmailServiceStub emailService;
     private User testUser;
     // Inner subclass to access protected methods
     static class TestUserDatabaseStub extends UserDatabaseStub {
-        public TestUserDatabaseStub() {
+        protected TestUserDatabaseStub() {
             super();
         }
 
-        public void addUser(String username, List<String> userData) {
+        protected void addUser(String username, List<String> userData) {
             super.addUser(username, userData);
         }
 
-        public void setUserPassword(String username, String newPassword) {
+        protected void setUserPassword(String username, String newPassword) {
             super.setUserPassword(username, newPassword);
         }
 
-        public String getUserPassword(String username) {
+        protected String getUserPassword(String username) {
             return super.getUserPassword(username);
         }
     }
@@ -39,11 +42,12 @@ class ProfileManagerTest {
     @BeforeEach
     void setUp() {
         database = new TestUserDatabaseStub();
-        testUser = new User("testUser", "test@example.com", "oldPassword", "", "", -1, new ArrayList<>());
+        emailService = new EmailServiceStub();
+        testUser = new User("testUser", "test@example.com", "oldPassword", "", "", -1, new ArrayList<>(), new HashMap<>());
 
         // Add user before setting password to prevent NullPointerException
         database.addUser(testUser.getUsername(),Arrays.asList(testUser.getEmail(), "oldPassword" ));
-        profileManager = new ProfileManager(database);
+        profileManager = new ProfileManager(database, emailService);
     }
 
     @Test
