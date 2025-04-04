@@ -297,9 +297,10 @@ public class CheckersGameLogic implements IGameLogic {
         int colDiff = move.getGoalColumn() - move.getOriginColumn();
 
         // A capture move must move exactly two cells diagonally.
-        if (rowDiff != 2 || colDiff != 2) {
+        if (Math.abs(rowDiff) != 2 || Math.abs(colDiff) != 2) {
             return false;
         }
+
 
         // Calculate the coordinates of the cell in the middle of the move.
         int midRow = (move.getOriginRow() + move.getGoalRow()) / 2;
