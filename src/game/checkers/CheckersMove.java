@@ -36,11 +36,11 @@ public class CheckersMove extends Move {
         this.originColumn = fromColumn;
     }
 
-    public int getFromRow() {
+    public int getOriginRow() {
         return originRow;
     }
 
-    public int getFromColumn() {
+    public int getOriginColumn() {
         return originColumn;
     }
 
