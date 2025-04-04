@@ -41,7 +41,7 @@ public class OTPGeneratorTest {
     @Test
     void checkUserInputInvalidOTP() {
         /* Assert that the return from verifying the OTP is false when the incorrect OTP is given as input.
-        Note that the OTP will never use "//" as characters and must be of length 6
+        Note that the OTP will never use "//" as characters and must be of length 5
          */
         assertFalse(testOTPGenerator.verifyOTP("//"));
     }

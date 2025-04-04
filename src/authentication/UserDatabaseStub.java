@@ -74,12 +74,34 @@ public class UserDatabaseStub {
         else
             return null;
     }
+    /**
+     * Checks the database against the user inputted email for matching strings
+     * @param email
+     * @return true if the email is already associated with another account, false if otherwise
+     */
+    protected boolean checkExistingEmail(String email) {
+        if (email == null || email.isEmpty()) {
+            throw new NullPointerException("Email cannot be null or empty.");
+        }
+        for (List<String> userData : database.values()) {
+            if (!userData.isEmpty() && userData.get(0).equals(email)) {
+                return true; // Email exists
+            }
+        }
+        return false; // Email does not exist
+    }
 
     /**
-     * Set a user's username
-     * @param username The user's original username
-     * @param newUsername The user's new username
+     * Checks the database against user inputted username for matching strings
+     * @param username
+     * @return true if username is already being used by another account, false if otherwise
      */
+    protected boolean checkExistingUsername(String username) {
+        if (username == null || username.isEmpty()) {
+            throw new NullPointerException("Username cannot be null or empty.");
+        } else return database.containsKey(username);
+    }
+
     protected void setUsername(String username, String newUsername) {
         /* If the username exists in the database, put the new username with the value corresponding to the
         previous username, and remove the entry with the previous username
@@ -120,6 +142,7 @@ public class UserDatabaseStub {
         } else
             System.out.println("User " + username + " does not exist in the database");
     }
+
 
     /**
      * Retrieves the user authentication database
