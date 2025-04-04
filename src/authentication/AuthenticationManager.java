@@ -56,7 +56,7 @@ public class AuthenticationManager {
 
             if (attempts >= MAX_LOGIN_ATTEMPTS) {
                 String email = database.getUserEmail(username);
-                sendFailedLoginNotification(email);
+                notifyOfThreeFailedLogins(email);
 
                 // reset after notifying
                 failedAttempts.remove(username);
