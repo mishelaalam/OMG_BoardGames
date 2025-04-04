@@ -47,34 +47,34 @@ public class CheckersGameLogic implements IGameLogic {
      */
     private boolean endGame = false; // init endGame flag
 
-    /**
-     * makeMove method
-     * to make a move
-     *
-     * @param move   object instance of move being made
-     * @param player object instance of player making the move
-     */
-    public void makeMove(CheckersMove move, Player player) {
-        // update the board
-        updateBoard(move);
-        // add the move to the moves array
-        Moves.add(move);
-        // check if the move is a capture
-        if (checkCaptureIsAvailable(move)) {
-            // capture the piece
-            capturePiece(move.getGoalRow(), move.getGoalColumn());
-        }
-        // check if the move will promote a piece to a king
-        // if the move will promote then call CheckersPiece.promote()
-        if (move.getGoalRow() == 0 || move.getGoalRow() == 7) {
-            // get the piece at the destination
-            CheckersPiece piece = (CheckersPiece) board.getPieceAt(move.getGoalRow(), move.getGoalColumn());
-            // promote the piece
-            piece.promote();
-        }
-        
-        // HANDLED IN GAMECONTROLLER
-        // check if the move is a valid move
+//    /**
+//     * makeMove method
+//     * to make a move
+//     *
+//     * @param move   object instance of move being made
+//     * @param player object instance of player making the move
+//     */
+//    public void makeMove(CheckersMove move, Player player) {
+//        // update the board
+//        updateBoard(move);
+//        // add the move to the moves array
+//        Moves.add(move);
+//        // check if the move is a capture
+//        if (checkCaptureIsAvailable(move)) {
+//            // capture the piece
+//            capturePiece(move.getGoalRow(), move.getGoalColumn());
+//        }
+//        // check if the move will promote a piece to a king
+//        // if the move will promote then call CheckersPiece.promote()
+//        if (move.getGoalRow() == 0 || move.getGoalRow() == 7) {
+//            // get the piece at the destination
+//            CheckersPiece piece = (CheckersPiece) board.getPieceAt(move.getGoalRow(), move.getGoalColumn());
+//            // promote the piece
+//            piece.promote();
+//        }
+//
+//        // HANDLED IN GAMECONTROLLER
+////         check if the move is a valid move
 //        if (isValidMove(move)) {
 //            // update the board
 //            updateBoard(move);
@@ -89,20 +89,20 @@ public class CheckersGameLogic implements IGameLogic {
 //            // end the game
 //            endGame();
 //        }
-        // check if the move is a capture
-        if (checkCaptureIsAvailable(move)) {
-            // make capture
-            capturePiece(move.getGoalRow(), move.getGoalColumn());
-        } else {
-            // increment the movesWithoutCapture counter
-            movesWithoutCapture++;
-        }
-        // check if the move is a draw
-        if (checkDraw()) {
-            // end the game
-            endGame();
-        }
-    }
+//        // check if the move is a capture
+//        if (checkCaptureIsAvailable(move)) {
+//            // make capture
+//            capturePiece(move.getGoalRow(), move.getGoalColumn());
+//        } else {
+//            // increment the movesWithoutCapture counter
+//            movesWithoutCapture++;
+//        }
+//        // check if the move is a draw
+//        if (checkDraw()) {
+//            // end the game
+//            endGame();
+//        }
+//    }
 
     /**
      * endGame method
@@ -232,11 +232,10 @@ public class CheckersGameLogic implements IGameLogic {
     @Override
     public boolean isValidMove(Move move) {
         CheckersMove checkersMove = (CheckersMove) move;
-        int originRow = checkersMove.getFromRow();
-        int originCol = checkersMove.getFromColumn();
+        int originRow = checkersMove.getOriginRow();
+        int originCol = checkersMove.getOriginColumn();
         int goalRow = checkersMove.getGoalRow();
         int goalCol = checkersMove.getGoalColumn();
-
 
         // first checking if destination is a red square
         if (checkRed(goalRow, goalCol)) {
@@ -253,19 +252,8 @@ public class CheckersGameLogic implements IGameLogic {
             } else { // reached when goal position occupied by enemy piece
                 CheckersMove potentialMove1 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol + 1);
                 CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
-                if (isValidMove(potentialMove1) || isValidMove(potentialMove2)) {
-                    // if a capture is valid, player is forced to move to a valid position after moving their piece onto the captured one.
-                    if (board.getPieceAt(originRow, originCol).getPlayerNum() == 1) {
-                        player1.setTurn(true);
-                        player2.setTurn(false);
-                    } else if (board.getPieceAt(originRow, originCol).getPlayerNum() == 2) {
-                        player2.setTurn(true);
-                        player1.setTurn(false);
-                    }
-                } else {
-                    // no successive valid moves available, capture is impossible
-                    return false;
-                }
+                // no successive valid moves available, capture is impossible
+                return isValidMove(potentialMove1) || isValidMove(potentialMove2);
             }
         }
         return false;
@@ -278,12 +266,28 @@ public class CheckersGameLogic implements IGameLogic {
      * @param move   The move made and is to be reflected on the board
      * @param player The player who made the move
      */
+    @Override
     public void updateBoard(Move move, Player player) {
         CheckersMove checkersMove = (CheckersMove) move;
 
         // just setting intuitive variable names
-        int originRow = checkersMove.getFromRow();
-        int originCol = checkersMove.getFromColumn();
+        int originRow = checkersMove.getOriginRow();
+        int originCol = checkersMove.getOriginColumn();
+
+        if (checkCaptureIsAvailable(checkersMove)) {
+            capturePiece(checkersMove.getGoalRow(), checkersMove.getGoalColumn());
+            movesWithoutCapture = 0;
+        } else {
+            movesWithoutCapture++;
+        }
+
+        // check if the move will promote a piece to a king
+        // if the move will promote then call CheckersPiece.promote()
+        if (checkersMove.getGoalRow() == 0 || checkersMove.getGoalRow() == 7) {
+            // get the piece at the destination
+            CheckersPiece piece = (CheckersPiece) board.getPieceAt(checkersMove.getGoalRow(), checkersMove.getGoalColumn());
+            piece.promote();
+        }
 
         CheckersPiece piece = (CheckersPiece) board.getPieceAt(originRow, originCol);
         board.updateBoard(checkersMove, piece);
@@ -346,8 +350,8 @@ public class CheckersGameLogic implements IGameLogic {
      */
     public boolean checkCaptureIsAvailable(CheckersMove move) {
         // Calculate the row and column differences of the move.
-        int rowDiff = move.getGoalRow() - move.getFromRow();
-        int colDiff = move.getGoalColumn() - move.getFromColumn();
+        int rowDiff = move.getGoalRow() - move.getOriginRow();
+        int colDiff = move.getGoalColumn() - move.getOriginColumn();
 
         // A capture move must move exactly two cells diagonally.
         if (rowDiff != 2 || colDiff != 2) {
@@ -355,11 +359,11 @@ public class CheckersGameLogic implements IGameLogic {
         }
 
         // Calculate the coordinates of the cell in the middle of the move.
-        int midRow = (move.getFromRow() + move.getGoalRow()) / 2;
-        int midCol = (move.getFromColumn() + move.getGoalColumn()) / 2;
+        int midRow = (move.getOriginRow() + move.getGoalRow()) / 2;
+        int midCol = (move.getOriginColumn() + move.getGoalColumn()) / 2;
 
         // Get the moving piece and the piece in the middle cell.
-        Piece movingPiece = board.getPieceAt(move.getFromRow(), move.getFromColumn());
+        Piece movingPiece = board.getPieceAt(move.getOriginRow(), move.getOriginColumn());
         Piece jumpedPiece = board.getPieceAt(midRow, midCol);
 
         // If there is no piece in the middle, it is not a capture move.
