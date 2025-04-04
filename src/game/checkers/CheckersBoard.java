@@ -24,13 +24,13 @@ public class CheckersBoard extends Board {
     public void updateBoard(Move move, Piece piece) {
         CheckersMove checkersMove = (CheckersMove) move;
 
-        int fromRow = checkersMove.getFromRow();
-        int fromCol = checkersMove.getFromColumn();
-        int toRow = checkersMove.getGoalRow();
-        int toCol = checkersMove.getGoalColumn();
+        int originRow = checkersMove.getFromRow();
+        int originCol = checkersMove.getFromColumn();
+        int goalRow = checkersMove.getGoalRow();
+        int goalCol = checkersMove.getGoalColumn();
 
-        setPieceAt(fromRow, fromCol, new NullPiece()); // delete original
-        setPieceAt(toRow, toCol, piece);
+        setPieceAt(originRow, originCol, new NullPiece()); // delete original
+        setPieceAt(goalRow, goalCol, piece);
     }
 
     @Override
