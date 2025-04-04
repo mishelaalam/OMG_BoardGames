@@ -24,8 +24,8 @@ public class CheckersBoard extends Board {
     public void updateBoard(Move move, Piece piece) {
         CheckersMove checkersMove = (CheckersMove) move;
 
-        int originRow = checkersMove.getFromRow();
-        int originCol = checkersMove.getFromColumn();
+        int originRow = checkersMove.getOriginRow();
+        int originCol = checkersMove.getOriginColumn();
         int goalRow = checkersMove.getGoalRow();
         int goalCol = checkersMove.getGoalColumn();
 
