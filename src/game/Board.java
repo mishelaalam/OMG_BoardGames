@@ -13,6 +13,7 @@ public abstract class Board {
     public Board(int rows, int columns) {
         this.rows = rows;
         this.columns = columns;
+        this.grid = new Piece[rows][columns];
         for (int i = rows - 1; i >= 0; i--) {
             for (int j = columns - 1; j >=0; j--) {
                 this.grid[i][j] = new NullPiece();
@@ -62,7 +63,7 @@ public abstract class Board {
      * @param piece The piece we want to move
      */
     public void updateBoard(Move move, Piece piece) {
-        setPieceAt(move.getToRow(), move.getToColumn(), piece);
+        setPieceAt(move.getGoalRow(), move.getGoalColumn(), piece);
     }
 
     // overloading method for checkers move specifically?

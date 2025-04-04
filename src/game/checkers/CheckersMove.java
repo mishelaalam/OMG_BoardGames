@@ -46,12 +46,12 @@ public class CheckersMove extends Move {
 
 
 
-    /**
-     * Returns a string representation of this move.
-     * @return a string in the format "Move from (fromRow, fromCol) to (toRow, toCol)"
-     */
-    @Override
-    public String toString() {
-        return "Move from (" + originRow + ", " + originColumn + ") to (" + getGoalRow() + ", " + getGoalColumn() + ")";
-    }
+//    /**
+//     * Returns a string representation of this move.
+//     * @return a string in the format "Move from (fromRow, fromCol) to (toRow, toCol)"
+//     */
+//    @Override
+//    public String toString() {
+//        return "Move from (" + originRow + ", " + originColumn + ") to (" + getGoalRow() + ", " + getGoalColumn() + ")";
+//    }
 }

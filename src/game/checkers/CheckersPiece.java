@@ -18,17 +18,17 @@ public class CheckersPiece extends Piece {
         this.isKing = false;
     }
 
-    @Override
-    public String toString() {
-        if (isAlive && !isKing) {
-            return String.valueOf(this.getPlayerNum());
-        } else if (isAlive && isKing) {
-            return "K" + this.getPlayerNum();
-        }
-
-        return "*"; // BETTER YET, WHEN A PIECE DIES,
-                    // JUST CREATE ANOTHER NULL PIECE AND REPLEACE IT THERE
-    }
+//    @Override
+//    public String toString() {
+//        if (isAlive && !isKing) {
+//            return String.valueOf(this.getPlayerNum());
+//        } else if (isAlive && isKing) {
+//            return "K" + this.getPlayerNum();
+//        }
+//
+//        return "*"; // BETTER YET, WHEN A PIECE DIES,
+//                    // JUST CREATE ANOTHER NULL PIECE AND REPLEACE IT THERE
+//    }
 
     /**
      * Promotes this checker piece.
@@ -56,7 +56,5 @@ public class CheckersPiece extends Piece {
         return isKing;
     }
 
-//    public void setKing(boolean king) {
-//        isKing = king;
-//    }
+
 }
