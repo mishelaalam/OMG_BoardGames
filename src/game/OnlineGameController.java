@@ -17,7 +17,7 @@ public class OnlineGameController extends AbstractGameController {
     // changing to
     //public OnlineGameController(Match match, int rows, int columns) {
     //  Game gameType = match.getGame;
-    //  super(match.getUser1, match.getUser2, gameType, rows, columns);
+    //  super(match.getUser1(), match.getUser2(), gameType, rows, columns);
     //}
 
 }
