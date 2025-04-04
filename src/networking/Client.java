@@ -64,11 +64,8 @@ public class Client {
 
                 // Load user data
                 loadUserData(user);
-            } else {
-                System.out.println("Invalid password for user: " + username);
+
             }
-        } else {
-            System.out.println("User not found: " + username);
         }
     }
 
@@ -256,9 +253,6 @@ public class Client {
      */
     public void onMatchFound(Match match) {
 
-
-        // Notify the server
-        System.out.println("Match details synced with server");
     }
 
     /**
@@ -276,8 +270,8 @@ public class Client {
      *
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
-    public List<String> requestTopPlayers(String gameType) {
-        return server.getTopPlayers(gameType);
+    public ArrayList<AbstractELORanking> requestTopPlayers(String gameType) {
+        return server.getPlayersRankings(gameType, this);
     }
 
 
@@ -298,9 +292,9 @@ public class Client {
      *
      * function to call the server method of getting player ranking from database
      */
-    public void requestPlayerRanking(String playerId) {
-        AbstractELORanking ranking = server.getPlayerRanking(playerId);
-        System.out.println(playerId + " in ranked at " + ranking);
+    public AbstractELORanking requestPlayerRanking(String playerId) {
+        return server.getPlayerRanking(this);
+
     }
 
     /**

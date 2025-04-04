@@ -84,8 +84,8 @@ public class Server {
 
             if (matchFound) {
                 Match latestMatch = activeMatches.get(activeMatches.size() - 1);
-                System.out.println(latestMatch.getUser1().getPlayerID() + // this might have error since temporaryPlayerClass in matchmaking is out of date
-                        " vs " + latestMatch.getUser2().getPlayerID()); // this might have error since temporaryPlayerClass in matchmaking is out of date
+                
+                 // this might have error since temporaryPlayerClass in matchmaking is out of date
             }
         }
     }
@@ -96,8 +96,12 @@ public class Server {
      *
      * this function is a getter for getting the top 10 player on the leaderboard (mainly for UI)
      */
-    public List<String> getTopPlayers(String gameType) {
-        return data.getTopPlayers(gameType); // do we need this we think?
+    public ArrayList<AbstractELORanking> getPlayersRankings(String gameType, Client client) {
+        ArrayList<AbstractELORanking> storage = new ArrayList<>();
+        for(String username: data.getDatabase().keySet()){
+            storage.add((AbstractELORanking) data.getDatabase().get(username).get("Elo"));
+        }
+        return storage;
     }
 
     /**
@@ -113,13 +117,13 @@ public class Server {
     }
 
     /**
-     * @param playerId - the requested player id's ranking
+     * @param client - the client of the requested player
      * @return the player ranking of said player
      *
      * function to get the player ranking from database to be used by client
      */
-    public AbstractELORanking getPlayerRanking(String playerId) {
-        return data.getPlayerRanking(playerId);
+    public AbstractELORanking getPlayerRanking(Client client) {
+        return (AbstractELORanking) data.getDatabase().get(client.user.getUsername()).get("Elo");
     }
 
     /**

@@ -30,6 +30,7 @@ public class Data {
         database.get(username).put("OnlinematchHistory", new HashMap<GameType, Queue<MatchResult>>(4));
         database.get(username).put("LocalmatchHistory", new HashMap<GameType, Queue<MatchResult>>(4));
         database.get(username).put("playerRecords", new HashMap<GameType, PlayerRecord>());
+        database.get(username).put("OnlineStatus", onlineStatus.ONLINE);
     }
 
     public HashMap<String, HashMap<String, Object>> getDatabase() {
