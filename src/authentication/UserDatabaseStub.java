@@ -25,7 +25,7 @@ public class UserDatabaseStub {
      * Adds a user to the database
      * @param username The user's username
      * @param userData The user information List containing the user's email at index one, and the
-     *                 user's password at index two
+     *                 user's password at index two, and online status at index three
      */
     protected void addUser(String username, List<String> userData) {
         database.put(username, userData);
@@ -150,5 +150,41 @@ public class UserDatabaseStub {
      */
     protected Map<String, List<String>> getDatabase() {
         return this.database;
+    }
+
+    /**
+     * Retrieves the online status for a user
+     * @param username The username of the user whose online status is to be retrieved.
+     * @return The online status of the user, or null if the user does not exist in the database.
+     */
+    protected String getOnlineStatus(String username) {
+        // If the username exists in the database, return the online status associated with the username
+        if (database.containsKey(username)) {
+            System.out.println("Online status successfully retrieved");
+            return database.get(username).get(2);
+            // If the username does not exist in the database, return null
+        } else {
+            System.out.println("User " + username + " does not exist in the database");
+            return null;
+        }
+    }
+
+    /**
+     * Sets the online status for a user, will include online, offline, away, busy
+     *
+     * @param username The username of the user whose online status is to be set.
+     * @param status The new online status to be set for the user.
+     * @return The status that was set if the user exists in the database, otherwise null.
+     */
+    protected String setOnlineStatus(String username, String status) {
+        // If the username exists in the database, set the online status to the status provided
+        if (database.containsKey(username)) {
+            database.get(username).set(2, status);
+            System.out.println("Online status successfully set to " + status);
+            return status;
+        } else {
+            System.out.println("User " + username + " does not exist in the database");
+            return null;
+        }
     }
 }
