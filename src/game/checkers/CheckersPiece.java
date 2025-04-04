@@ -20,11 +20,11 @@ public class CheckersPiece extends Piece {
 
     @Override
     public String toString() {
-//        if (isAlive && !isKing) {
-//            return "you guys decideee";
-//        } else if (isAlive && isKing) {
-//            return "adfa";
-//        }
+        if (isAlive && !isKing) {
+            return String.valueOf(this.getPlayerNum());
+        } else if (isAlive && isKing) {
+            return "K" + this.getPlayerNum();
+        }
 
         return "*"; // BETTER YET, WHEN A PIECE DIES,
                     // JUST CREATE ANOTHER NULL PIECE AND REPLEACE IT THERE
@@ -56,7 +56,7 @@ public class CheckersPiece extends Piece {
         return isKing;
     }
 
-    public void setKing(boolean king) {
-        isKing = king;
-    }
+//    public void setKing(boolean king) {
+//        isKing = king;
+//    }
 }

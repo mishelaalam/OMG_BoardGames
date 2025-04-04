@@ -1,6 +1,5 @@
 package game;
 
-import game.checkers.CheckersMove;
 
 public abstract class Board {
     private final int rows; // Number of rows for the board
@@ -44,15 +43,8 @@ public abstract class Board {
      * set grid
      *
      */
-    public void setGrid(Piece[][] grid1){
-        grid = grid1;
-    }
 
     @Override
-    /**
-     * prints as string for communication with multiplayer
-     *
-     */
     public String toString() {
         String output = "";
         for(Piece[] rowpieces: grid){
@@ -63,12 +55,14 @@ public abstract class Board {
         }
         return output;
     }
-    /**
-     * given the row and column for insert, updates board as long as valid (done in other classes)
-     *
-     */
-    public void updateBoard(int row, int col) {
 
+    /**
+     * Modifies the grid of the board to reflect a change in the position of a given piece
+     * @param move The move made from a player, which contains the desired coordinates of a piece
+     * @param piece The piece we want to move
+     */
+    public void updateBoard(Move move, Piece piece) {
+        setPieceAt(move.getToRow(), move.getToColumn(), piece);
     }
 
     // overloading method for checkers move specifically?
@@ -76,10 +70,22 @@ public abstract class Board {
         // calls getPieceAt and setPieceAt
     //}
 
+    /**
+     * Retrieves the piece at a given coordinate
+     * @param row The row coordinate of the piece we want to get
+     * @param column The column coordinate of the piece we want to get
+     * @return The piece at the specified position
+     */
     public Piece getPieceAt(int row, int column) {
         return this.grid[row][column];
     }
 
+    /**
+     * Sets the piece at a given coordinate
+     * @param row The row coordinate which we want to set the piece at
+     * @param column The column coordinate which we want to set the piece at
+     * @param piece The piece we want to set at the specified position
+     */
     public void setPieceAt(int row, int column, Piece piece) {
         this.grid[row][column] = piece;
     }
