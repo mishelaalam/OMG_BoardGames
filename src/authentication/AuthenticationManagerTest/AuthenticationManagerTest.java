@@ -4,7 +4,10 @@ import authentication.AuthenticationManager;
 import authentication.UserDatabaseStub;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.w3c.dom.ls.LSOutput;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -67,4 +70,21 @@ class AuthenticationManagerTest {
 
         assertFalse(failedAttempts.containsKey("Alice"), "Failed attempts should reset after max attempts");
     }
+
+    @Test
+    void sendFailLoginNotification_checkIfSend() {
+        ByteArrayOutputStream sampleCase = new ByteArrayOutputStream();
+        PrintStream out = System.out;
+        System.setOut(new PrintStream(sampleCase));
+
+        authManager.sendFailedLoginNotification("nooo@nooooooo.com");
+
+        System.setOut(out);
+
+        String output = sampleCase.toString();
+
+        assertTrue(output.contains("nooo@nooooooo.com"),
+                "Expected same output with correct email address");
+    }
+
 }
