@@ -174,32 +174,57 @@ public class CheckersGameLogic implements IGameLogic {
 
     @Override
     public boolean isValidMove(Move move) {
+
         CheckersMove checkersMove = (CheckersMove) move;
+        Player activePlayer = board.currentlyMoving();      // the player executing checkersMove
+
+        // variables for readability
         int originRow = checkersMove.getOriginRow();
         int originCol = checkersMove.getOriginColumn();
         int goalRow = checkersMove.getGoalRow();
         int goalCol = checkersMove.getGoalColumn();
+        int rowDiff = goalRow - originRow;
+        int colDiff = goalCol - originCol;
 
-        // first checking if destination is a red square
-        if (checkRed(goalRow, goalCol)) {
+        CheckersPiece activePiece = (CheckersPiece)(board.getPieceAt(originRow,originCol));
+
+        if(goalRow > 7 || goalCol > 7){ // squares beyond the 8x8 grid cannot be moved to
+            return false;
+        }else if(checkRed(goalRow,goalCol)){  // red squares can never be moved to
+            return false;
+        } else if (activePlayer != activePiece.getOwner()) { // pieces not owned by the active player cannot be moved during said player's turn
+            return false;
+        } else if (!(board.getPieceAt(goalRow,goalCol) instanceof NullPiece)) { // pieces cannot move to occupied squares
             return false;
         }
 
-        // case for valid non-capturing move to an empty spot one row ahead + one col to left or right (kings are exceptions not accounted for yet)
-        if ((goalRow == originRow + 1) && ((goalCol == originCol + 1) || (goalCol == originCol - 1))) {
-            if (board.getPieceAt(goalRow, goalCol) instanceof NullPiece) {
+        // exhaustively defining explicitly valid move conditions -> anything not fitting these conditions is invalid
+
+        if(activePiece.getPlayerNum() == 1){     // if the moving piece is white (starting at bottom of checkerboard)
+            if(rowDiff == 1 && (colDiff == 1 || colDiff == -1)){ // valid move one row forward + one column to the left or right
                 return true;
-            } else if (board.getPieceAt(goalRow, goalCol).getPlayerNum() == board.getPieceAt(originRow, originCol).getPlayerNum()) { // could you switch this logic to check piece colour instead of owner?
-                // player tries to move piece onto a position occupied by their own piece
-                return false;
-            } else { // reached when goal position occupied by enemy piece
-                CheckersMove potentialMove1 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol + 1);
-                CheckersMove potentialMove2 = new CheckersMove(goalRow, goalCol, goalRow + 1, goalCol - 1);
-                // no successive valid moves available, capture is impossible
-                return isValidMove(potentialMove1) || isValidMove(potentialMove2);
+            } else if (rowDiff == 2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both white kings and non-kings
+                return true;
+            } else if(rowDiff == -1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
+                return true;
+            } else if (rowDiff == -2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
+                return true;
+            }
+        } else if (activePiece.getPlayerNum() == 2) {   // if the moving piece is red (starting at bottom of checkerboard)
+            if(rowDiff == -1 && (colDiff == 1 || colDiff == -1)){ // valid move one row forward + one column to the left or right
+                return true;
+            } else if (rowDiff == -2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both red kings and non-kings
+                return true;
+            } else if(rowDiff == 1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
+                return true;
+            } else if (rowDiff == 2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
+                return true;
             }
         }
-        return false;
+
+        return false;   //explicit valid and invalid cases handled, everything else is invalid
+
+
     }
 
 
