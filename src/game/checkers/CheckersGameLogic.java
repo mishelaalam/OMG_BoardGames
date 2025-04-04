@@ -245,29 +245,41 @@ public class CheckersGameLogic implements IGameLogic {
 
         CheckersPiece activePiece = (CheckersPiece)(board.getPieceAt(originRow,originCol));
 
-        // explicit denial conditions
-        if(checkRed(goalRow, goalCol)){ // pieces can never be on red squares
+        if(goalRow > 7 || goalCol > 7){ // squares beyond the 8x8 grid cannot be moved to
             return false;
-        } else if ((goalRow < originRow) && !activePiece.isKing()) {   // non-king pieces can never move backwards
+        }else if(checkRed(goalRow,goalCol)){  // red squares can never be moved to
             return false;
-        } else if (activePiece.getOwner() != activePlayer) {    // pieces not belonging to the player cannot be moved by said player
+        } else if (activePlayer != activePiece.getOwner()) { // pieces not owned by the active player cannot be moved during said player's turn
             return false;
-        }else if(goalCol > 7 || goalRow > 7 || goalCol < 0 || goalRow < 0 ){   // board is an 8x8 grid
-            return false;
-        }else if (originRow == goalRow) {   //  pieces can never be moved purely horizontally in a move
-            return false;
-        }else if(rowDiff > 2 || colDiff > 2){   // pieces can NEVER move more than two spaces diagonally or horizontally in one move
+        } else if (!(board.getPieceAt(goalRow,goalCol) instanceof NullPiece)) { // pieces cannot move to occupied squares
             return false;
         }
 
-        // explicitly valid conditions
+        // exhaustively defining explicitly valid move conditions -> anything not fitting these conditions is invalid
 
-        if(rowDiff == 1 && colDiff == 1){
-            if(!activePiece.isKing() && goalRow < originRow)
+        if(activePiece.getPlayerNum() == 1){     // if the moving piece is white (starting at bottom of checkerboard)
+            if(rowDiff == 1 && (colDiff == 1 || colDiff == -1)){ // valid move one row forward + one column to the left or right
+                return true;
+            } else if (rowDiff == 2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both white kings and non-kings
+                return true;
+            } else if(rowDiff == -1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
+                return true;
+            } else if (rowDiff == -2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
+                return true;
+            }
+        } else if (activePiece.getPlayerNum() == 2) {   // if the moving piece is red (starting at top of checkerboard)
+            if(rowDiff == -1 && (colDiff == 1 || colDiff == -1)){ // valid move one row forward + one column to the left or right
+                return true;
+            } else if (rowDiff == -2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both red kings and non-kings
+                return true;
+            } else if(rowDiff == 1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
+                return true;
+            } else if (rowDiff == 2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
+                return true;
+            }
         }
 
-        return false;   // explicit valid and invalid cases handled, everything else is invalid
-
+        return false;   //explicit valid and invalid cases handled, everything else is invalid
 
 
     }
