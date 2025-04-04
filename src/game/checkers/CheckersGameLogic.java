@@ -75,8 +75,6 @@ public class CheckersGameLogic implements IGameLogic {
             CheckersMove checkersMove = new CheckersMove(row, col, row, col);
             board.updateBoard(checkersMove, new NullPiece());
 
-            // reset movesWithoutCapture counter
-            movesWithoutCapture = 0;
         }
     }
 
