@@ -27,8 +27,9 @@ public interface IGameLogic {
     /**
      * Checks if a move the user wants to make is valid before reflecting it on the board (called before calling updateBoard)
      * @param move The move we want to check if it is valid
+     * @param activePlayer The player that has just made the move
      * @return True if the move is valid, False otherwise
      */
-    boolean isValidMove(Move move);
+    boolean isValidMove(Move move, Player activePlayer);
 
 }
