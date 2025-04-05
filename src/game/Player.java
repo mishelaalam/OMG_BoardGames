@@ -4,8 +4,8 @@ import utilities.User;
 
 /**
  * Represents a player in the game.
- * Each player has a unique username, a player number, and flags indicating
- * whether it's their turn or if they have won the game.
+ * <p>Each player has a unique username, a player number, and flags indicating
+ * whether it's their turn or if they have won the game.</p>
  */
 public class Player {
 
