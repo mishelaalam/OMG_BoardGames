@@ -1,7 +1,15 @@
 package authentication;
 
 import authentication.OTPGeneratorFiles.OTPGenerator;
+import matchmaking.MatchRequest;
+import matchmaking.eloranking.AbstractELORanking;
+import networking.Client;
+import networking.Data;
+import networking.onlineStatus;
+import utilities.User;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 
 import static authentication.EmailServiceStub.sendEmail;
@@ -10,14 +18,14 @@ public class AuthenticationManager {
 
     // Maximum number of login attempts before triggering a notification
     final int MAX_LOGIN_ATTEMPTS = 3;
-    private final UserDatabaseStub database;
+    private Client client;
 
     // Map to track the number of failed login attempts for each user
     private final Map<String, Integer> failedAttempts;
 
 
-    public AuthenticationManager(UserDatabaseStub database, Map<String, Integer> failedAttempts) {
-        this.database = database;
+    public AuthenticationManager(Client client, Map<String, Integer> failedAttempts) {
+        this.client = client;
         this.failedAttempts = failedAttempts;
     }
 
@@ -37,16 +45,18 @@ public class AuthenticationManager {
      */
     public boolean login(String username, String password) {
         // check if username exist
-        if (!database.getDatabase().containsKey(username)) {
+        if (!client.getData().getDatabase().containsKey(username)) {
             System.out.println("User " + username + " not found");
             return false;
         }
 
         // verify credentials
-        String storedPassword = database.getUserPassword(username);
+        String storedPassword = (String) client.getData().getDatabase().get(username).get("Password");
         if (storedPassword.equals(password)) {
             System.out.println("Login successful!");
-            database.setOnlineStatus(username, "online");
+            User user = new User(username, (String) client.getData().getDatabase().get(username).get("Email"), (String) client.getData().getDatabase().get(username).get("Password"), client.getServerIP(), client.getPort(), (ArrayList<AbstractELORanking>) client.getData().getDatabase().get(username).get("Elo"), new HashMap<String, MatchRequest>());
+            client.setUser(user);
+            user.setOnlinestatus(onlineStatus.ONLINE);
             return true;
 
         } else {
@@ -55,7 +65,7 @@ public class AuthenticationManager {
             failedAttempts.put(username, attempts);
 
             if (attempts >= MAX_LOGIN_ATTEMPTS) {
-                String email = database.getUserEmail(username);
+                String email = (String) client.getData().getDatabase().get(username).get("Email");
                 notifyOfThreeFailedLogins(email);
 
                 // reset after notifying
@@ -68,8 +78,9 @@ public class AuthenticationManager {
     }
 
     public boolean logout(String username) {
-        if (database.getOnlineStatus(username).equals("online")) {
-            database.setOnlineStatus(username, "offline");
+        if (client.getOnlineStatus().equals(onlineStatus.ONLINE)) {
+            client.getUser().setOnlinestatus(onlineStatus.OFFLINE);
+            client.setUser(null);
             return true;
         }
         return false; // user is not logged in
@@ -87,7 +98,7 @@ public class AuthenticationManager {
      * @param username
      */
     public void notifyOfThreeFailedLogins(String username) {
-        String email = database.getUserEmail(username);
+        String email = (String) client.getData().getDatabase().get(username).get("Email");
 
         if (failedAttempts.getOrDefault(username, 0) == MAX_LOGIN_ATTEMPTS) {
             String subject = "Failed login attempts.";

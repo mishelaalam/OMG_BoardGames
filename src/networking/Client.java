@@ -23,6 +23,18 @@ public class Client {
         this.networkManager = new NetworkManager();
     }
 
+    public int getPort() {
+        return port;
+    }
+
+    public String getServerIP() {
+        return serverIP;
+    }
+
+    public Server getServer() {
+        return server;
+    }
+
     // Constructor with parameters
     public Client(User user, String serverIP, int port) {
         this.serverIP = serverIP;
@@ -35,6 +47,14 @@ public class Client {
 
     public void setData(Data data) {
         this.data = data;
+    }
+
+    public Data getData() {
+        return data;
+    }
+
+    public User getUser() {
+        return user;
     }
 
     public void setPort(int port) {
@@ -68,6 +88,7 @@ public class Client {
             }
         }
     }
+
 
     private void loadUserData(User user) {
         // Load user data from the User object
@@ -219,6 +240,37 @@ public class Client {
                 // Update local username
         }
     }
+    public void changeEmail(String newEmail) {
+            // Get my user data
+            HashMap<String, Object> myUserData = data.getDatabase().get(user.getUsername());
+            // Update username in User object
+            user.setEmail(newEmail);
+
+            // Move data to new key in database
+            data.getDatabase().get(user.getUsername()).remove("Email");
+            data.getDatabase().get(user.getUsername()).put("Email", newEmail);
+            // Update local username
+        }
+    public void changePassword(String password) {
+        // Get my user data
+        // Update username in User object
+        user.setPassword(password);
+
+        // Move data to new key in database
+        data.getDatabase().get(user.getUsername()).remove("Password");
+        data.getDatabase().get(user.getUsername()).put("Password", password);
+        // Update local username
+    }
+        public boolean checkUserEmail(String email){
+        Set<String> usersnames = data.getDatabase().keySet();
+        for(String users: usersnames){
+            if(data.getDatabase().get(users).get("Email").equals(email)){
+                return true;
+            }
+
+        }
+        return true;
+        }
 
     public void deleteAccount(String username, String password) {
         if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
