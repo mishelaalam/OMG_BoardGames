@@ -22,7 +22,7 @@ public interface IGameLogic {
      * @param move The move made and is to be reflected on the board
      * @param player The player who made the move
      */
-    void updateBoard(Move move, Player player);
+    void updateBoard(Move move, Player player); // was void updateBoard(int row, int column)
 
     /**
      * Checks if a move the user wants to make is valid before reflecting it on the board (called before calling updateBoard)

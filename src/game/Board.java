@@ -39,7 +39,7 @@ public abstract class Board {
      * get grid
      *
      */
-    public Piece[][] getGrid() {return this.grid;}
+//    public Piece[][] getGrid() {return this.grid;}
     /**
      * set grid
      *
