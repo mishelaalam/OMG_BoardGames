@@ -25,37 +25,15 @@ public class Connect4GameLogic implements IGameLogic {
         return checkVertical(player) || checkLeftDiagonal(player) || checkRightDiagonal(player) || checkHorizontal(player);
     }
 
-//    private boolean checkVertical(Player player) {
-//        boolean isWin = true;
-//        int rowsaved = -1;
-//        int colsaved = -1;
-//        int id = player.getPlayerNum();
-//        Piece[][] grid = board.getGrid();
-//        for (Piece[] rows : grid) {
-//            rowsaved += 1;
-//            for (int x = 0; x >= board.getCols(); x++) {
-//                Piece rowpiece = rows[x];
-//                if (rowpiece.getPlayerNum() == id) {
-//                    for (int y = 1; x <= 3; x++) {
-//                        try {
-//                            if (board.getPieceAt(rowsaved + y, x).getPlayerNum() != id) {
-//                                isWin = false;
-//                            }
-//                        } catch (ArrayIndexOutOfBoundsException exception) {
-//                            continue;
-//                        }
-//                    }
-//                    if (isWin) {
-//                        return isWin;
-//                    }
-//                    isWin = true;
-//                }
-//
-//            }
-//
-//        }
-//        return false;
-//    }
+    /**
+     * Checks for a vertical win condition for the specified player.
+     * A vertical win occurs when four of the player's pieces are placed consecutively
+     * in the same column.
+     *
+     * @param player The player for whom to check the win condition.
+     * @return true if a vertical win is found; false otherwise.
+     */
+
     private boolean checkVertical(Player player) {
         int id = player.getPlayerNum();
         int rows = board.getRows();
@@ -77,6 +55,14 @@ public class Connect4GameLogic implements IGameLogic {
         return false;
     }
 
+    /**
+     * Checks for a left diagonal win condition (↘ direction) for the specified player.
+     * A left diagonal win occurs when four of the player's pieces are placed consecutively
+     * from top-left to bottom-right.
+     *
+     * @param player The player for whom to check the win condition.
+     * @return true if a left diagonal win is found; false otherwise.
+     */
     private boolean checkLeftDiagonal(Player player) {
         int id = player.getPlayerNum();
         int rows = board.getRows();
@@ -98,40 +84,14 @@ public class Connect4GameLogic implements IGameLogic {
         return false;
     }
 
-
-
-//    private boolean checkLeftDiagonal(Player player) {
-//        boolean isWin = true;
-//        int rowsaved = -1;
-//        int colsaved = -1;
-//        int id = player.getPlayerNum();
-//        Piece[][] grid = board.getGrid();
-//        for (Piece[] rows : grid) {
-//            rowsaved += 1;
-//            for (int x = 0; x >= board.getCols(); x++) {
-//                Piece rowpiece = rows[x];
-//                if (rowpiece.getPlayerNum() == id) {
-//                    for (int y = 1; x <= 3; x++) {
-//                        try {
-//                            if (board.getPieceAt(rowsaved + y, x + y).getPlayerNum() != id) {
-//                                isWin = false;
-//                            }
-//                        } catch (ArrayIndexOutOfBoundsException exception) {
-//                            continue;
-//                        }
-//                    }
-//                    if (isWin) {
-//                        return isWin;
-//                    }
-//                    isWin = true;
-//                }
-//
-//            }
-//
-//        }
-//        return false;
-//    }
-
+    /**
+     * Checks for a right diagonal win condition (↙ direction) for the specified player.
+     * A right diagonal win occurs when four of the player's pieces are placed consecutively
+     * from top-right to bottom-left.
+     *
+     * @param player The player for whom to check the win condition.
+     * @return true if a right diagonal win is found; false otherwise.
+     */
     private boolean checkRightDiagonal(Player player) {
         int id = player.getPlayerNum();
         int rows = board.getRows();
@@ -153,38 +113,14 @@ public class Connect4GameLogic implements IGameLogic {
         return false;
     }
 
-//    private boolean checkRightDiagonal(Player player) {
-//        boolean isWin = true;
-//        int rowsaved = -1;
-//        int colsaved = -1;
-//        int id = player.getPlayerNum();
-//        Piece[][] grid = board.getGrid();
-//        for (Piece[] rows : grid) {
-//            rowsaved += 1;
-//            for (int x = 0; x >= board.getCols(); x++) {
-//                Piece rowpiece = rows[x];
-//                if (rowpiece.getPlayerNum() == id) {
-//                    for (int y = 1; x <= 3; x++) {
-//                        try {
-//                            if (board.getPieceAt(rowsaved + y, x - y).getPlayerNum() != id) {
-//                                isWin = false;
-//                            }
-//                        } catch (ArrayIndexOutOfBoundsException exception) {
-//                            continue;
-//                        }
-//                    }
-//                    if (isWin) {
-//                        return isWin;
-//                    }
-//                    isWin = true;
-//                }
-//
-//            }
-//
-//        }
-//        return false;
-//    }
-
+    /**
+     * Checks for a horizontal win condition for the specified player.
+     * A horizontal win occurs when four of the player's pieces are placed consecutively
+     * in the same row.
+     *
+     * @param player The player for whom to check the win condition.
+     * @return true if a horizontal win is found; false otherwise.
+     */
     private boolean checkHorizontal(Player player) {
         int id = player.getPlayerNum();
         int rows = board.getRows();
@@ -206,38 +142,6 @@ public class Connect4GameLogic implements IGameLogic {
         return false;
     }
 
-
-//    private boolean checkHorizontal(Player player) {
-//        boolean isWin = true;
-//        int rowsaved = -1;
-//        int colsaved = -1;
-//        int id = player.getPlayerNum();
-//        Piece[][] grid = board.getGrid();
-//        for (Piece[] rows : grid) {
-//            rowsaved += 1;
-//            for (int x = 0; x >= board.getCols(); x++) {
-//                Piece rowpiece = rows[x];
-//                if (rowpiece.getPlayerNum() == id) {
-//                    for (int y = 1; x <= 3; x++) {
-//                        try {
-//                            if (board.getPieceAt(rowsaved, x + y).getPlayerNum() != id) {
-//                                isWin = false;
-//                            }
-//                        } catch (ArrayIndexOutOfBoundsException exception) {
-//                            continue;
-//                        }
-//                    }
-//                    if (isWin) {
-//                        return isWin;
-//                    }
-//                    isWin = true;
-//                }
-//
-//            }
-//
-//        }
-//        return false;
-//    }
 
 
     /**
@@ -266,19 +170,6 @@ public class Connect4GameLogic implements IGameLogic {
         board.updateBoard(move, new Connect4Piece(player, player.getPlayerNum()));
     }
 
-//    /**
-//     * Creates a new piece in the column selected by the user
-//     * And then calls updateBoard
-//     *
-//     * @param column
-//     * @param Connect4Piece
-//     */
-//    public void placePiece(int rowIndex, int column, Piece Connect4Piece, Piece[][] board) {
-//        if (isValidMove(rowIndex, column) && findFirstEmptySpace(board, column) > -1) {
-//            board[rowIndex][column] = Connect4Piece;
-//            updateBoard();
-//        }
-//    }
 
     /**
      * Searches the column the user has selected to find the null value at the bottom-most index
