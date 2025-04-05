@@ -1,16 +1,17 @@
 package authentication;
 
+import networking.Client;
 import utilities.User;
 
 import static authentication.ChangeType.*;
 
 public class ProfileManager {
 
-    private final UserDatabaseStub database;
+    private Client client;
     private final EmailServiceStub emailService;
 
-    public ProfileManager(UserDatabaseStub database, EmailServiceStub emailService) {
-        this.database = database;
+    public ProfileManager(Client client, EmailServiceStub emailService) {
+        this.client =  client;
         this.emailService = emailService;
     }
 
@@ -25,11 +26,10 @@ public class ProfileManager {
      * @throws NullPointerException if username is null or empty.
      */
     public boolean changeUsername(User user, String username) {
-        boolean exists = database.checkExistingUsername(username); //throws null pointer exception if empty/null
+        boolean exists = client.getData().getDatabase().containsKey(username); //throws null pointer exception if empty/null
         if (!exists) {
-            user.setUsername(username);
-            database.setUsername(user.getUsername(), username);
-            sendConfirmationEmail(user.getEmail(), USERNAME);
+            client.changeName(username);
+            sendConfirmationEmail((String) client.getData().getDatabase().get(username).get("Email"), USERNAME);
             return true;
         } else {
             System.out.println("Username already exists");
@@ -49,12 +49,11 @@ public class ProfileManager {
      * @throws NullPointerException if email is null or empty.
      */
     public boolean changeEmail(User user, String email) {
-        boolean exists = database.checkExistingEmail(email); //throws null pointer exception if empty/null
+        boolean exists = client.checkUserEmail(email); //throws null pointer exception if empty/null, I forgot this was neccessary so we will need to develop a way to do this
         if (!exists) {
-            user.setEmail(email);
-            database.setUserEmail(user.getUsername(), email);
+            client.changeEmail(email);
             // Send confirmation email
-            sendConfirmationEmail(user.getEmail(), EMAIL);
+            sendConfirmationEmail(email, EMAIL);
             return true;
         } else {
             System.out.println("Email already exists");
@@ -74,7 +73,7 @@ public class ProfileManager {
              */
     public void changePassword(User user, String newPassword) {
         // Authenticate user
-        String currentPw = database.getUserPassword(user.getUsername());
+        String currentPw = (String) client.getData().getDatabase().get(user.getUsername()).get("Password");
         if (currentPw == null) {
             throw new IllegalArgumentException("User not found in the database.");
         }
@@ -90,7 +89,7 @@ public class ProfileManager {
 
         // Update password in User class and UserDatabaseStub
         user.setPassword(newPassword);
-        database.setUserPassword(user.getUsername(), newPassword);
+        client.changePassword(newPassword);
 
         // Send confirmation email
         sendConfirmationEmail(user.getEmail(), PASSWORD);

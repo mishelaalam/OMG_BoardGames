@@ -19,6 +19,7 @@ public class Data {
     public void addUser(String username, String password, String email) {
         database.put(username, new HashMap<String, Object>());
         database.get(username).put("Connect4Rank", 0);
+        database.get(username).put("Password", password);
         database.get(username).put("TicTacToeRank", 0);
         database.get(username).put("CheckersRank", 0);
         database.get(username).put("Elo", new ArrayList<AbstractELORanking>());
