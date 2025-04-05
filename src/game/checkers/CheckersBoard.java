@@ -44,13 +44,13 @@ public class CheckersBoard extends Board {
     }
 
 
-    @Override
-    public String toString() {
-        return super.toString();
-    }
-
+//    @Override
+//    public String toString() {
+//        return super.toString();
+//    }
+//
     // Stub for currentlyMoving at the moment
-    public Player currentlyMoving() {
-        return new Player(new User("asad", "afdda", "3234", "234", "24234", 342, new ArrayList<>()), 1);
-    }
+//    public Player currentlyMoving() {
+//        return new Player(new User("asad", "afdda", "3234", "234", "24234", 342, new ArrayList<>()), 1);
+//    }
 }
