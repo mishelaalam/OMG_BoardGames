@@ -20,13 +20,11 @@ import utilities.User;
  * constructor based on the selected game type.</p>
  */
 public abstract class AbstractGameController {
-    private Player player1;
+    private final Player player1;
 
-    private Player player2;
+    private final Player player2;
 
     private IGameLogic gameLogic;
-
-    private Board board;
 
     /**
      * Creates an instance of the game controller that controls the progression of a game and tracks game state.
@@ -63,14 +61,15 @@ public abstract class AbstractGameController {
      */
     // TODO: CREATE THE GUI FOR THE GENERATED GAME AFTER THE CONSTRUCTOR IS CALLED (INSIDE OF THE GUI FILE)
     private void initializeGame(GameType gameType, int rows, int columns) {
+        Board board;
         if (gameType == GameType.TICTACTOE) {
-            this.board = new TicTacToeBoard(3, 3);
+            board = new TicTacToeBoard(3, 3);
             this.gameLogic = new TicTacToeGameLogic((TicTacToeBoard) board);
         } else if (gameType == GameType.CONNECT4) {
-            this.board = new Connect4Board(rows, columns);
+            board = new Connect4Board(rows, columns);
             this.gameLogic = new Connect4GameLogic((Connect4Board) board);
         } else {
-            this.board = new CheckersBoard(8, 8);
+            board = new CheckersBoard(8, 8);
             this.gameLogic = new CheckersGameLogic((CheckersBoard) board);
         }
     }

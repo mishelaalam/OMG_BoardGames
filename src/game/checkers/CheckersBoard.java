@@ -1,10 +1,6 @@
 package game.checkers;
 
 import game.*;
-import utilities.User;
-
-import java.util.ArrayList;
-
 
 /**
  * Represents a specific board for a checkers game.
