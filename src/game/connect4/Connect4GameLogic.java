@@ -226,7 +226,7 @@ public class Connect4GameLogic implements IGameLogic {
      * @return True if it is a valid move, False otherwise
      */
     @Override
-    public boolean isValidMove(Move move) {
+    public boolean isValidMove(Move move, Player activePlayer) {
         int row = move.getGoalRow();
         int column = move.getGoalColumn();
 
