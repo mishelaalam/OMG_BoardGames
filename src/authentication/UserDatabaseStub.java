@@ -25,7 +25,7 @@ public class UserDatabaseStub {
      * Adds a user to the database
      * @param username The user's username
      * @param userData The user information List containing the user's email at index one, and the
-     *                 user's password at index two
+     *                 user's password at index two, and online status at index three
      */
     protected void addUser(String username, List<String> userData) {
         database.put(username, userData);
@@ -74,12 +74,34 @@ public class UserDatabaseStub {
         else
             return null;
     }
+    /**
+     * Checks the database against the user inputted email for matching strings
+     * @param email
+     * @return true if the email is already associated with another account, false if otherwise
+     */
+    protected boolean checkExistingEmail(String email) {
+        if (email == null || email.isEmpty()) {
+            throw new NullPointerException("Email cannot be null or empty.");
+        }
+        for (List<String> userData : database.values()) {
+            if (!userData.isEmpty() && userData.get(0).equals(email)) {
+                return true; // Email exists
+            }
+        }
+        return false; // Email does not exist
+    }
 
     /**
-     * Set a user's username
-     * @param username The user's original username
-     * @param newUsername The user's new username
+     * Checks the database against user inputted username for matching strings
+     * @param username
+     * @return true if username is already being used by another account, false if otherwise
      */
+    protected boolean checkExistingUsername(String username) {
+        if (username == null || username.isEmpty()) {
+            throw new NullPointerException("Username cannot be null or empty.");
+        } else return database.containsKey(username);
+    }
+
     protected void setUsername(String username, String newUsername) {
         /* If the username exists in the database, put the new username with the value corresponding to the
         previous username, and remove the entry with the previous username
@@ -121,11 +143,48 @@ public class UserDatabaseStub {
             System.out.println("User " + username + " does not exist in the database");
     }
 
+
     /**
      * Retrieves the user authentication database
      * @return The database of users
      */
     protected Map<String, List<String>> getDatabase() {
         return this.database;
+    }
+
+    /**
+     * Retrieves the online status for a user
+     * @param username The username of the user whose online status is to be retrieved.
+     * @return The online status of the user, or null if the user does not exist in the database.
+     */
+    protected String getOnlineStatus(String username) {
+        // If the username exists in the database, return the online status associated with the username
+        if (database.containsKey(username)) {
+            System.out.println("Online status successfully retrieved");
+            return database.get(username).get(2);
+            // If the username does not exist in the database, return null
+        } else {
+            System.out.println("User " + username + " does not exist in the database");
+            return null;
+        }
+    }
+
+    /**
+     * Sets the online status for a user, will include online, offline, away, busy
+     *
+     * @param username The username of the user whose online status is to be set.
+     * @param status The new online status to be set for the user.
+     * @return The status that was set if the user exists in the database, otherwise null.
+     */
+    protected String setOnlineStatus(String username, String status) {
+        // If the username exists in the database, set the online status to the status provided
+        if (database.containsKey(username)) {
+            database.get(username).set(2, status);
+            System.out.println("Online status successfully set to " + status);
+            return status;
+        } else {
+            System.out.println("User " + username + " does not exist in the database");
+            return null;
+        }
     }
 }

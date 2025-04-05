@@ -11,7 +11,7 @@ public class OTPGenerator {
     }
 
     /**
-     * Generates a 6-digit one-time password for 2FA
+     * Generates a 5-digit one-time password for 2FA
      * @return A string representing the one time password
      */
     public static OTPGenerator createInstance(){
@@ -19,7 +19,7 @@ public class OTPGenerator {
     }
 
     protected String generateOTP() {
-        int otpLength = 6; // Defines the length of the OTP
+        int otpLength = 5; // Defines the length of the OTP
 
         // Defines the characters that can be used to generate the OTP
         String validCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";

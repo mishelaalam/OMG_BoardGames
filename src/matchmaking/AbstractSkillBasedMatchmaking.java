@@ -32,6 +32,10 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
         return gameType;
     }
 
+    public ArrayList<Match> getFindingOpponentMatches() {
+        return findingOpponentMatches;
+    }
+
     // The algorithm itself
 
     /**
@@ -49,7 +53,6 @@ public abstract class AbstractSkillBasedMatchmaking implements InterfaceSkillBas
             if (!match.isMatchFull() && match.getUser1() != null
                     && getDifference(player, match.getUser1()) <= threshold) {
                 match.setUser2(player);
-                match.setMatchFull(true);
                 findingOpponentMatches.remove(match);
                 return true;
             }

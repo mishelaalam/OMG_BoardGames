@@ -4,6 +4,8 @@ import authentication.OTPGeneratorFiles.OTPGenerator;
 
 import java.util.Map;
 
+import static authentication.EmailServiceStub.sendEmail;
+
 public class AuthenticationManager {
 
     // Maximum number of login attempts before triggering a notification
@@ -44,6 +46,7 @@ public class AuthenticationManager {
         String storedPassword = database.getUserPassword(username);
         if (storedPassword.equals(password)) {
             System.out.println("Login successful!");
+            database.setOnlineStatus(username, "online");
             return true;
 
         } else {
@@ -53,7 +56,7 @@ public class AuthenticationManager {
 
             if (attempts >= MAX_LOGIN_ATTEMPTS) {
                 String email = database.getUserEmail(username);
-                sendFailedLoginNotification(email);
+                notifyOfThreeFailedLogins(email);
 
                 // reset after notifying
                 failedAttempts.remove(username);
@@ -64,10 +67,35 @@ public class AuthenticationManager {
         }
     }
 
+    public boolean logout(String username) {
+        if (database.getOnlineStatus(username).equals("online")) {
+            database.setOnlineStatus(username, "offline");
+            return true;
+        }
+        return false; // user is not logged in
+    }
+
     public void sendFailedLoginNotification(String email){
         OTPGenerator generator = OTPGenerator.createInstance();
         generator.sendOTP(email);
     }
+
+    /**
+     * Sends an email through the email database stub that notifies a user that there have been 3 failed login attempts
+     * Sends it to the email associated with the username used in the login attempts
+     *
+     * @param username
+     */
+    public void notifyOfThreeFailedLogins(String username) {
+        String email = database.getUserEmail(username);
+
+        if (failedAttempts.getOrDefault(username, 0) == MAX_LOGIN_ATTEMPTS) {
+            String subject = "Failed login attempts.";
+            String body = "There have been 3 failed login attempts on your account.";
+            sendEmail(email, subject, body);
+        }
+    }
+
 
 
 }
