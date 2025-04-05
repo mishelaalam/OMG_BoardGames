@@ -171,27 +171,6 @@ public class Connect4GameLogic implements IGameLogic {
 
 
     /**
-     * Searches the column the user has selected to find the null value at the bottom-most index
-     * Makes the piece 'fall' to the bottom of the grid by searching from the bottom to the top
-     * of the grid
-     *
-     * @param board
-     * @param searchColumnIndex
-     * @return the index of the column where the first null value is located
-     */
-    public static int findFirstEmptySpace(Piece[][] board, int searchColumnIndex) {
-        int rowIndex = 0;
-        for (int i = board.length - 1; i >= 0; i--) {
-            if (board[i][searchColumnIndex] == null) {
-                rowIndex = i;
-                return rowIndex;
-            }
-        }
-        return -1;
-    }
-
-
-    /**
      * Check if the desired tile is an empty spot by checking if the piece at that coordinates is a NullPiece
      *
      * @param move The move made by the user

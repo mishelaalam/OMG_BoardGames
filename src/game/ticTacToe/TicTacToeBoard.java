@@ -1,8 +1,6 @@
 package game.ticTacToe;
 
 import game.Board;
-import game.Piece;
-import game.Player;
 import game.NullPiece;
 
 /**
