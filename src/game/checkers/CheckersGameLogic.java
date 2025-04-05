@@ -1,29 +1,24 @@
 package game.checkers;
-
 import game.*;
-
-import matchmaking.eloranking.AbstractELORanking;
 import game.Move;
-import utilities.User;
-
 import java.util.ArrayList;
 
 
 /**
- * The CheckersGameLogic class is responsible for the game logic of the checkers game.
- * It checks if the game is won, if the game is a draw, updates the board, checks if the move is valid, and checks if the player is black.
- * It implements the IGameLogic interface.
+ * The {@code CheckersGameLogic} class is responsible for implementing the game logic of a Checkers game.
+ * It checks for win conditions, draw conditions, validates moves, updates the board, and handles captures.
+ * It also tracks the history of recent moves and ensures the game ends if specific conditions are met.
  */
 public class CheckersGameLogic implements IGameLogic {
     CheckersBoard board;
 
     ArrayList<CheckersMove> Moves; // used to store move object
 
+
     /**
-     * Constructs a CheckersGameLogic object with the specified board.
+     * Constructs a {@code CheckersGameLogic} object with the specified {@code CheckersBoard}.
      *
-     * @param board
-     * @return a CheckersGameLogic object
+     * @param board the {@code CheckersBoard} to initialize the game logic with
      */
     public CheckersGameLogic(CheckersBoard board) {
         this.board = board;     // set the board
@@ -34,36 +29,19 @@ public class CheckersGameLogic implements IGameLogic {
      * array should only store history of 3 moves
      * when adding a new move to history, shift all elements to the left
      */
-    private CheckersMove[] recentMoves = new CheckersMove[3]; // init array of 3 moves
+    private final CheckersMove[] recentMoves = new CheckersMove[3]; // init array of 3 moves
 
     /**
      * counter for keeping track of amount of moves without a capture
      * if 40 moves occur without a capture, the game is a draw
      */
     private int movesWithoutCapture = 0; // init counter for moves without capture
-    /**
-     * boolean flag for state endGame
-     * if true, the game is over
-     */
-    private boolean endGame = false; // init endGame flag
 
     /**
-     * endGame method
-     * to end the game
-     * when called, sets the endGame flag to true
-     * prints "Game Over" <-- print message can be removed if its being handled in Controller
-     */
-    public void endGame() {
-        // end the game
-        endGame = true;
-        System.out.println("Game Over");
-    }
-
-    /**
-     * Captures (removes) the piece located at (row, col)
+     * Captures (removes) the piece located at the given row and column.
      *
-     * @param row
-     * @param col
+     * @param row the row of the piece to capture
+     * @param col the column of the piece to capture
      */
     public void capturePiece(int row, int col) {
         Piece piece = board.getPieceAt(row, col);
@@ -80,10 +58,10 @@ public class CheckersGameLogic implements IGameLogic {
 
 
     /**
-     * Checks if the game is won
-     * if 0 pieces of a player, return true
+     * Checks if the game is won. The game is won if one player has no remaining pieces.
      *
-     * @return true if the game is won, false otherwise
+     * @param player the {@code Player} to check for a win
+     * @return {@code true} if the game is won, {@code false} otherwise
      */
     @Override
     public boolean checkWin(Player player) {
@@ -108,20 +86,16 @@ public class CheckersGameLogic implements IGameLogic {
                 }
             }
         }
-        if (player1 == 0 || player2 == 0) {
-            return true;
-        }
-        return false;
+        return player1 == 0 || player2 == 0;
     }
 
     /**
-     * Checks if the game is a draw.
-     * if neither player can force a win (3 options):
-     * if players agree to end --> could suggest that draw is advised
-     * if the same board position occurs 3 times (3 times repeat rule)
-     * 40 move rule (no capture or king move in 40 moves = end)
+     * Checks if the game is a draw. Conditions include:
+     * - 40 consecutive moves without a capture
+     * - Repeated board positions (3 times repeat rule)
+     * - No valid moves left for both players
      *
-     * @return true if the game is a draw, false otherwise
+     * @return {@code true} if the game is a draw, {@code false} otherwise
      */
     @Override
     public boolean checkDraw() {   // add piece transformation, add lastMove(ArrayList)
@@ -173,7 +147,13 @@ public class CheckersGameLogic implements IGameLogic {
         return true;   // return true if no valid move exists
     }
 
-
+    /**
+     * Checks if a given move is valid for the active player.
+     *
+     * @param move        the move to validate
+     * @param activePlayer the player making the move
+     * @return {@code true} if the move is valid, {@code false} otherwise
+     */
     @Override
     public boolean isValidMove(Move move, Player activePlayer) {
 
@@ -206,21 +186,19 @@ public class CheckersGameLogic implements IGameLogic {
                 return true;
             } else if (rowDiff == 2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both white kings and non-kings
                 return true;
-            } else if(rowDiff == -1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
+            } else // only kings can capture pieces while moving diagonally backwards
+                if(rowDiff == -1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
                 return true;
-            } else if (rowDiff == -2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
-                return true;
-            }
+            } else return rowDiff == -2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove);
         } else if (activePiece.getPlayerNum() == 2) {   // if the moving piece is red (starting at bottom of checkerboard)
             if(rowDiff == -1 && (colDiff == 1 || colDiff == -1)){ // valid move one row forward + one column to the left or right
                 return true;
             } else if (rowDiff == -2 && (colDiff == 2 || colDiff == -2) && checkCaptureIsAvailable(checkersMove)) { // checking for forward capturing moves for both red kings and non-kings
                 return true;
-            } else if(rowDiff == 1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
+            } else // only kings can capture pieces while moving diagonally backwards
+                if(rowDiff == 1 && (colDiff == 1 || colDiff == -1) && activePiece.isKing()){ //only kings can move backwards
                 return true;
-            } else if (rowDiff == 2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove)) { // only kings can capture pieces while moving diagonally backwards
-                return true;
-            }
+            } else return rowDiff == 2 && (colDiff == -2 || colDiff == 2) && checkCaptureIsAvailable(checkersMove);
         }
 
         return false;   //explicit valid and invalid cases handled, everything else is invalid
@@ -230,10 +208,12 @@ public class CheckersGameLogic implements IGameLogic {
 
 
     /**
-     * Moves the piece at the specified original position to the goal position and sets a NullPiece at the original position
+     * Updates the board based on the given move.
+     * If the move results in a capture, the captured piece is removed.
+     * If the move promotes a piece to a king, the piece is promoted.
      *
-     * @param move   The move made and is to be reflected on the board
-     * @param player The player who made the move
+     * @param move   the move made by the player
+     * @param player the player who made the move
      */
     @Override
     public void updateBoard(Move move, Player player) {
@@ -264,11 +244,11 @@ public class CheckersGameLogic implements IGameLogic {
 
 
     /**
-     * Helper method to check if a square on the checkerboard is red (pieces cannot be on red squares)
+     * Helper method to check if a square on the checkerboard is red.
      *
-     * @param row the row of a particular square on the Checkers Board
-     * @param col the col of a particular square on the Checkers Board
-     * @return True or False depending on whether the square is red or not
+     * @param row the row of the square
+     * @param col the column of the square
+     * @return {@code true} if the square is red, {@code false} otherwise
      */
     public boolean checkRed(int row, int col) {
         // checking for even row, even column
@@ -276,46 +256,40 @@ public class CheckersGameLogic implements IGameLogic {
             return false;
         }
         // checking for odd row, odd column
-        if (row % 2 != 0 && col % 2 != 0) {
-            return false;
-        }
+        return row % 2 == 0 || col % 2 == 0;
         // if neither, square is red
-        return true;
 
     }
 
 
     /**
-     * repeatedMoves
-     * a method to check if the same board position has occured 3 times
-     * This will be used by isDraw() to determine if the game is a draw
+     * Checks if the same move has occurred 3 times on the board.
+     * This is used for the draw condition.
      *
-     * @param lastMove
-     * @param recentMoves
+     * @param lastMove   the most recent move
+     * @param recentMoves the array of recent moves
+     * @return {@code true} if the move has been repeated 3 times, {@code false} otherwise
      */
     public boolean repeatedMoves(CheckersMove lastMove, CheckersMove[] recentMoves) {
         // counter for repeated moves
         int repeatedMoves = 0;
         // check if the last move is the same as any of the recent moves
-        for (int i = 0; i < recentMoves.length; i++) {
-            if (lastMove == recentMoves[i]) {
+        for (CheckersMove recentMove : recentMoves) {
+            if (lastMove == recentMove) {
                 repeatedMoves++;
             }
         }
-        if (repeatedMoves >= 3) {
-            return true;
-        }
-        return false;
+        return repeatedMoves >= 3;
 
 
     }
 
 
     /**
-     * Checks if the given move is a valid capture move.
+     * Checks if a capture move is available for the given move.
      *
-     * @param move the CheckersMove to check for capture availability.
-     * @return true if the move results in a capture; false otherwise.
+     * @param move the move to check
+     * @return {@code true} if the move results in a capture, {@code false} otherwise
      */
     public boolean checkCaptureIsAvailable(CheckersMove move) {
         // Calculate the row and column differences of the move.
