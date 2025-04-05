@@ -24,8 +24,6 @@ public abstract class Piece {
         this.playerNum = playerNum;
     }
 
-
-
     /**
      * Returns a string representation of the piece.
      * This implementation returns "1" if the player number is 1,
