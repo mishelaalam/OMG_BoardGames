@@ -2,45 +2,81 @@ package game;
 
 import utilities.User;
 
+/**
+ * Represents a player in the game.
+ * <p>Each player has a unique username, a player number, and flags indicating
+ * whether it's their turn or if they have won the game.</p>
+ */
 public class Player {
-    private User user;
-    private String username;
-    private boolean isTurn;
-    private boolean hasWon;
-    private int numOfPieces;
 
-    //Constructors
-    public Player(User user){
-        this.user = user;
+    /** The numeric identifier of the player (e.g., 1 or 2). */
+    private final int playerNum;
+
+    /** The username of the player. */
+    private final String username;
+
+    /** Whether it is currently this player's turn. */
+    private boolean isTurn;
+
+    /** Whether this player has won the game. */
+    private boolean hasWon;
+
+    /**
+     * Constructs a new Player based on a {@link User} and player number.
+     *
+     * @param user       the user object containing player information
+     * @param playerNum  the numeric identifier for the player
+     */
+    public Player(User user, int playerNum){
+        this.playerNum = playerNum;
         this.username = user.getUsername();
         this.isTurn = false;
         this.hasWon = false;
-        this.numOfPieces = 0;
     }
 
-    // Marks the player as the winner
+    /**
+     * Marks this player as the winner of the game.
+     */
     public void setWin() {
         this.hasWon = true;
     }
 
-    // Checks if the player has won
+    /**
+     * Returns whether this player has won the game.
+     */
     public boolean hasWon() {
         return hasWon;
     }
 
-    // Sets whether it's this player's turn
-    public void setTurn(boolean isTurn) {
-        this.isTurn = isTurn;
+    /**
+     * Sets whether it is this player's turn.
+     */
+    public void setTurn(boolean setTo) {
+        this.isTurn = setTo;
     }
 
-    // Checks if it's this player's turn
+    /**
+     * Returns whether it is this player's turn.
+     *
+     * @return True if it is the player's turn; False otherwise
+     */
     public boolean isTurn() {
         return isTurn;
     }
 
-    // Gets the player's username
-    public String getUsername() {
-        return username;
+    /**
+     * Returns the username of the player.
+     *
+     * @return the player's username
+     */
+    public String getUsername () {
+        return this.username;
     }
-}
 
+    /**
+     * Returns the numeric identifier of the player.
+     *
+     * @return the player number
+     */
+    public int getPlayerNum() {return playerNum;}
+}
