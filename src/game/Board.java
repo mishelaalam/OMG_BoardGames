@@ -35,15 +35,6 @@ public abstract class Board {
     public int getCols() {
         return this.columns;
     }
-    /**
-     * get grid
-     *
-     */
-//    public Piece[][] getGrid() {return this.grid;}
-    /**
-     * set grid
-     *
-     */
 
     @Override
     public String toString() {
@@ -65,11 +56,6 @@ public abstract class Board {
     public void updateBoard(Move move, Piece piece) {
         setPieceAt(move.getGoalRow(), move.getGoalColumn(), piece);
     }
-
-    // overloading method for checkers move specifically?
-    //public void updateBoardCheckers(CheckersMove move) {
-        // calls getPieceAt and setPieceAt
-    //}
 
     /**
      * Retrieves the piece at a given coordinate

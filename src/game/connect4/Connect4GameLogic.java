@@ -33,7 +33,6 @@ public class Connect4GameLogic implements IGameLogic {
      * @param player The player for whom to check the win condition.
      * @return true if a vertical win is found; false otherwise.
      */
-
     private boolean checkVertical(Player player) {
         int id = player.getPlayerNum();
         int rows = board.getRows();
