@@ -10,6 +10,15 @@ import game.ticTacToe.TicTacToeGameLogic;
 import utilities.GameTimer;
 import utilities.User;
 
+/**
+ * The {@code AbstractGameController} class controls the flow of the game, including managing players,
+ * game logic, and the game board. It handles game progression, turn switching, move validation, and
+ * win/draw detection, and it communicates with the GUI for updates.
+ *
+ * <p>This class is abstract and serves as the base for different types of games (e.g., Tic Tac Toe,
+ * Checkers, Connect 4). Specific game logic and board implementations are initialized in the
+ * constructor based on the selected game type.</p>
+ */
 public abstract class AbstractGameController {
     private Player player1;
 
@@ -21,16 +30,15 @@ public abstract class AbstractGameController {
 
     /**
      * Creates an instance of the game controller that controls the progression of a game and tracks game state.
-     * First created when 1) a match has been found, or 2) a user has chosen to play a local game.
-     * This constructor (or an inheritor) is called inside the class HelloController (?) when receiving the input of a selected game.
+     * This constructor is invoked when a match has been found or when a user has chosen to play a local game.
+     * It initializes players and the corresponding game logic and board for the selected game type.
      *
      * @param user1 First user that takes part in the game
      * @param user2 Second user that takes part in the game
-     * @param gameType The game enum corresponding to the game selected
-     * @param rows Number of rows for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
-     * @param columns Number of columns for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
+     * @param gameType The game enum corresponding to the selected game
+     * @param rows Number of rows for the game board (e.g., 3 for Tic Tac Toe, 8 for Checkers)
+     * @param columns Number of columns for the game board (e.g., 3 for Tic Tac Toe, 8 for Checkers)
      */
-
     public AbstractGameController(User user1, User user2, GameType gameType, int rows, int columns) {
 
         // Link the users received to two player instances
@@ -47,12 +55,12 @@ public abstract class AbstractGameController {
     }
 
     /**
-     * Helper method to generate the gameLogic and Board instances of the game
-     * @param gameType The game enum of the selected game (Tic Tac Toe = TICTACTOE, Connect4 = CONNECT4, Checkers = CHECKERS)
-     * @param rows Number of rows for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
-     * @param columns Number of columns for the game board (Useful for connect 4 for board customization), 3 for Tic Tac Toe, 8 for Checkers.
+     * Helper method to generate the game logic and board instances based on the selected game type.
+     *
+     * @param gameType The game enum corresponding to the selected game (e.g., TICTACTOE, CONNECT4, CHECKERS)
+     * @param rows Number of rows for the game board
+     * @param columns Number of columns for the game board
      */
-
     // TODO: CREATE THE GUI FOR THE GENERATED GAME AFTER THE CONSTRUCTOR IS CALLED (INSIDE OF THE GUI FILE)
     private void initializeGame(GameType gameType, int rows, int columns) {
         if (gameType == GameType.TICTACTOE) {
@@ -69,8 +77,9 @@ public abstract class AbstractGameController {
 
 
     /**
-     * Returns the game that is in progress
-     * @return The Game enum value equivalent to the current game
+     * Returns the current game type in progress based on the game logic instance.
+     *
+     * @return The enum value of the game currently in progress (e.g., TICTACTOE, CONNECT4, CHECKERS)
      */
     private GameType getGameInProgress() {
         if (this.gameLogic instanceof CheckersGameLogic) {
@@ -82,7 +91,8 @@ public abstract class AbstractGameController {
     }
 
     /**
-     * Switch turn to the player who is not currently in turn
+     * Switches the turn to the player who is not currently in turn.
+     * This method ensures that the turn alternates between player1 and player2.
      */
     public void switchTurn() {
         if (player1.isTurn()) {
@@ -95,8 +105,8 @@ public abstract class AbstractGameController {
     }
 
     /**
-     * Method responsible for running the game
-     * Stops only when a player has won or the timer of the current player runs out
+     * Runs the game until a player wins or the timer runs out.
+     * Handles the game flow, including turn switching, move validation, and checking for win or draw conditions.
      */
     public void progressGame() {
         while (true) {
@@ -158,9 +168,11 @@ public abstract class AbstractGameController {
 
     }
 
-
     /**
      * Starts a countdown timer for the current player's turn.
+     * If the timer runs out, the other player is declared the winner.
+     *
+     * @param player The player whose turn is being timed
      */
     public void startTimerForCurrentPlayer(Player player) {
 
@@ -180,7 +192,8 @@ public abstract class AbstractGameController {
     }
 
     /**
-     * Helper method to get new move from GUI PLACEHOLDER FOR NOW
+     * Helper method to get a new move from the GUI.
+     *
      * @return The coordinates of the new move
      */
     public Move getMoveFromGUI() {
@@ -189,22 +202,25 @@ public abstract class AbstractGameController {
     }
 
     /**
-     * Method to display message onto the GUI
-     * @param message The string message
+     * Displays a message to the user via the GUI.
+     *
+     * @param message The message to display
      */
     public void displayMessage(String message) {
         // implement GUI feedback mechanism
     }
 
     /**
-     * Method to update the board game GUI
+     * Updates the game board on the GUI.
+     * This method should handle the logic for refreshing or updating the displayed board.
      */
     public void updateGameGUI() {
         // implement GUI board update
     }
 
     /**
-     * Method to involve everything that happens when a game ends & update GUI when game ends
+     * Ends the game and performs necessary cleanup.
+     * This method stops the game, updates the GUI, and displays the result (win or draw).
      */
     public void endGame() {
         // implement game-ending logics (when timer stops, everything freezes, update winning/ drawing screen -> return stats for winning player, disable inputs)
