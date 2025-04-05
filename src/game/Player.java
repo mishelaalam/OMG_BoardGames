@@ -4,8 +4,8 @@ import utilities.User;
 
 public class Player {
 
-    private int playerNum;
-    private String username;
+    private final int playerNum;
+    private final String username;
     private boolean isTurn;
     private boolean hasWon;
 
