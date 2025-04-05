@@ -148,7 +148,7 @@ public class TicTacToeGameLogic implements IGameLogic {
      * @return true if the move is valid, false otherwise.
      */
     @Override
-    public boolean isValidMove(Move move) {
+    public boolean isValidMove(Move move, Player activePlayer) {
         int row = move.getGoalRow();
         int column = move.getGoalColumn();
         if (row < 0 || row >= board.getRows() || column < 0 || column >= board.getCols()) {
