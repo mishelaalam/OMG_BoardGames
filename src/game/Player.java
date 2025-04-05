@@ -3,22 +3,18 @@ package game;
 import utilities.User;
 
 public class Player {
-    private User user;
 
     private int playerNum;
     private String username;
     private boolean isTurn;
     private boolean hasWon;
-    private int numOfPieces;
 
     //Constructors
     public Player(User user, int playerNum){
-        this.user = user;
         this.playerNum = playerNum;
         this.username = user.getUsername();
         this.isTurn = false;
         this.hasWon = false;
-        this.numOfPieces = 0;
     }
 
     // Marks the player as the winner
