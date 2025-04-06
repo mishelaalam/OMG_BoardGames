@@ -20,11 +20,11 @@ import utilities.User;
  * constructor based on the selected game type.</p>
  */
 public abstract class AbstractGameController {
-    private final Player player1;
+     final Player player1;
 
-    private final Player player2;
+     final Player player2;
 
-    private IGameLogic gameLogic;
+    IGameLogic gameLogic;
 
     /**
      * Creates an instance of the game controller that controls the progression of a game and tracks game state.
