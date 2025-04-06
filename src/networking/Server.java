@@ -16,7 +16,7 @@ public class Server {
     HashMap<String,String> AllGames;
 
     // initialize match and player queue constructor (here or database?)
-    public Server() {
+    public Server(String ip) {
         this.ip = "testIP";
         this.port = 1;
         this.clients = new ArrayList<Client>();
@@ -24,6 +24,11 @@ public class Server {
         this.playerQueue = new LinkedList<>();
         this.activeMatches = new ArrayList<>();
     }
+
+    public ArrayList<Client> getClients() {
+        return clients;
+    }
+
     public void initializeUsers(){
         int port = 1;
         String newip = "testIP";

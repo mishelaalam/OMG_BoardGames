@@ -18,7 +18,7 @@ public class Client {
     public Client() {
         this.serverIP = "ServerIP";
         this.port = 1234;
-        this.server = new Server();
+        this.server = new Server(serverIP);
         this.data = new Data();
         this.networkManager = new NetworkManager();
     }
@@ -36,12 +36,12 @@ public class Client {
     }
 
     // Constructor with parameters
-    public Client(User user, String serverIP, int port) {
+    public Client(User user, String serverIP, int port, Data data) {
         this.serverIP = serverIP;
         this.port = port;
         this.user = user;
-        this.server = new Server();
-        this.data = new Data();
+        this.server = new Server(serverIP);
+        this.data = data;
         this.networkManager = new NetworkManager();
     }
 
@@ -126,7 +126,7 @@ public class Client {
 
         ((ArrayList<User>) data.getDatabase().get(recievingUser.getUsername()).get("Invites")).add(user);
             // Create dummy client for the target user
-            Client targetClient = new Client(recievingUser, recievingUser.getServerIP(), recievingUser.getPort());
+            Client targetClient = new Client(recievingUser, recievingUser.getServerIP(), recievingUser.getPort(), data);
 
             // Establish connection and send data
             networkManager.initializeConnection("invite_" + System.currentTimeMillis(),

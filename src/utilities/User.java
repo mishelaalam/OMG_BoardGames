@@ -8,6 +8,7 @@ import matchmaking.eloranking.CheckersELORanking;
 import matchmaking.eloranking.ConnectFourELORanking;
 import matchmaking.eloranking.TicTacToeELORanking;
 import matchmaking.MatchRequest;
+import networking.Client;
 import networking.onlineStatus;
 
 
@@ -21,7 +22,6 @@ public class User {
     //multiplayer class diagram attributes
     private String serverIP;
     private int port;
-    private int rank;
     private onlineStatus onlineStatus;
 
     //matchmaking variables
@@ -200,9 +200,6 @@ public class User {
     /**
      * @return The current rank of the player.
      */
-    public int getRank() {
-        return this.rank;
-    }
 
     /**
      * @param username The username of the player whose recent games are to be retrieved.

@@ -15,6 +15,8 @@ public class Player {
     /** The username of the player. */
     private final String username;
 
+    private final User user;
+
     /** Whether it is currently this player's turn. */
     private boolean isTurn;
 
@@ -30,8 +32,13 @@ public class Player {
     public Player(User user, int playerNum){
         this.playerNum = playerNum;
         this.username = user.getUsername();
+        this.user = user;
         this.isTurn = false;
         this.hasWon = false;
+    }
+
+    public User getUser() {
+        return user;
     }
 
     /**
