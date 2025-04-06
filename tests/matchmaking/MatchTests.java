@@ -10,10 +10,10 @@ public class MatchTests {
     @Test
     public void checkIfMatchIsFullTest() {
         Match match = new Match(null, null, false, GameType.CHECKERS);
-        User kyle = new User("kyle", "kyle@gmail.com", "password123",
-                "kyleProfile", "server", 404, new ArrayList<>(), null);
-        User rick = new User("rick", "rickroll@gmail.com", "nevergonnagiveyouup",
-                "rickProfile", "server2", 242, new ArrayList<>(), null);
+        User kyle = new User("kyle", "kyle@gmail.com", "password123"
+                , "server", 404, new ArrayList<>(), null);
+        User rick = new User("rick", "rickroll@gmail.com", "nevergonnagiveyouup"
+                , "server2", 242, new ArrayList<>(), null);
         match.setUser1(kyle);
         assertFalse(match.isMatchFull());
         match.setUser2(rick);

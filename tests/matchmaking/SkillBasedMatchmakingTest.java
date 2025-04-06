@@ -10,10 +10,9 @@ import java.util.LinkedList;
 public class SkillBasedMatchmakingTest {
     @Test
     public void testCheckersMatchFound() {
-        User john = new User("john", "john@gmail.com", "password123",
-                "johnProfile", "server", 404, new ArrayList<>(), null);
+        User john = new User("john", "john@gmail.com", "password123", "server", 404, new ArrayList<>(), null);
         User rick = new User("rick", "rickroll@gmail.com", "nevergonnagiveyouup",
-                "rickProfile", "server2", 242, new ArrayList<>(), null);
+                 "server2", 242, new ArrayList<>(), null);
         rick.getCheckersRanking().setRank(1052);
         CheckersSkillBasedMatchmaking checkersSkillBasedMatchmaking = new CheckersSkillBasedMatchmaking(new LinkedList<>(), new ArrayList<>());
         checkersSkillBasedMatchmaking.addPlayer(john);
@@ -26,9 +25,9 @@ public class SkillBasedMatchmakingTest {
     @Test
     public void testCheckersRankingsTooFarApart() {
         User john2 = new User("john", "john@gmail.com", "password123",
-                "johnProfile", "server", 404, new ArrayList<>(), null);
+                "johnProfile",  404, new ArrayList<>(), null);
         User rick2 = new User("rick", "rickroll@gmail.com", "nevergonnagiveyouup",
-                "rickProfile", "server2", 242, new ArrayList<>(), null);
+                "rickProfile",  242, new ArrayList<>(), null);
         rick2.getCheckersRanking().setRank(1200);
         CheckersSkillBasedMatchmaking checkersSkillBasedMatchmaking = new CheckersSkillBasedMatchmaking(new LinkedList<>(), new ArrayList<>());
         checkersSkillBasedMatchmaking.addPlayer(john2);
@@ -40,10 +39,10 @@ public class SkillBasedMatchmakingTest {
     @Test
     public void testConnectFourMatchFound() {
         User johnson = new User("johnson", "johnson@gmail.com", "password123",
-                "johnsonProfile", "server", 404, new ArrayList<>(), null);
+                "johnsonProfile",  404, new ArrayList<>(), null);
         User ricky = new User("ricky", "rickyroll@gmail.com", "nevergonnagiveyouup",
-                "rickyProfile", "server2", 242, new ArrayList<>(), null);
-        User mark = new User("mark", "mark@gmail.com", "kayfabe", "markProfile",
+                "rickyProfile",  242, new ArrayList<>(), null);
+        User mark = new User("mark", "mark@gmail.com", "kayfabe",
                 "169.254.0.0", 153, new ArrayList<>(), null);
         mark.getConnectFourRanking().setRank(1010);
         johnson.getConnectFourRanking().setRank(1200);
@@ -60,8 +59,8 @@ public class SkillBasedMatchmakingTest {
     @Test
     public void testTicTacToeSearchAgain() {
         User kyle = new User("kyle", "kyle@gmail.com", "password123",
-                "kyleProfile", "server", 404, new ArrayList<>(), null);
-        User marky = new User("mark", "mark@gmail.com", "kayfabe", "markProfile",
+                 "server", 404, new ArrayList<>(), null);
+        User marky = new User("mark", "mark@gmail.com", "kayfabe",
                 "169.254.0.0", 153, new ArrayList<>(), null);
         marky.getTicTacToeRanking().setRank(1180);
         TicTacToeSkillBasedMatchmaking ticTacToeSkillBasedMatchmaking = new TicTacToeSkillBasedMatchmaking(new LinkedList<>(), new ArrayList<>());
@@ -76,8 +75,8 @@ public class SkillBasedMatchmakingTest {
     @Test
     public void unsuccessfulSearchAgain() {
         User kyler = new User("kyle", "kyle@gmail.com", "password123",
-                "kyleProfile", "server", 404, new ArrayList<>(), null);
-        User markstrom = new User("mark", "mark@gmail.com", "kayfabe", "markProfile",
+                 "server", 404, new ArrayList<>(), null);
+        User markstrom = new User("mark", "mark@gmail.com", "kayfabe",
                 "169.254.0.0", 153, new ArrayList<>(), null);
         markstrom.getTicTacToeRanking().setRank(1680);
         TicTacToeSkillBasedMatchmaking ticTacToeSkillBasedMatchmaking = new TicTacToeSkillBasedMatchmaking(new LinkedList<>(), new ArrayList<>());
