@@ -48,4 +48,103 @@
 //                "Error"));
 //        assertFalse(EmailServiceStub.sendEmail("   ", "  ", "  "));
 //    }
+
+// @Test
+//public void testCheckExistingEmail_EmailNotFound() {
+//  Map<String, List<String>> database = new HashMap<>();
+//  UserProfile testUser = new UserProfile();
+//
+//  boolean result = testUser.checkExistingEmail("test@does_not_exist.com", database);
+//  assertFalse(result);
+//}
+
+//@Test
+//public void testCheckExistingEmail_EmailFound() {
+//  Map<String, List<String>> database = new HashMap<>();
+//  database.put("test@does_exist.com", new ArrayList<>());
+//  UserProfile testUser = new UserProfile();
+
+//  boolean result = testUser.checkExistingEmail("test@does_exist.com", database);
+//  assertTrue(result);
+//}
+
+//@Test
+//public void testCheckExistingEmail_NullDatabase() {
+//  UserProfile testUser = new UserProfile();
+//
+//  try {
+//      testUser.checkExistingEmail("test@null_example.com", null);
+//      fail("NullPointerException was not thrown");
+//  } catch (NullPointerException e) {
+//      //
+//  }
+//}
+
+//@Test
+//public void testCheckExistingEmail_EmptyEmail() {
+//  Map<String, List<String>> database = new HashMap<>();
+//  UserProfile testUser = new UserProfile();
+//
+//  try {
+//      testUser.checkExistingEmail("", database);
+//      fail("NullPointerException was not thrown");
+//  } catch (NullPointerException e) {
+//      //
+//  }
+//}
+
+//@Test
+//public void testCheckExistingUsername_NullUsername() {
+//   Map<String, List<String>> database = new HashMap<>();
+//  UserProfile testUser = new UserProfile();
+//  try {
+//      testUser.checkExistingUsername(null, database);
+//      fail("NullPointerException was not thrown");
+//  } catch (NullPointerException e) {
+//      //
+//   }
+//}
+
+//@Test
+//public void testCheckExistingUsername_EmptyUsername() {
+//  Map<String, List<String>> database = new HashMap<>();
+//  UserProfile testUser = new UserProfile();
+//  try {
+//    testUser.checkExistingUsername("", database);
+//       fail("NullPointerException was not thrown");
+//  } catch (NullPointerException e) {
+//      //
+//  }
+//}
+
+//@Test
+//public void testCheckExistingUsername_UsernameNotFound() {
+//  Map<String, List<String>> database = new HashMap<>();
+//  UserProfile testUser = new UserProfile();
+//
+//  boolean result = testUser.checkExistingUsername("testuser", database);
+//  assertFalse(result);
+//}
+
+//@Test
+//public void testCheckExistingUsername_UsernameFound() {
+//  Map<String, List<String>> database = new HashMap<>();
+//  database.put("testuser", new ArrayList<>());
+//  UserProfile testUser = new UserProfile();
+//
+//  boolean result = testUser.checkExistingUsername("testuser", database);
+//  assertTrue(result);
+//}
+
+//@Test
+//public void testCheckExistingUsername_NullDatabase() {
+//  try {
+//      UserProfile testUser = new UserProfile();
+//
+//      testUser.checkExistingUsername("testuser", null);
+//      fail("NullPointerException was not thrown");
+//  } catch (NullPointerException e) {
+//      //
+//  }
+//}
 //}
