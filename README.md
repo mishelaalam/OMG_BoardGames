@@ -1,117 +1,68 @@
-# Online Multiplayer Game (OMG)
- 
-## Project Overview
-This project is a comprehensive **multi-game platform**. It supports multiple board games, allowing players to engage 
-in games like Chess, Go, Tic Tac Toe, Connect Four, and Checkers. The platform offers user authentication, matchmaking, 
-leaderboards, and a rich graphical user interface (GUI) for a seamless gaming experience.
+# OMG — Online Multiplayer Games 🎮
+
+A full-featured multiplayer board game platform built with Java and JavaFX, 
+supporting 5 classic games with user authentication, skill-based matchmaking, 
+leaderboards, real-time networking, and a polished GUI.
+
+---
+
+## Games Supported
+
+- ♟️ Chess
+- ⚫ Go
+- ❌ Tic Tac Toe
+- 🔴 Connect Four
+- 🔵 Checkers
+
+---
+
+## Features
+
+- **User Authentication** — Login and user profile management
+- **Skill-Based Matchmaking** — Pairs players based on skill level
+- **Leaderboards** — Track wins and rankings across all games
+- **Real-Time Networking** — Client-server architecture for live multiplayer sessions
+- **In-Game Chat** — Chat with your opponent during a game
+- **Game Timer** — Timed matches for competitive play
+- **Full GUI** — Custom JavaFX interface with game-specific boards, icons, and sounds
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Java |
+| UI | JavaFX |
+| Networking | Java Sockets (Server/Client) |
+| Build Tool | Maven / Gradle |
+| Testing | JUnit |
+
+---
+
+## Requirements
+
+- Java 21 JDK
+- JavaFX SDK
+- Maven or Gradle
+
+---
+
+## Getting Started
+
+```bash
+git clone https://github.com/mishelaalam/OMG.git
+cd OMG
+```
+
+**Build with Maven:**
+```bash
+mvn clean install
+mvn exec:java
+```
+
+**Or open in your IDE** and run `MainMenuWindow.java` to launch the app.
+
+---
 
 ## Project Structure
-
-```
-
-/seng300_P7_Project
-│
-├── /docs
-│   ├── /planning
-│   │   ├── project_task_timeline.pdf
-│   │   ├── milestones_and_task_completion_dates.xlsx
-│   ├── /diagrams
-│   │   ├── class_diagram.png
-│   │   ├── use_case_descriptions.pdf
-│   │   ├── other_diagrams.pdf
-│
-├── /src
-│   ├── /authentication
-│   │   ├── Login.java
-│   │   ├── UserProfile.java
-│   │   ├── UserDatabaseStub.java
-│   ├── /game
-│   │   ├── /chess
-│   │   │   ├── ChessBoard.java
-│   │   │   ├── ChessPiece.java
-│   │   │   ├── ChessGame.java
-│   │   ├── /go
-│   │   │   ├── GoBoard.java
-│   │   │   ├── GoStone.java
-│   │   │   ├── GoGame.java
-│   │   ├── /ticTacToe
-│   │   │   ├── TicTacToeBoard.java
-│   │   │   ├── TicTacToeGame.java
-│   │   ├── /connectFour
-│   │   │   ├── ConnectFourBoard.java
-│   │   │   ├── ConnectFourGame.java
-│   │   ├── /checkers
-│   │   │   ├── CheckersBoard.java
-│   │   │   ├── CheckersGame.java
-│   ├── /matchmaking.leaderboard
-│   │   ├── Leaderboard.java
-│   │   ├── LeaderboardDatabaseStub.java
-│   ├── /matchmaking
-│   │   ├── Matchmaker.java
-│   │   ├── SkillBasedMatchmaking.java
-│   ├── /networking
-│   │   ├── Server.java
-│   │   ├── Client.java
-│   │   ├── GameSession.java
-│   ├── /gui
-│   │   ├── /mainMenu
-│   │   │   ├── MainMenuWindow.java
-│   │   ├── /gameplay
-│   │   │   ├── GameWindow.java
-│   │   ├── /profile
-│   │   │   ├── UserProfileWindow.java
-│   ├── /utilities
-│   │   ├── GameTimer.java
-│   │   ├── ChatManager.java
-│
-├── /tests
-│   ├── /gameTests
-│   │   ├── ChessGameTest.java
-│   │   ├── GoGameTest.java
-│   │   ├── TicTacToeGameTest.java
-│   │   ├── ConnectFourGameTest.java
-│   │   ├── CheckersGameTest.java
-│   ├── /leaderboardTests
-│   │   ├── LeaderboardTest.java
-│   ├── /matchmakingTests
-│   │   ├── MatchmakingTest.java
-│   ├── /guiTests
-│   │   ├── MainMenuTest.java
-│   │   ├── GameWindowTest.java
-│   │   ├── UserProfileWindowTest.java
-│   ├── /networkingTests
-│   │   ├── ServerClientCommunicationTest.java
-│   ├── /integrationTests
-│   │   ├── FullGameFlowTest.java
-│
-├── /resources
-│   ├── /icons
-│   │   ├── chessIcon.png
-│   │   ├── goIcon.png
-│   │   ├── ticTacToeIcon.png
-│   │   ├── connectFourIcon.png
-│   │   ├── checkersIcon.png
-│   ├── /sounds
-│   │   ├── gameStart.mp3
-│   │   ├── moveSound.mp3
-│   │   ├── winSound.mp3
-│   ├── /images
-│   │   ├── chessBoard.png
-│   │   ├── goBoard.png
-│   │   ├── ticTacToeBoard.png
-│   │   ├── connectFourBoard.png
-│   │   ├── checkersBoard.png
-│
-├── /gitlab
-│   ├── 
-│
-├── team.md
-├── README.md
-├── .gitignore
-├── gitlab_link.txt
-├── ProjectTreeStructure.txt
-├── pom.xml (or build.gradle)
-└── /assets (for any other assets like fonts, additional libraries, etc.)
-
-
-```
